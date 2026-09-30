@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>冰島旅遊 20 大熱門城鎮天文觀測月曆</title>
+  <!-- 天文計算庫 SunCalc -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+  <!-- 免費開源地圖 Leaflet.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      padding: 24px 24px 40px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: #1e293b;
+      padding: 16px 20px;
+      border-radius: 8px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    label { font-weight: bold; font-size: 0.9rem; color: #94a3b8; }
+    select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    select:focus {
+      outline: 2px solid #38bdf8;
+      border-color: transparent;
+    }
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #0284c7;
+      background: #0369a1;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-map:hover {
+      background: #0284c7;
+      transform: translateY(-1px);
+    }
+    .table-container {
+      overflow-x: auto;
+      background: #1e293b;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    th, td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #334155;
+    }
+    th {
+      background: #0f172a;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    tr:hover { background: #243247; }
+    .dark-period { color: #c084fc; font-weight: bold; }
+    .moon-cell { display: inline-flex; align-items: center; gap: 6px; }
+    .dim { color: #64748b; font-size: 0.8rem; }
+    
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3);
+    }
+    .fb-link:hover {
+      background-color: #166fe5;
+      transform: translateY(-1px);
+    }
+    .fb-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    .copyright-text span {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* 地圖彈窗 Modal 樣式 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .modal-box {
+      background: #1e293b;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 900px;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #38bdf8;
+    }
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .modal-close-btn:hover { color: #f8fafc; }
+    #mapContainer {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #111;
+    }
+    .leaflet-popup-content-wrapper {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #38bdf8;
+    }
+    .leaflet-popup-tip { background: #0f172a; }
+    .map-popup-btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+      width: 100%;
+    }
+    .map-popup-btn:hover { background: #0369a1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🇮🇸 冰島 20 大旅遊城鎮天文觀測月曆 (Dark & Moon)</h2>
+
+    <div class="header-bar">
+      <div class="form-group">
+        <label for="citySelect">選擇城鎮景點：</label>
+        <select id="citySelect">
+          <optgroup label="📍 南部與東南部 (South & Southeast)">
+            <option value="64.1466,-21.9426,Atlantic/Reykjavik" selected>雷克雅維克 (Reykjavík)</option>
+            <option value="64.0000,-22.5500,Atlantic/Reykjavik">凱夫拉維克 / 機場 (Keflavík)</option>
+            <option value="63.9333,-20.9986,Atlantic/Reykjavik">塞爾福斯 (Selfoss)</option>
+            <option value="63.8333,-20.4000,Atlantic/Reykjavik">海拉 (Hella)</option>
+            <option value="63.4186,-19.0060,Atlantic/Reykjavik">維克鎮 / 黑沙灘 (Vík í Mýrdal)</option>
+            <option value="63.7889,-18.0578,Atlantic/Reykjavik">教會鎮 (Kirkjubæjarklaustur)</option>
+            <option value="64.2539,-15.2082,Atlantic/Reykjavik">霍芬 / 龍蝦鎮 (Höfn)</option>
+          </optgroup>
+
+          <optgroup label="📍 東部峽灣 (East Fjords)">
+            <option value="65.2669,-14.3948,Atlantic/Reykjavik">埃伊爾斯塔濟 (Egilsstaðir)</option>
+            <option value="65.2600,-14.0100,Atlantic/Reykjavik">塞濟斯菲厄澤 / 彩虹小鎮 (Seyðisfjörður)</option>
+          </optgroup>
+
+          <optgroup label="📍 北部與鑽石圈 (North & Diamond Circle)">
+            <option value="65.6835,-18.0878,Atlantic/Reykjavik">阿克雷里 (Akureyri)</option>
+            <option value="66.0449,-17.3383,Atlantic/Reykjavik">胡薩維克 / 賞鯨鎮 (Húsavík)</option>
+            <option value="65.6417,-16.9125,Atlantic/Reykjavik">米湖 / 雷恰利茲 (Reykjahlíð - Mývatn)</option>
+            <option value="66.1506,-18.9083,Atlantic/Reykjavik">錫格呂菲厄澤 (Siglufjörður)</option>
+            <option value="65.6597,-20.2806,Atlantic/Reykjavik">布倫迪歐斯 (Blönduós)</option>
+          </optgroup>
+
+          <optgroup label="📍 西峽灣 (Westfjords)">
+            <option value="66.0748,-23.1251,Atlantic/Reykjavik">伊薩菲厄澤 / 西峽灣首府 (Ísafjörður)</option>
+            <option value="65.7028,-21.6842,Atlantic/Reykjavik">霍爾馬維克 / 巫術小鎮 (Hólmavík)</option>
+          </optgroup>
+
+          <optgroup label="📍 斯奈山半島 (Snæfellsnes)">
+            <option value="65.0750,-22.7292,Atlantic/Reykjavik">斯蒂基斯霍爾穆爾 (Stykkishólmur)</option>
+            <option value="64.9247,-23.2528,Atlantic/Reykjavik">格倫達菲厄澤 / 教堂山 (Grundarfjörður)</option>
+            <option value="64.7667,-23.6167,Atlantic/Reykjavik">阿爾納斯塔皮 (Arnarstapi)</option>
+          </optgroup>
+
+          <optgroup label="📍 挪威 (Norway)">
+            <option value="69.6492,18.9553,Europe/Oslo">特羅姆瑟 / 極光之都 (Tromsø)</option>
+          </optgroup>
+        </select>
+        <button class="btn-map" id="openMapBtn" type="button">
+          🗺️ 地圖選點
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label for="yearSelect">選擇時間：</label>
+        <select id="yearSelect"></select>
+        <select id="monthSelect">
+          <option value="1">1 月</option>
+          <option value="2">2 月</option>
+          <option value="3">3 月</option>
+          <option value="4">4 月</option>
+          <option value="5">5 月</option>
+          <option value="6">6 月</option>
+          <option value="7">7 月</option>
+          <option value="8">8 月</option>
+          <option value="9">9 月</option>
+          <option value="10">10 月</option>
+          <option value="11">11 月</option>
+          <option value="12">12 月</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>星期</th>
+            <th>日落 (Sunset)</th>
+            <th>完全黑暗 (Darkness)</th>
+            <th>日出 (Sunrise)</th>
+            <th>月出 (Moonrise)</th>
+            <th>月落 (Moonset)</th>
+            <th>月相</th>
+            <th>亮面比</th>
+          </tr>
+        </thead>
+        <tbody id="monthTableBody">
+          <!-- 數據由 JS 動態填入 -->
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <a class="fb-link" href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        加入 FB 社團：冰島研究社
+      </a>
+      <div class="copyright-text">
+        © <span>冰島研究社-吉特事件簿</span> ｜ 天文數據供極光與觀星旅遊參考
+      </div>
+    </footer>
+  </div>
+
+  <!-- 地圖選擇彈窗 -->
+  <div class="modal-overlay" id="mapModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🗺️ 點選地圖上的城鎮切換觀測點</h3>
+        <button class="modal-close-btn" id="closeMapBtn">&times;</button>
+      </div>
+      <div id="mapContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const weekdayNames = ["日", "一", "二", "三", "四", "五", "六"];
+
+    function getMoonPhaseDetails(phase) {
+      if (phase === 0 || phase === 1) return { name: "新月", icon: "🌑" };
+      if (phase < 0.25) return { name: "眉月", icon: "🌒" };
+      if (phase === 0.25) return { name: "上弦月", icon: "🌓" };
+      if (phase < 0.5) return { name: "盈凸月", icon: "🌔" };
+      if (phase === 0.5) return { name: "滿月", icon: "🌕" };
+      if (phase < 0.75) return { name: "虧凸月", icon: "🌖" };
+      if (phase === 0.75) return { name: "下弦月", icon: "🌗" };
+      return { name: "殘月", icon: "🌘" };
+    }
+
+    function formatTime(dateObj, timeZone) {
+      if (!dateObj || isNaN(dateObj.getTime())) return "--:--";
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      }).format(dateObj);
+    }
+
+    function renderMonth() {
+      const [latStr, lngStr, timeZone] = document.getElementById("citySelect").value.split(',');
+      const lat = parseFloat(latStr);
+      const lng = parseFloat(lngStr);
+
+      const year = parseInt(document.getElementById("yearSelect").value, 10);
+      const month = parseInt(document.getElementById("monthSelect").value, 10);
+
+      const daysInMonth = new Date(year, month, 0).getDate();
+      
+      const tbody = document.getElementById("monthTableBody");
+      tbody.innerHTML = "";
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const baseDate = new Date(`${dateStr}T12:00:00Z`);
+        const nextDate = new Date(baseDate.getTime() + 24 * 3600 * 1000);
+        
+        const weekday = weekdayNames[baseDate.getUTCDay()];
+
+        const sunTimesToday = SunCalc.getTimes(baseDate, lat, lng);
+        const sunTimesNext = SunCalc.getTimes(nextDate, lat, lng);
+
+        const sunrise = formatTime(sunTimesToday.sunrise, timeZone);
+        const sunset = formatTime(sunTimesToday.sunset, timeZone);
+
+        const darkStart = formatTime(sunTimesToday.night, timeZone);
+        const darkEnd = formatTime(sunTimesNext.nightEnd, timeZone);
+
+        let darkDisplay = `${darkStart} ~ ${darkEnd}`;
+        if (darkStart === "--:--" || darkEnd === "--:--") {
+          darkDisplay = `<span class="dim">無完全黑暗 (白夜)</span>`;
+        }
+
+        const moonTimes = SunCalc.getMoonTimes(baseDate, lat, lng);
+        const moonIllum = SunCalc.getMoonIllumination(baseDate);
+
+        const moonrise = formatTime(moonTimes.rise, timeZone);
+        const moonset = formatTime(moonTimes.set, timeZone);
+        const moonPhase = getMoonPhaseDetails(moonIllum.phase);
+        const illumPct = Math.round(moonIllum.fraction * 100);
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><strong>${month}/${String(day).padStart(2, '0')}</strong></td>
+          <td>周${weekday}</td>
+          <td>${sunset}</td>
+          <td class="dark-period">${darkDisplay}</td>
+          <td>${sunrise}</td>
+          <td>${moonrise}</td>
+          <td>${moonset}</td>
+          <td><span class="moon-cell">${moonPhase.icon} ${moonPhase.name}</span></td>
+          <td>${illumPct}%</td>
+        `;
+        tbody.appendChild(row);
+      }
+    }
+
+    // 初始化年份選單
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+
+    const yearSelect = document.getElementById("yearSelect");
+    for (let y = currentYear; y <= currentYear + 10; y++) {
+      const opt = document.createElement("option");
+      opt.value = y;
+      opt.textContent = `${y} 年`;
+      yearSelect.appendChild(opt);
+    }
+    yearSelect.value = currentYear;
+
+    const monthSelect = document.getElementById("monthSelect");
+    monthSelect.value = currentMonth;
+
+    const citySelect = document.getElementById("citySelect");
+    citySelect.addEventListener("change", renderMonth);
+    yearSelect.addEventListener("change", renderMonth);
+    monthSelect.addEventListener("change", renderMonth);
+
+    renderMonth();
+
+    // 地圖與標記邏輯（改用 Esri 暗灰地圖，免 API Key、不阻擋 file:// 協議）
+    let leafletMap = null;
+    const modal = document.getElementById("mapModal");
+    const openMapBtn = document.getElementById("openMapBtn");
+    const closeMapBtn = document.getElementById("closeMapBtn");
+
+    function initMap() {
+      if (leafletMap) return;
+
+      leafletMap = L.map("mapContainer").setView([64.9, -18.5], 6);
+
+      // 免費開源、免金鑰的 Esri 世界暗色畫布底圖
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 16,
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+      }).addTo(leafletMap);
+
+      // 加入行政邊界與地名標註層
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 16
+      }).addTo(leafletMap);
+
+      const options = citySelect.querySelectorAll("option");
+      options.forEach(opt => {
+        const [lat, lng] = opt.value.split(',').map(Number);
+        const name = opt.textContent;
+
+        const marker = L.marker([lat, lng]).addTo(leafletMap);
+
+        const popupContent = document.createElement("div");
+        popupContent.style.textAlign = "center";
+        popupContent.innerHTML = `
+          <strong style="color: #0284c7; font-size: 0.95rem;">${name}</strong><br>
+          <span style="font-size: 0.75rem; color: #64748b;">${lat.toFixed(4)}, ${lng.toFixed(4)}</span><br>
+        `;
+
+        const selectBtn = document.createElement("button");
+        selectBtn.className = "map-popup-btn";
+        selectBtn.textContent = "選擇此城鎮";
+        selectBtn.onclick = () => {
+          citySelect.value = opt.value;
+          renderMonth();
+          closeModal();
+        };
+
+        popupContent.appendChild(selectBtn);
+        marker.bindPopup(popupContent);
+      });
+    }
+
+    function openModal() {
+      modal.style.display = "flex";
+      initMap();
+      setTimeout(() => {
+        leafletMap.invalidateSize();
+      }, 150);
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    openMapBtn.addEventListener("click", openModal);
+    closeMapBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
