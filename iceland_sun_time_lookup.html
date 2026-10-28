@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>冰島旅遊 20 大熱門城鎮天文觀測月曆</title>
   <!-- 天文計算庫 SunCalc -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
@@ -9,6 +10,11 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <style>
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #0b1120;
@@ -78,32 +84,262 @@
       background: #0284c7;
       transform: translateY(-1px);
     }
+    .btn-aurora {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #10b981;
+      background: linear-gradient(135deg, #065f46 0%, #0369a1 100%);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+    }
+    .btn-aurora:hover {
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* 模式切換列 */
+    .view-toggle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .view-hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .view-tabs {
+      display: inline-flex;
+      background: #0f172a;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .view-tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-tab-btn:hover {
+      color: #f8fafc;
+    }
+    .view-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* 表格容器（完全隱藏水平滾動條） */
     .table-container {
-      overflow-x: auto;
       background: #1e293b;
       border-radius: 8px;
       box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .table-container::-webkit-scrollbar {
+      display: none;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       white-space: nowrap;
     }
     th, td {
-      padding: 10px 14px;
+      padding: 9px 8px;
       border-bottom: 1px solid #334155;
     }
     th {
       background: #0f172a;
       color: #38bdf8;
       font-weight: 600;
+      font-size: 0.85rem;
     }
     tr:hover { background: #243247; }
     .dark-period { color: #c084fc; font-weight: bold; }
     .moon-cell { display: inline-flex; align-items: center; gap: 6px; }
     .dim { color: #64748b; font-size: 0.8rem; }
+
+    /* 手機友善卡片容器（零水平滾動條，拇指順暢上下滑動） */
+    .cards-container {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+    .obs-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      transition: border-color 0.15s ease;
+    }
+    .obs-card:hover {
+      border-color: #38bdf8;
+    }
+    .obs-card-header {
+      background: #0f172a;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+    .obs-date-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .obs-date {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .obs-weekday {
+      font-size: 0.85rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .obs-moon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: #1e293b;
+      padding: 3px 8px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+    .obs-illum {
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+    .obs-card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .obs-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .obs-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      background: #0f172a;
+      padding: 6px 4px;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+    }
+    .obs-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .obs-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      font-variant-numeric: tabular-nums;
+    }
+    .obs-dark-banner {
+      background: rgba(192, 132, 252, 0.08);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dark-banner-label {
+      font-size: 0.82rem;
+      color: #e9d5ff;
+      font-weight: 500;
+    }
+    .dark-banner-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #c084fc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 手機與窄螢幕適配 */
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 12px 32px;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+      .header-bar {
+        padding: 12px 14px;
+        gap: 12px;
+      }
+      .form-group {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .form-group label {
+        width: 100%;
+      }
+      .form-group select {
+        flex: 1;
+        min-width: 120px;
+      }
+      .btn-map {
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-aurora {
+        width: 100%;
+        justify-content: center;
+      }
+      table {
+        font-size: 0.76rem;
+      }
+      th, td {
+        padding: 7px 4px;
+      }
+      .modal-box {
+        width: 100%;
+        max-width: 100%;
+        height: 85vh;
+        border-radius: 8px;
+      }
+      .modal-overlay {
+        padding: 8px;
+      }
+    }
     
     footer {
       margin-top: 40px;
@@ -220,12 +456,171 @@
       width: 100%;
     }
     .map-popup-btn:hover { background: #0369a1; }
+
+    /* 全球極光城市彈窗樣式 */
+    .aurora-modal-box {
+      max-width: 980px;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .aurora-filter-bar {
+      padding: 12px 18px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .aurora-search-box input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .aurora-search-box input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+    .continent-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .continent-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #94a3b8;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: #f8fafc; border-color: #38bdf8; }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .aurora-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .continent-block {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 14px 16px;
+      border: 1px solid #334155;
+    }
+    .continent-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+    }
+    .country-block {
+      margin-bottom: 14px;
+    }
+    .country-block:last-child {
+      margin-bottom: 0;
+    }
+    .country-header {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+    .city-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .city-card-btn:hover {
+      background: #243247;
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+    .city-card-btn.active-city {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      box-shadow: 0 0 0 1px #10b981;
+    }
+    .city-name-zh {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .city-name-en {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+    .city-card-tag {
+      font-size: 0.72rem;
+      color: #38bdf8;
+      margin-top: 4px;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .no-results-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h2>🇮🇸 冰島 20 大旅遊城鎮天文觀測月曆 (Dark & Moon)</h2>
+    <h2>🇮🇸 冰島 20 大旅遊城鎮天文觀測月曆</h2>
 
     <div class="header-bar">
       <div class="form-group">
@@ -272,6 +667,9 @@
         <button class="btn-map" id="openMapBtn" type="button">
           🗺️ 地圖選點
         </button>
+        <button class="btn-aurora" id="openAuroraBtn" type="button">
+          🌌 全球極光城市
+        </button>
       </div>
 
       <div class="form-group">
@@ -294,17 +692,27 @@
       </div>
     </div>
 
-    <div class="table-container">
+    <!-- 視圖切換列 -->
+    <div class="view-toggle-bar">
+      <div class="view-hint">💡 支援卡片與表格自由切換</div>
+      <div class="view-tabs">
+        <button type="button" class="view-tab-btn" id="btnViewCards">📱 卡片模式</button>
+        <button type="button" class="view-tab-btn" id="btnViewTable">📋 表格模式</button>
+      </div>
+    </div>
+
+    <div class="table-container" id="tableContainer">
       <table>
         <thead>
           <tr>
             <th>日期</th>
             <th>星期</th>
-            <th>日落 (Sunset)</th>
-            <th>完全黑暗 (Darkness)</th>
-            <th>日出 (Sunrise)</th>
-            <th>月出 (Moonrise)</th>
-            <th>月落 (Moonset)</th>
+            <th>日出</th>
+            <th>日落</th>
+            <th>日照時間</th>
+            <th>完全黑暗</th>
+            <th>月出</th>
+            <th>月落</th>
             <th>月相</th>
             <th>亮面比</th>
           </tr>
@@ -313,6 +721,11 @@
           <!-- 數據由 JS 動態填入 -->
         </tbody>
       </table>
+    </div>
+
+    <!-- 手機友善卡片容器 -->
+    <div class="cards-container" id="cardsContainer">
+      <!-- 數據由 JS 動態填入 -->
     </div>
 
     <footer>
@@ -336,6 +749,42 @@
         <button class="modal-close-btn" id="closeMapBtn">&times;</button>
       </div>
       <div id="mapContainer"></div>
+    </div>
+  </div>
+
+  <!-- 全球極光城市選擇彈窗 -->
+  <div class="modal-overlay" id="auroraModal">
+    <div class="modal-box aurora-modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="margin: 0; font-size: 1.15rem; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+            <span>🌌</span> 全球極光名城目錄 (Aurora Destinations)
+          </h3>
+          <p style="margin: 4px 0 0; font-size: 0.8rem; color: #94a3b8;">
+            依洲別與國家分類，點選城市立即切換日照與天文月曆
+          </p>
+        </div>
+        <button class="modal-close-btn" id="closeAuroraBtn">&times;</button>
+      </div>
+
+      <!-- 搜尋與洲別過濾列 -->
+      <div class="aurora-filter-bar">
+        <div class="aurora-search-box">
+          <input type="text" id="auroraSearchInput" placeholder="🔍 搜尋城市或國家 (例: 黃刀, Abisko, Fairbanks, 費爾班克斯, 挪威)..." autocomplete="off" />
+        </div>
+        <div class="continent-tabs" id="continentTabs">
+          <button type="button" class="tab-btn active" data-continent="all">全部</button>
+          <button type="button" class="tab-btn" data-continent="europe">🇪🇺 歐洲</button>
+          <button type="button" class="tab-btn" data-continent="namerica">🌎 北美洲</button>
+          <button type="button" class="tab-btn" data-continent="asia">🌏 亞洲</button>
+          <button type="button" class="tab-btn" data-continent="southern">🌐 南極光勝地</button>
+        </div>
+      </div>
+
+      <!-- 城市清單滾動區 -->
+      <div class="aurora-list-container" id="auroraListContainer">
+        <!-- 由 JS 動態生成各大洲、國家與城市按鈕 -->
+      </div>
     </div>
   </div>
 
@@ -374,7 +823,9 @@
       const daysInMonth = new Date(year, month, 0).getDate();
       
       const tbody = document.getElementById("monthTableBody");
+      const cardsContainer = document.getElementById("cardsContainer");
       tbody.innerHTML = "";
+      cardsContainer.innerHTML = "";
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -388,6 +839,23 @@
 
         const sunrise = formatTime(sunTimesToday.sunrise, timeZone);
         const sunset = formatTime(sunTimesToday.sunset, timeZone);
+
+        let daylightDisplay = "--:--";
+        if (sunTimesToday.sunrise && sunTimesToday.sunset && !isNaN(sunTimesToday.sunrise.getTime()) && !isNaN(sunTimesToday.sunset.getTime())) {
+          let diffMs = sunTimesToday.sunset.getTime() - sunTimesToday.sunrise.getTime();
+          if (diffMs < 0) diffMs += 24 * 3600 * 1000;
+          const totalMinutes = Math.round(diffMs / (60 * 1000));
+          const hours = Math.floor(totalMinutes / 60);
+          const minutes = totalMinutes % 60;
+          daylightDisplay = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        } else {
+          const noonPos = SunCalc.getPosition(baseDate, lat, lng);
+          if (noonPos.altitude > 0) {
+            daylightDisplay = `<span class="dim">24:00 (極晝)</span>`;
+          } else {
+            daylightDisplay = `<span class="dim">00:00 (極夜)</span>`;
+          }
+        }
 
         const darkStart = formatTime(sunTimesToday.night, timeZone);
         const darkEnd = formatTime(sunTimesNext.nightEnd, timeZone);
@@ -409,17 +877,91 @@
         row.innerHTML = `
           <td><strong>${month}/${String(day).padStart(2, '0')}</strong></td>
           <td>周${weekday}</td>
-          <td>${sunset}</td>
-          <td class="dark-period">${darkDisplay}</td>
           <td>${sunrise}</td>
+          <td>${sunset}</td>
+          <td>${daylightDisplay}</td>
+          <td class="dark-period">${darkDisplay}</td>
           <td>${moonrise}</td>
           <td>${moonset}</td>
           <td><span class="moon-cell">${moonPhase.icon} ${moonPhase.name}</span></td>
           <td>${illumPct}%</td>
         `;
         tbody.appendChild(row);
+
+        const card = document.createElement("div");
+        card.className = "obs-card";
+        card.innerHTML = `
+          <div class="obs-card-header">
+            <div class="obs-date-group">
+              <span class="obs-date">${month}/${String(day).padStart(2, '0')}</span>
+              <span class="obs-weekday">周${weekday}</span>
+            </div>
+            <div class="obs-moon-badge">
+              <span>${moonPhase.icon}</span>
+              <span>${moonPhase.name}</span>
+              <span class="obs-illum">${illumPct}%</span>
+            </div>
+          </div>
+          <div class="obs-card-body">
+            <div class="obs-row">
+              <div class="obs-item">
+                <span class="obs-label">日出</span>
+                <span class="obs-val">${sunrise}</span>
+              </div>
+              <div class="obs-item">
+                <span class="obs-label">日落</span>
+                <span class="obs-val">${sunset}</span>
+              </div>
+              <div class="obs-item">
+                <span class="obs-label">日照</span>
+                <span class="obs-val">${daylightDisplay}</span>
+              </div>
+            </div>
+            <div class="obs-dark-banner">
+              <span class="dark-banner-label">🌌 完全黑暗 (極光)</span>
+              <span class="dark-banner-val dark-period">${darkDisplay}</span>
+            </div>
+            <div class="obs-row">
+              <div class="obs-item">
+                <span class="obs-label">月出</span>
+                <span class="obs-val">${moonrise}</span>
+              </div>
+              <div class="obs-item">
+                <span class="obs-label">月落</span>
+                <span class="obs-val">${moonset}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
       }
     }
+
+    // 視圖切換邏輯
+    const btnViewCards = document.getElementById("btnViewCards");
+    const btnViewTable = document.getElementById("btnViewTable");
+    const tableContainer = document.getElementById("tableContainer");
+    const cardsContainer = document.getElementById("cardsContainer");
+
+    function setViewMode(mode) {
+      if (mode === 'cards') {
+        cardsContainer.style.display = 'grid';
+        tableContainer.style.display = 'none';
+        btnViewCards.classList.add('active');
+        btnViewTable.classList.remove('active');
+      } else {
+        tableContainer.style.display = 'block';
+        cardsContainer.style.display = 'none';
+        btnViewTable.classList.add('active');
+        btnViewCards.classList.remove('active');
+      }
+    }
+
+    btnViewCards.addEventListener("click", () => setViewMode('cards'));
+    btnViewTable.addEventListener("click", () => setViewMode('table'));
+
+    // 初始檢視模式：手機端預設卡片，桌面端預設表格
+    setViewMode(window.innerWidth <= 768 ? 'cards' : 'table');
 
     // 初始化年份選單
     const now = new Date();
@@ -498,6 +1040,12 @@
     function openModal() {
       modal.style.display = "flex";
       initMap();
+      const [latStr, lngStr] = citySelect.value.split(',');
+      const cLat = parseFloat(latStr);
+      const cLng = parseFloat(lngStr);
+      if (!isNaN(cLat) && !isNaN(cLng)) {
+        leafletMap.setView([cLat, cLng], 6);
+      }
       setTimeout(() => {
         leafletMap.invalidateSize();
       }, 150);
@@ -511,6 +1059,326 @@
     closeMapBtn.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
+    });
+
+    // ==========================================
+    // 全球極光城市目錄資料庫 (依洲、國家詳細分類，中英文並列)
+    // ==========================================
+    const globalAuroraData = [
+      {
+        continentKey: "europe",
+        continentName: "🇪🇺 歐洲 (Europe)",
+        countries: [
+          {
+            countryName: "🇸🇪 瑞典 (Sweden)",
+            cities: [
+              { nameZh: "阿比斯庫", nameEn: "Abisko", lat: 68.3495, lng: 18.8312, tz: "Europe/Stockholm", tag: "極光最佳微氣候觀測站" },
+              { nameZh: "基律納", nameEn: "Kiruna", lat: 67.8558, lng: 20.2253, tz: "Europe/Stockholm", tag: "瑞典最北鐵道大城" },
+              { nameZh: "尤卡斯耶爾維", nameEn: "Jukkasjärvi", lat: 67.8517, lng: 20.5925, tz: "Europe/Stockholm", tag: "世界首座冰旅館" },
+              { nameZh: "約克莫克", nameEn: "Jokkmokk", lat: 66.6067, lng: 19.8242, tz: "Europe/Stockholm", tag: "北極圈薩米古老冬市" },
+              { nameZh: "呂勒奧", nameEn: "Luleå", lat: 65.5848, lng: 22.1567, tz: "Europe/Stockholm", tag: "波的尼亞灣冰上公路" }
+            ]
+          },
+          {
+            countryName: "🇳🇴 挪威 (Norway)",
+            cities: [
+              { nameZh: "特羅姆瑟", nameEn: "Tromsø", lat: 69.6492, lng: 18.9553, tz: "Europe/Oslo", tag: "北極圈極光之都" },
+              { nameZh: "阿爾塔", nameEn: "Alta", lat: 69.9689, lng: 23.2717, tz: "Europe/Oslo", tag: "極光大教堂與岩畫" },
+              { nameZh: "希爾克內斯", nameEn: "Kirkenes", lat: 69.7269, lng: 30.0450, tz: "Europe/Oslo", tag: "挪俄邊境與帝王蟹" },
+              { nameZh: "斯沃爾韋爾 / 羅弗敦", nameEn: "Svolvær / Lofoten", lat: 68.2343, lng: 14.5683, tz: "Europe/Oslo", tag: "最美峽灣群島極光" },
+              { nameZh: "朗伊爾城 / 斯瓦巴", nameEn: "Longyearbyen / Svalbard", lat: 78.2232, lng: 15.6267, tz: "Europe/Oslo", tag: "緯度78° 世界最北城鎮" },
+              { nameZh: "納爾維克", nameEn: "Narvik", lat: 68.4385, lng: 17.4273, tz: "Europe/Oslo", tag: "高山纜車俯瞰峽灣極光" },
+              { nameZh: "博多", nameEn: "Bodø", lat: 67.2804, lng: 14.4049, tz: "Europe/Oslo", tag: "北極圈門戶海港" },
+              { nameZh: "北角", nameEn: "North Cape / Nordkapp", lat: 71.1710, lng: 25.7831, tz: "Europe/Oslo", tag: "歐洲大陸最北端懸崖" }
+            ]
+          },
+          {
+            countryName: "🇫🇮 芬蘭 (Finland)",
+            cities: [
+              { nameZh: "羅瓦涅米", nameEn: "Rovaniemi", lat: 66.5039, lng: 25.7294, tz: "Europe/Helsinki", tag: "聖誕老人官方故鄉" },
+              { nameZh: "伊納里", nameEn: "Inari", lat: 68.9060, lng: 27.0278, tz: "Europe/Helsinki", tag: "伊納里湖薩米神聖聖地" },
+              { nameZh: "薩利色爾卡", nameEn: "Saariselkä", lat: 68.4194, lng: 27.4297, tz: "Europe/Helsinki", tag: "經典玻璃穹頂屋度假村" },
+              { nameZh: "列維", nameEn: "Levi / Kittilä", lat: 67.8044, lng: 24.8082, tz: "Europe/Helsinki", tag: "芬蘭頂級雪場極光" },
+              { nameZh: "庫薩莫 / 魯卡", nameEn: "Kuusamo / Ruka", lat: 65.9647, lng: 29.1764, tz: "Europe/Helsinki", tag: "國家公園針葉林雪原" },
+              { nameZh: "凱米", nameEn: "Kemi", lat: 65.7333, lng: 24.5667, tz: "Europe/Helsinki", tag: "破冰船桑普號與雪堡" },
+              { nameZh: "烏茨約基", nameEn: "Utsjoki", lat: 69.9079, lng: 27.0278, tz: "Europe/Helsinki", tag: "歐盟最北端原始村落" }
+            ]
+          },
+          {
+            countryName: "🇮🇸 冰島 (Iceland)",
+            cities: [
+              { nameZh: "雷克雅維克", nameEn: "Reykjavík", lat: 64.1466, lng: -21.9426, tz: "Atlantic/Reykjavik", tag: "冰島首都與海岸線" },
+              { nameZh: "阿克雷里", nameEn: "Akureyri", lat: 65.6835, lng: -18.0878, tz: "Atlantic/Reykjavik", tag: "北方之都峽灣星空" },
+              { nameZh: "維克鎮", nameEn: "Vík í Mýrdal", lat: 63.4186, lng: -19.0060, tz: "Atlantic/Reykjavik", tag: "黑沙灘玄武岩極光" },
+              { nameZh: "霍芬", nameEn: "Höfn", lat: 64.2539, lng: -15.2082, tz: "Atlantic/Reykjavik", tag: "瓦特納巨型冰川門戶" },
+              { nameZh: "米湖", nameEn: "Mývatn", lat: 65.6417, lng: -16.9125, tz: "Atlantic/Reykjavik", tag: "火山地熱奇景星空" },
+              { nameZh: "格倫達菲厄澤", nameEn: "Grundarfjörður", lat: 64.9247, lng: -23.2528, tz: "Atlantic/Reykjavik", tag: "經典教堂山經典極光" },
+              { nameZh: "伊薩菲厄澤", nameEn: "Ísafjörður", lat: 66.0748, lng: -23.1251, tz: "Atlantic/Reykjavik", tag: "絕美西峽灣首府" },
+              { nameZh: "埃伊爾斯塔濟", nameEn: "Egilsstaðir", lat: 65.2669, lng: -14.3948, tz: "Atlantic/Reykjavik", tag: "東部峽灣深林中心" }
+            ]
+          },
+          {
+            countryName: "🇬🇱 丹麥格陵蘭 (Greenland)",
+            cities: [
+              { nameZh: "伊盧利薩特", nameEn: "Ilulissat", lat: 69.2198, lng: -51.0986, tz: "America/Nuuk", tag: "聯合國世界遺產冰峽灣" },
+              { nameZh: "努克", nameEn: "Nuuk", lat: 64.1814, lng: -51.6941, tz: "America/Nuuk", tag: "格陵蘭繽紛首府" },
+              { nameZh: "康克魯斯瓦格", nameEn: "Kangerlussuaq", lat: 67.0106, lng: -50.6894, tz: "America/Nuuk", tag: "內陸晴朗高機率極光點" },
+              { nameZh: "塔席拉克", nameEn: "Tasiilaq", lat: 65.6145, lng: -37.6368, tz: "America/Nuuk", tag: "東格陵蘭冰山群環繞" }
+            ]
+          },
+          {
+            countryName: "🇬🇧 英國蘇格蘭 (United Kingdom)",
+            cities: [
+              { nameZh: "設德蘭群島", nameEn: "Shetland / Lerwick", lat: 60.1545, lng: -1.1493, tz: "Europe/London", tag: "英國最北端暗夜觀測" },
+              { nameZh: "奧克尼群島", nameEn: "Orkney / Kirkwall", lat: 58.9809, lng: -2.9605, tz: "Europe/London", tag: "新石器巨石陣極光" },
+              { nameZh: "因弗內斯", nameEn: "Inverness", lat: 57.4778, lng: -4.2247, tz: "Europe/London", tag: "蘇格蘭高地首府" },
+              { nameZh: "天空島", nameEn: "Isle of Skye", lat: 57.4125, lng: -6.1960, tz: "Europe/London", tag: "純淨無光害海岸山脈" }
+            ]
+          }
+        ]
+      },
+      {
+        continentKey: "namerica",
+        continentName: "🌎 北美洲 (North America)",
+        countries: [
+          {
+            countryName: "🇨🇦 加拿大 (Canada)",
+            cities: [
+              { nameZh: "黃刀鎮", nameEn: "Yellowknife", lat: 62.4540, lng: -114.3718, tz: "America/Yellowknife", tag: "世界極光之都 3天95%機率" },
+              { nameZh: "白馬市", nameEn: "Whitehorse", lat: 60.7212, lng: -135.0568, tz: "America/Whitehorse", tag: "育空首府 溫泉賞極光" },
+              { nameZh: "丘吉爾鎮", nameEn: "Churchill", lat: 58.7684, lng: -94.1650, tz: "America/Rainy_River", tag: "北極熊之都 哈德遜灣" },
+              { nameZh: "道森市", nameEn: "Dawson City", lat: 64.0601, lng: -139.4320, tz: "America/Whitehorse", tag: "傳奇淘金古城夜空" },
+              { nameZh: "班夫國家公園", nameEn: "Banff", lat: 51.1784, lng: -115.5708, tz: "America/Edmonton", tag: "洛磯山脈湖光極光倒影" },
+              { nameZh: "賈斯珀國家公園", nameEn: "Jasper", lat: 52.8737, lng: -118.0814, tz: "America/Edmonton", tag: "全球第二大暗空保護區" },
+              { nameZh: "麥克默里堡", nameEn: "Fort McMurray", lat: 56.7264, lng: -111.3803, tz: "America/Edmonton", tag: "亞伯達省北部極光勝地" },
+              { nameZh: "伊魁特", nameEn: "Iqaluit", lat: 63.7467, lng: -68.5170, tz: "America/Iqaluit", tag: "努納武特因紐特極北首府" }
+            ]
+          },
+          {
+            countryName: "🇺🇸 美國阿拉斯加 (United States)",
+            cities: [
+              { nameZh: "費爾班克斯", nameEn: "Fairbanks", lat: 64.8378, lng: -147.7164, tz: "America/Anchorage", tag: "黃金心臟 北美極光重鎮" },
+              { nameZh: "安克拉治", nameEn: "Anchorage", lat: 61.2181, lng: -149.9003, tz: "America/Anchorage", tag: "阿拉斯加最大交通樞紐城" },
+              { nameZh: "烏特恰維克", nameEn: "Utqiaġvik / Barrow", lat: 71.2906, lng: -156.7886, tz: "America/Anchorage", tag: "美利堅合眾國最北點" },
+              { nameZh: "諾姆", nameEn: "Nome", lat: 64.5011, lng: -165.4064, tz: "America/Anchorage", tag: "白令海峽雪橇終點站" },
+              { nameZh: "寇迪亞克", nameEn: "Kodiak", lat: 57.7900, lng: -152.4072, tz: "America/Anchorage", tag: "太平洋大島海洋極光" },
+              { nameZh: "迪納利國家公園", nameEn: "Denali National Park", lat: 63.1148, lng: -151.1926, tz: "America/Anchorage", tag: "北美第一高峰山巔星夜" },
+              { nameZh: "馬凱特 / 蘇必略湖", nameEn: "Marquette", lat: 46.5436, lng: -87.3954, tz: "America/Detroit", tag: "五大湖上半島純淨湖畔" }
+            ]
+          }
+        ]
+      },
+      {
+        continentKey: "asia",
+        continentName: "🌏 亞洲 (Asia)",
+        countries: [
+          {
+            countryName: "🇨🇳 中國 (China)",
+            cities: [
+              { nameZh: "漠河 / 北極村", nameEn: "Mohe / Arctic Village", lat: 52.9722, lng: 122.5342, tz: "Asia/Shanghai", tag: "神州北極界江極光" },
+              { nameZh: "呼倫貝爾", nameEn: "Hulunbuir", lat: 49.2120, lng: 119.7540, tz: "Asia/Shanghai", tag: "大草原廣袤暗夜星空" }
+            ]
+          },
+          {
+            countryName: "🇷🇺 俄羅斯 (Russia)",
+            cities: [
+              { nameZh: "摩爾曼斯克", nameEn: "Murmansk", lat: 68.9585, lng: 33.0827, tz: "Europe/Moscow", tag: "北極圈最大不凍港城" },
+              { nameZh: "捷里別爾卡", nameEn: "Teriberka", lat: 69.1643, lng: 35.1436, tz: "Europe/Moscow", tag: "北冰洋邊緣世界盡頭" },
+              { nameZh: "雅庫次克", nameEn: "Yakutsk", lat: 62.0355, lng: 129.6755, tz: "Asia/Yakutsk", tag: "世界極寒凍土之城" }
+            ]
+          }
+        ]
+      },
+      {
+        continentKey: "southern",
+        continentName: "🌐 大洋洲與南半球（南極光勝地）(Southern Hemisphere)",
+        countries: [
+          {
+            countryName: "🇦🇺 澳洲 (Australia)",
+            cities: [
+              { nameZh: "荷巴特 / 塔斯馬尼亞", nameEn: "Hobart / Tasmania", lat: -42.8821, lng: 147.3272, tz: "Australia/Hobart", tag: "澳洲最佳南極光基地" },
+              { nameZh: "墨爾本南端海岸", nameEn: "Melbourne Coast", lat: -38.3500, lng: 144.9000, tz: "Australia/Melbourne", tag: "莫寧頓半島海灣南極光" }
+            ]
+          },
+          {
+            countryName: "🇳🇿 紐西蘭 (New Zealand)",
+            cities: [
+              { nameZh: "蒂卡波湖", nameEn: "Lake Tekapo", lat: -44.0047, lng: 170.4771, tz: "Pacific/Auckland", tag: "國際暗空金牌保護區" },
+              { nameZh: "皇后鎮", nameEn: "Queenstown", lat: -45.0312, lng: 168.6626, tz: "Pacific/Auckland", tag: "南阿爾卑斯湖畔南極光" },
+              { nameZh: "斯圖爾特島", nameEn: "Stewart Island / Rakiura", lat: -46.8999, lng: 168.1257, tz: "Pacific/Auckland", tag: "毛利語『發光的天空』" },
+              { nameZh: "但尼丁 / 奧塔哥", nameEn: "Dunedin", lat: -45.8788, lng: 170.5028, tz: "Pacific/Auckland", tag: "奧塔哥半島海岸南極光" }
+            ]
+          },
+          {
+            countryName: "🇦🇷 / 🇨🇱 南美洲 (South America)",
+            cities: [
+              { nameZh: "烏斯懷亞", nameEn: "Ushuaia, Argentina", lat: -54.8019, lng: -68.3030, tz: "America/Argentina/Ushuaia", tag: "世界最南端世界盡頭之城" },
+              { nameZh: "蓬塔阿雷納斯", nameEn: "Punta Arenas, Chile", lat: -53.1638, lng: -70.9171, tz: "America/Punta_Arenas", tag: "麥哲倫海峽極南港口" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // 全球極光城市彈窗控制
+    const auroraModal = document.getElementById("auroraModal");
+    const openAuroraBtn = document.getElementById("openAuroraBtn");
+    const closeAuroraBtn = document.getElementById("closeAuroraBtn");
+    const auroraSearchInput = document.getElementById("auroraSearchInput");
+    const auroraListContainer = document.getElementById("auroraListContainer");
+    const continentTabs = document.getElementById("continentTabs");
+
+    let currentContinentFilter = "all";
+
+    function renderAuroraList(searchQuery = "") {
+      auroraListContainer.innerHTML = "";
+      const q = searchQuery.trim().toLowerCase();
+
+      let totalMatches = 0;
+
+      globalAuroraData.forEach(continent => {
+        if (currentContinentFilter !== "all" && continent.continentKey !== currentContinentFilter) {
+          return;
+        }
+
+        // 搜尋過濾國家與城市
+        const matchedCountries = [];
+        continent.countries.forEach(country => {
+          const matchedCities = country.cities.filter(c => {
+            if (!q) return true;
+            return c.nameZh.toLowerCase().includes(q) ||
+                   c.nameEn.toLowerCase().includes(q) ||
+                   country.countryName.toLowerCase().includes(q) ||
+                   continent.continentName.toLowerCase().includes(q) ||
+                   c.tag.toLowerCase().includes(q);
+          });
+
+          if (matchedCities.length > 0) {
+            matchedCountries.push({
+              countryName: country.countryName,
+              cities: matchedCities
+            });
+          }
+        });
+
+        if (matchedCountries.length > 0) {
+          totalMatches += matchedCountries.reduce((sum, c) => sum + c.cities.length, 0);
+
+          const cBlock = document.createElement("div");
+          cBlock.className = "continent-block";
+
+          const cTitle = document.createElement("div");
+          cTitle.className = "continent-title";
+          cTitle.textContent = continent.continentName;
+          cBlock.appendChild(cTitle);
+
+          matchedCountries.forEach(country => {
+            const countryBlock = document.createElement("div");
+            countryBlock.className = "country-block";
+
+            const countryHeader = document.createElement("div");
+            countryHeader.className = "country-header";
+            countryHeader.textContent = country.countryName;
+            countryBlock.appendChild(countryHeader);
+
+            const grid = document.createElement("div");
+            grid.className = "cities-grid";
+
+            country.cities.forEach(city => {
+              const valueStr = `${city.lat},${city.lng},${city.tz}`;
+              const isSelected = citySelect.value === valueStr;
+
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `city-card-btn ${isSelected ? "active-city" : ""}`;
+              btn.innerHTML = `
+                <div class="city-name-zh">
+                  <span>${city.nameZh}</span>
+                  ${isSelected ? '<span style="color:#10b981;font-size:0.8rem;">✓ 目前選擇</span>' : ''}
+                </div>
+                <div class="city-name-en">${city.nameEn}</div>
+                <div class="city-card-tag">${city.tag}</div>
+              `;
+              btn.onclick = () => selectGlobalCity(city);
+              grid.appendChild(btn);
+            });
+
+            countryBlock.appendChild(grid);
+            cBlock.appendChild(countryBlock);
+          });
+
+          auroraListContainer.appendChild(cBlock);
+        }
+      });
+
+      if (totalMatches === 0) {
+        auroraListContainer.innerHTML = `
+          <div class="no-results-msg">
+            🔍 找不到符合「${searchQuery}」的極光城市，請嘗試其他關鍵字（例: 黃刀, Abisko, 費爾班克斯, 冰島...）
+          </div>
+        `;
+      }
+    }
+
+    function selectGlobalCity(city) {
+      const valueStr = `${city.lat},${city.lng},${city.tz}`;
+      const displayName = `${city.nameZh} (${city.nameEn})`;
+
+      let found = false;
+      const options = citySelect.querySelectorAll("option");
+      for (const opt of options) {
+        if (opt.value === valueStr) {
+          citySelect.value = valueStr;
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) {
+        let globalGroup = citySelect.querySelector("optgroup[data-global='true']");
+        if (!globalGroup) {
+          globalGroup = document.createElement("optgroup");
+          globalGroup.label = "🌌 全球極光勝地 (Global Aurora)";
+          globalGroup.setAttribute("data-global", "true");
+          citySelect.appendChild(globalGroup);
+        }
+        const newOpt = document.createElement("option");
+        newOpt.value = valueStr;
+        newOpt.textContent = displayName;
+        globalGroup.appendChild(newOpt);
+        citySelect.value = valueStr;
+      }
+
+      closeAuroraModal();
+      renderMonth();
+    }
+
+    function openAuroraModal() {
+      auroraModal.style.display = "flex";
+      renderAuroraList(auroraSearchInput.value);
+    }
+
+    function closeAuroraModal() {
+      auroraModal.style.display = "none";
+    }
+
+    openAuroraBtn.addEventListener("click", openAuroraModal);
+    closeAuroraBtn.addEventListener("click", closeAuroraModal);
+    auroraModal.addEventListener("click", (e) => {
+      if (e.target === auroraModal) closeAuroraModal();
+    });
+
+    auroraSearchInput.addEventListener("input", (e) => {
+      renderAuroraList(e.target.value);
+    });
+
+    continentTabs.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        continentTabs.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentContinentFilter = btn.getAttribute("data-continent");
+        renderAuroraList(auroraSearchInput.value);
+      });
     });
   </script>
 </body>
