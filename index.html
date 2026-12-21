@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冰島研究社－吉特事件簿｜實用工具目錄</title>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #1e293b;
+      --bg-card-hover: #24334b;
+      --bg-inner: #0f172a;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --accent-deeper: #0369a1;
+      --aurora: #10b981;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 90% 10%, rgba(16, 185, 129, 0.10), transparent 70%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 16px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+
+    .page-header p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--bg-card-hover);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tool-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .tool-icon.aurora {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .tool-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .tool-url-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-inner);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    .tool-url-text {
+      font-size: 0.86rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .tool-url-text:hover {
+      text-decoration: underline;
+    }
+
+    .tool-url-badge {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      vertical-align: middle;
+    }
+
+    .tool-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-deeper) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-open:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-copy {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .btn-copy.copied {
+      border-color: var(--aurora);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    @media (max-width: 600px) {
+      .tool-card {
+        padding: 18px 16px;
+      }
+      .tool-url-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tool-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Footer（與 iceland_sun_time_lookup.html / line_join_tracker.html 一致） */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3);
+    }
+
+    .fb-link:hover {
+      background-color: #166fe5;
+      transform: translateY(-1px);
+    }
+
+    .fb-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .copyright-text span {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="page-badge">🇮🇸 冰島研究社－吉特事件簿</div>
+      <h1>冰島研究社實用工具入口</h1>
+      <p>整理目前社團與 LINE 群組可用的線上查詢工具</p>
+    </header>
+
+    <main class="tool-grid">
+      <!-- 工具 1：冰島天文觀測月曆 -->
+      <article class="tool-card">
+        <div class="tool-top">
+          <div class="tool-title-group">
+            <span class="tool-icon aurora" aria-hidden="true">🌌</span>
+            <h2 class="tool-title">冰島旅遊 20 大熱門城鎮天文觀測月曆</h2>
+          </div>
+          <span class="tool-tag">旅遊／極光查詢</span>
+        </div>
+        <p class="tool-desc">
+          查詢冰島 20 大熱門城鎮與全球極光勝地的每日日出、日落、日照時長、民用／航海／天文暮光與黑夜觀星極光時段，支援月曆表格、手機卡片檢視與互動地圖選點。
+        </p>
+        <div class="tool-url-bar">
+          <a class="tool-url-text" href="./iceland_sun_time_lookup.html">
+            https://guiterevent.github.io/IcelandGroup/iceland_sun_time_lookup.html
+          </a>
+          <div class="tool-actions">
+            <button type="button" class="btn-copy" data-copy="https://guiterevent.github.io/IcelandGroup/iceland_sun_time_lookup.html">複製網址</button>
+            <a class="btn-open" href="./iceland_sun_time_lookup.html">前往使用 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 工具 2：LINE 群組冰友入群時間與發言統計查詢 -->
+      <article class="tool-card">
+        <div class="tool-top">
+          <div class="tool-title-group">
+            <span class="tool-icon" aria-hidden="true">💬</span>
+            <h2 class="tool-title">冰島研究社 LINE 群組冰友入群時間與發言統計查詢</h2>
+          </div>
+          <span class="tool-tag">群組紀錄查詢</span>
+        </div>
+        <p class="tool-desc">
+          查詢 A / B / C / D 四大群冰友的入群日期時間、歷史累計發言次數、群組發言總排名與前 10 次發言紀錄（需輸入群組公告通關密碼與完全相符之 LINE 暱稱）。
+        </p>
+        <div class="tool-url-bar">
+          <a class="tool-url-text" href="https://pse.is/a2etnb" target="_blank" rel="noopener noreferrer">
+            <span class="tool-url-badge">短網址</span>https://pse.is/a2etnb
+          </a>
+          <div class="tool-actions">
+            <button type="button" class="btn-copy" data-copy="https://pse.is/a2etnb">複製短網址</button>
+            <a class="btn-open" href="https://pse.is/a2etnb" target="_blank" rel="noopener noreferrer">前往使用 →</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <a class="fb-link" href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        加入 FB 社團：冰島研究社
+      </a>
+      <div class="copyright-text">
+        © <span>冰島研究社-吉特事件簿</span> ｜ 冰島旅遊與社團實用工具目錄
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+      document.querySelectorAll(".btn-copy").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const url = btn.dataset.copy;
+          const originalText = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(url);
+          } catch (_) {
+            const ta = document.createElement("textarea");
+            ta.value = url;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          btn.textContent = "✓ 已複製";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove("copied");
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
