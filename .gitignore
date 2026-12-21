@@ -1,0 +1,7 @@
+# Raw LINE chat logs and local secrets must never be committed to the public GitLab Pages repo
+*.txt
+raw_logs/
+config.json
+__pycache__/
+.DS_Store
+Thumbs.db

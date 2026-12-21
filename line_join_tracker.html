@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冰島研究社 LINE 群組冰友入群時間與發言統計查詢</title>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #1e293b;
+      --bg-card-soft: #162032;
+      --bg-input: #0f172a;
+      --border: #334155;
+      --border-focus: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --accent-deeper: #0369a1;
+      --aurora: #10b981;
+      --aurora-bg: rgba(16, 185, 129, 0.14);
+      --ice-bg: rgba(56, 189, 248, 0.14);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.13);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.13);
+      --danger-border: rgba(248, 113, 113, 0.45);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 90% 10%, rgba(16, 185, 129, 0.10), transparent 70%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--ice-bg);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.32rem, 3.8vw, 1.88rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+
+    .page-subtitle-right {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Protocol / Alert banners */
+    .banner {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      border: 1px solid transparent;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #fecaca;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: #fde68a;
+    }
+
+    .banner-info {
+      background: var(--ice-bg);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .banner strong {
+      color: #ffffff;
+    }
+
+    /* Group meta bar (shown right after password verification) */
+    .meta-bar {
+      display: none;
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.26) 0%, rgba(16, 185, 129, 0.16) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .meta-bar.show {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-bar-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-bar-title {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-bar-range {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+
+    .meta-bar-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .meta-bar-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* Form controls */
+    .form-section-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .group-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .group-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-radius: var(--radius-md);
+      padding: 11px 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .group-tab:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .group-tab.active {
+      background: linear-gradient(135deg, var(--accent-deeper) 0%, var(--accent-dark) 100%);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 16px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .field-header label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .link-btn:hover {
+      color: var(--accent);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: #f8fafc;
+      font-size: 0.98rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.has-toggle {
+      padding-right: 48px;
+    }
+
+    .text-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .pwd-toggle:hover {
+      color: #f8fafc;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 20px;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 60%, #0d9488 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Result section */
+    .result-section {
+      display: none;
+    }
+
+    .result-section.show {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-nick-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-deeper);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .result-nick {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-all;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-value {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .stat-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .source-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .source-tag.sys {
+      background: var(--aurora-bg);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .source-tag.first-msg {
+      background: var(--ice-bg);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    /* Multi-join / overlap details box */
+    .overlap-box {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .overlap-box.show {
+      display: block;
+    }
+
+    .overlap-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin: 0 0 8px;
+    }
+
+    .overlap-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #fef3c7;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overlap-list li {
+      margin-bottom: 3px;
+    }
+
+    /* First 10 messages list */
+    .messages-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 12px;
+      gap: 8px;
+    }
+
+    .messages-heading h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+
+    .messages-heading span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .msg-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .msg-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .msg-time {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .msg-content {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-content.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .msg-expand-btn {
+      margin-top: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .msg-expand-btn:hover {
+      background: var(--ice-bg);
+      border-color: var(--accent);
+    }
+
+    .empty-msgs {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 18px;
+      background: var(--bg-input);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+    }
+
+    /* Notice / Instructions box */
+    .notice-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .notice-title {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notice-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notice-list li {
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .notice-list li.notice-warn {
+      border-left-color: var(--warn);
+    }
+
+    .notice-list strong {
+      color: #f8fafc;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3);
+    }
+
+    .fb-link:hover {
+      background-color: #166fe5;
+      transform: translateY(-1px);
+    }
+
+    .fb-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .copyright-text span {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="page-badge">🇮🇸 冰島研究社－吉特事件簿</div>
+      <h1>冰島研究社 LINE 群組冰友入群時間與發言統計查詢</h1>
+      <p id="overallRangeSubtitle" class="page-subtitle-right">統計區間：載入中...</p>
+    </header>
+
+    <!-- 環境警告（例如使用 file:// 開啟導致 Web Crypto API 無法使用） -->
+    <div id="envBanner" class="banner banner-danger" role="alert"></div>
+
+    <!-- 群組資料起訖日期區間卡片（密碼驗證成功後優先顯示於上方） -->
+    <section id="metaBar" class="meta-bar" aria-live="polite">
+      <div class="meta-bar-main">
+        <div class="meta-bar-title">📅 <span id="metaGroupLabel">A群</span> 對話紀錄資料區間（精確至分鐘）</div>
+        <div id="metaDateRange" class="meta-bar-range">—</div>
+        <div id="metaGeneratedAt" class="meta-bar-sub"></div>
+      </div>
+      <div id="metaSpeakerPill" class="meta-bar-pill">—</div>
+    </section>
+
+    <!-- 查詢表單卡片 -->
+    <section class="card">
+      <form id="queryForm" novalidate>
+        <span class="form-section-label">1. 選擇查詢群組</span>
+        <div class="group-tabs" role="radiogroup" aria-label="群組選擇">
+          <button type="button" class="group-tab active" data-group="A" aria-pressed="true">A群</button>
+          <button type="button" class="group-tab" data-group="B" aria-pressed="false">B群</button>
+          <button type="button" class="group-tab" data-group="C" aria-pressed="false">C群</button>
+          <button type="button" class="group-tab" data-group="D" aria-pressed="false">D群</button>
+        </div>
+
+        <div class="input-grid">
+          <div class="field">
+            <div class="field-header">
+              <label for="passwordInput">2. 群組通關密碼</label>
+              <button type="button" id="clearPwdBtn" class="link-btn" style="display:none;">清除已暫存密碼</button>
+            </div>
+            <div class="input-wrap">
+              <input type="password" id="passwordInput" class="text-input has-toggle" placeholder="請輸入群組公告通關密碼"
+                autocomplete="current-password" required>
+              <button type="button" id="togglePwdBtn" class="pwd-toggle" aria-label="顯示或隱藏密碼"
+                title="顯示／隱藏密碼">顯示</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="nicknameInput">3. LINE 暱稱（須完全相符）</label>
+            </div>
+            <div class="input-wrap">
+              <input type="text" id="nicknameInput" class="text-input" placeholder="請輸入完整 LINE 暱稱（含符號與表情）"
+                autocomplete="off" spellcheck="false" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" id="queryBtn" class="btn-primary">開始查詢</button>
+          <span id="statusText" class="status-text" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- 錯誤或查無資料提示 -->
+    <div id="feedbackBanner" class="banner" role="alert"></div>
+
+    <!-- 查詢結果卡片 -->
+    <section id="resultSection" class="card result-section" aria-live="polite">
+      <div class="result-header">
+        <div class="result-nick-wrap">
+          <span id="resGroupChip" class="group-chip">A群</span>
+          <span id="resNickname" class="result-nick"></span>
+        </div>
+        <span id="resTrimHint" class="status-text" style="display:none;"></span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">
+            <span>入群日期時間</span>
+            <span id="resJoinSource" class="source-tag"></span>
+          </div>
+          <div id="resJoinTime" class="stat-value">—</div>
+          <div id="resJoinSub" class="stat-sub"></div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label"><span>發言總次數</span></div>
+          <div id="resMsgCount" class="stat-value">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label"><span>群組發言總排名</span></div>
+          <div id="resRank" class="stat-value">—</div>
+          <div id="resRankSub" class="stat-sub">同發言次數採並列排名</div>
+        </div>
+      </div>
+
+      <!-- 多筆入群／重疊紀錄提醒 -->
+      <div id="overlapBox" class="overlap-box">
+        <p class="overlap-title">⚠️ 偵測到此暱稱有多筆入群或重疊紀錄，可能是曾退群重加，或群內有完全同名的群友造成合併計算</p>
+        <ul id="overlapList" class="overlap-list"></ul>
+      </div>
+
+      <!-- 前 10 次發言紀錄 -->
+      <div class="messages-heading">
+        <h3>💬 前 10 次發言紀錄</h3>
+        <span id="resMsgListSub">依時間順序排列</span>
+      </div>
+      <ul id="msgList" class="msg-list"></ul>
+      <div id="emptyMsgs" class="empty-msgs" style="display:none;">此暱稱目前僅有系統入群紀錄，尚無有效發言內容。</div>
+    </section>
+
+    <!-- 查詢說明 -->
+    <section class="notice-card" aria-label="查詢說明">
+      <h2 class="notice-title">📌 查詢說明</h2>
+      <ul class="notice-list">
+        <li class="notice-warn">
+          <strong>同名（菜市場名）重複計算說明：</strong>
+          因 LINE 匯出的對話紀錄不含個人專屬
+          ID，若群組內有<strong>暱稱完全相同（含符號與空白）</strong>的群友（例如常見菜市場名），系統無法區分，入群時間、發言次數、排名與發言內容將會<strong>合併／重複計算</strong>。
+        </li>
+        <li>
+          <strong>改名與完全相符說明：</strong>
+          請輸入與群組顯示完全一致的暱稱（含符號、大小寫、表情符號與空白）；若曾更改過暱稱，系統僅會顯示該暱稱時期的紀錄。
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <a class="fb-link" href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank"
+        rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+        加入 FB 社團：冰島研究社
+      </a>
+      <div class="copyright-text">
+        © <span>冰島研究社-吉特事件簿</span> ｜ 群組入群時間與發言統計查詢
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DATA_URL = "./data.enc.json";
+      const SESSION_PWD_KEY = "iceland_line_tracker_pwd";
+      const LONG_MSG_CHAR_LIMIT = 140;
+      const LONG_MSG_LINE_LIMIT = 4;
+
+      // DOM elements
+      const envBanner = document.getElementById("envBanner");
+      const overallRangeSubtitle = document.getElementById("overallRangeSubtitle");
+      const metaBar = document.getElementById("metaBar");
+      const metaGroupLabel = document.getElementById("metaGroupLabel");
+      const metaDateRange = document.getElementById("metaDateRange");
+      const metaGeneratedAt = document.getElementById("metaGeneratedAt");
+      const metaSpeakerPill = document.getElementById("metaSpeakerPill");
+
+      const queryForm = document.getElementById("queryForm");
+      const groupTabs = Array.from(document.querySelectorAll(".group-tab"));
+      const passwordInput = document.getElementById("passwordInput");
+      const togglePwdBtn = document.getElementById("togglePwdBtn");
+      const clearPwdBtn = document.getElementById("clearPwdBtn");
+      const nicknameInput = document.getElementById("nicknameInput");
+      const queryBtn = document.getElementById("queryBtn");
+      const statusText = document.getElementById("statusText");
+      const feedbackBanner = document.getElementById("feedbackBanner");
+
+      const resultSection = document.getElementById("resultSection");
+      const resGroupChip = document.getElementById("resGroupChip");
+      const resNickname = document.getElementById("resNickname");
+      const resTrimHint = document.getElementById("resTrimHint");
+      const resJoinSource = document.getElementById("resJoinSource");
+      const resJoinTime = document.getElementById("resJoinTime");
+      const resJoinSub = document.getElementById("resJoinSub");
+      const resMsgCount = document.getElementById("resMsgCount");
+      const resRank = document.getElementById("resRank");
+      const resRankSub = document.getElementById("resRankSub");
+      const overlapBox = document.getElementById("overlapBox");
+      const overlapList = document.getElementById("overlapList");
+      const resMsgListSub = document.getElementById("resMsgListSub");
+      const msgList = document.getElementById("msgList");
+      const emptyMsgs = document.getElementById("emptyMsgs");
+
+      // App state
+      let selectedGroup = "A";
+      let cachedEncData = null;
+      let loadingDataPromise = null;
+      let verifiedPassword = null;
+      let decryptedMeta = null;
+
+      // -----------------------------------------------------------------------
+      // Crypto helpers (compatible with build_data.py PBKDF2-SHA256 + AES-256-GCM)
+      // -----------------------------------------------------------------------
+
+      function isWebCryptoAvailable() {
+        return Boolean(window.crypto && window.crypto.subtle);
+      }
+
+      function base64ToBytes(b64) {
+        const binary = atob(b64);
+        const len = binary.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function sha256Hex(text) {
+        const data = new TextEncoder().encode(text);
+        const hashBuf = await crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuf), (b) =>
+          b.toString(16).padStart(2, "0")
+        ).join("");
+      }
+
+      async function decryptJsonBlob(b64Blob, secret, iterations) {
+        const raw = base64ToBytes(b64Blob);
+        if (raw.length < 44) {
+          throw new Error("Invalid encrypted payload");
+        }
+        const salt = raw.slice(0, 16);
+        const iv = raw.slice(16, 28);
+        const ciphertextWithTag = raw.slice(28);
+
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(secret),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+
+        const aesKey = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt,
+            iterations,
+            hash: "SHA-256",
+          },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv, tagLength: 128 },
+          aesKey,
+          ciphertextWithTag
+        );
+
+        const jsonStr = new TextDecoder("utf-8").decode(plainBuf);
+        return JSON.parse(jsonStr);
+      }
+
+      // -----------------------------------------------------------------------
+      // Data loading & UI helpers
+      // -----------------------------------------------------------------------
+
+      function showBanner(el, type, message) {
+        el.className = `banner banner-${type} show`;
+        el.textContent = message;
+      }
+
+      function hideBanner(el) {
+        el.className = "banner";
+        el.textContent = "";
+      }
+
+      function formatNumber(n) {
+        return Number(n).toLocaleString("zh-TW");
+      }
+
+      function updateOverallRangeDisplay(startTime, endTime) {
+        if (startTime && endTime && startTime !== "無紀錄" && endTime !== "無紀錄") {
+          overallRangeSubtitle.textContent = `統計區間：${startTime} ~ ${endTime}`;
+          overallRangeSubtitle.style.display = "block";
+        }
+      }
+
+      async function loadEncryptedData() {
+        if (cachedEncData) {
+          return cachedEncData;
+        }
+        if (loadingDataPromise) {
+          return loadingDataPromise;
+        }
+        loadingDataPromise = (async () => {
+          let resp;
+          try {
+            resp = await fetch(DATA_URL, { cache: "no-cache" });
+          } catch (err) {
+            throw new Error(
+              "無法讀取 data.enc.json。若您是直接雙擊開啟 HTML，請改以本地 HTTP 伺服器（例如 python -m http.server）或 HTTPS 網址開啟。"
+            );
+          }
+          if (!resp.ok) {
+            throw new Error(
+              `找不到加密資料檔 data.enc.json（HTTP ${resp.status}），請確認已執行 build_data.py 並放置於同資料夾。`
+            );
+          }
+          const json = await resp.json();
+          if (!json || !json.meta_encrypted || !json.records || !json.key_salt) {
+            throw new Error("data.enc.json 檔案格式不正確，請重新執行 build_data.py 產生。");
+          }
+          cachedEncData = json;
+          updateOverallRangeDisplay(json.overall_start_time, json.overall_end_time);
+          return cachedEncData;
+        })();
+
+        try {
+          return await loadingDataPromise;
+        } finally {
+          loadingDataPromise = null;
+        }
+      }
+
+      function renderMetaBarForGroup(groupId) {
+        if (!decryptedMeta || !decryptedMeta.groups) {
+          metaBar.classList.remove("show");
+          return;
+        }
+        if (decryptedMeta.overall_start_time && decryptedMeta.overall_end_time) {
+          updateOverallRangeDisplay(decryptedMeta.overall_start_time, decryptedMeta.overall_end_time);
+        } else {
+          const allGroups = Object.values(decryptedMeta.groups);
+          const starts = allGroups.map((g) => g.start_time).filter((v) => v && v !== "無紀錄").sort();
+          const ends = allGroups.map((g) => g.end_time).filter((v) => v && v !== "無紀錄").sort();
+          if (starts.length && ends.length) {
+            updateOverallRangeDisplay(starts[0], ends[ends.length - 1]);
+          }
+        }
+        const info = decryptedMeta.groups[groupId];
+        if (!info) {
+          metaGroupLabel.textContent = `${groupId}群`;
+          metaDateRange.textContent = "目前資料檔未包含此群組紀錄";
+          metaGeneratedAt.textContent = decryptedMeta.generated_at
+            ? `資料打包時間：${decryptedMeta.generated_at}`
+            : "";
+          metaSpeakerPill.textContent = "—";
+          metaBar.classList.add("show");
+          return;
+        }
+        metaGroupLabel.textContent = info.label || `${groupId}群`;
+        metaDateRange.textContent = `${info.start_time} ~ ${info.end_time}`;
+        const parts = [];
+        if (typeof info.total_messages === "number") {
+          parts.push(`共 ${formatNumber(info.total_messages)} 則有效發言`);
+        }
+        if (decryptedMeta.generated_at) {
+          parts.push(`資料打包時間：${decryptedMeta.generated_at}`);
+        }
+        metaGeneratedAt.textContent = parts.join(" ｜ ");
+        metaSpeakerPill.textContent = `發言成員：${formatNumber(info.total_speakers)} 人`;
+        metaBar.classList.add("show");
+      }
+
+      function renderResult(record, usedTrimFallback) {
+        resGroupChip.textContent = record.label || `${record.group}群`;
+        resNickname.textContent = record.nickname;
+
+        if (usedTrimFallback) {
+          resTrimHint.textContent = "（已自動略過您輸入時前後多餘的空白字元）";
+          resTrimHint.style.display = "inline";
+        } else {
+          resTrimHint.textContent = "";
+          resTrimHint.style.display = "none";
+        }
+
+        // 1. Join time & source tag
+        resJoinTime.textContent = record.join_time || "—";
+        const isSysJoin = record.join_source === "系統入群紀錄";
+        if (isSysJoin) {
+          resJoinSource.textContent = "系統入群紀錄";
+          resJoinSource.className = "source-tag sys";
+          resJoinSource.style.display = "inline-block";
+          resJoinSub.textContent = record.first_message_time
+            ? `首次發言時間：${record.first_message_time}`
+            : "查無發言紀錄（僅有系統入群紀錄）";
+        } else {
+          resJoinSource.textContent = "";
+          resJoinSource.style.display = "none";
+          resJoinSub.textContent = "";
+        }
+
+        // 2. Message count
+        resMsgCount.textContent = `${formatNumber(record.message_count)} 則`;
+
+        // 3. Rank
+        if (record.rank !== null && record.rank !== undefined && record.message_count > 0) {
+          resRank.textContent = `第 ${formatNumber(record.rank)} 名`;
+          resRankSub.textContent = `共 ${formatNumber(record.total_speakers)} 位發言成員（同次數並列）`;
+        } else {
+          resRank.textContent = "尚無排名";
+          resRankSub.textContent = `此群組共 ${formatNumber(record.total_speakers)} 位發言成員`;
+        }
+
+        // 4. Multi-join / overlap detection
+        const sysJoins = Array.isArray(record.system_join_times) ? record.system_join_times : [];
+        const hasMultiJoin = sysJoins.length >= 2;
+        const hasEarlierSpeech =
+          sysJoins.length >= 1 &&
+          Boolean(record.first_message_time) &&
+          record.first_message_time < sysJoins[0];
+
+        overlapList.innerHTML = "";
+        if (hasMultiJoin || hasEarlierSpeech) {
+          if (record.first_message_time) {
+            const li = document.createElement("li");
+            li.textContent = `首次有效發言時間：${record.first_message_time}${hasEarlierSpeech ? "（早於系統入群紀錄）" : ""
+              }`;
+            overlapList.appendChild(li);
+          }
+          sysJoins.forEach((t, idx) => {
+            const li = document.createElement("li");
+            li.textContent = `系統入群紀錄 #${idx + 1}：${t}`;
+            overlapList.appendChild(li);
+          });
+          overlapBox.classList.add("show");
+        } else {
+          overlapBox.classList.remove("show");
+        }
+
+        // 5. First 10 messages (strictly DOM / textContent for XSS safety)
+        const msgs = Array.isArray(record.first_messages) ? record.first_messages : [];
+        msgList.innerHTML = "";
+        if (msgs.length === 0) {
+          resMsgListSub.textContent = "共 0 筆";
+          emptyMsgs.style.display = "block";
+        } else {
+          resMsgListSub.textContent = `依時間順序顯示前 ${msgs.length} 筆`;
+          emptyMsgs.style.display = "none";
+
+          msgs.forEach((item, idx) => {
+            const li = document.createElement("li");
+            li.className = "msg-item";
+
+            const metaDiv = document.createElement("div");
+            metaDiv.className = "msg-meta";
+
+            const idxSpan = document.createElement("span");
+            idxSpan.className = "msg-index";
+            idxSpan.textContent = String(idx + 1);
+
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "msg-time";
+            timeSpan.textContent = item.time || "";
+
+            metaDiv.appendChild(idxSpan);
+            metaDiv.appendChild(timeSpan);
+            li.appendChild(metaDiv);
+
+            const contentText = item.content || "";
+            const p = document.createElement("p");
+            p.className = "msg-content";
+            p.textContent = contentText;
+            li.appendChild(p);
+
+            const lineCount = contentText.split("\n").length;
+            const isLong =
+              contentText.length > LONG_MSG_CHAR_LIMIT || lineCount > LONG_MSG_LINE_LIMIT;
+            if (isLong) {
+              p.classList.add("collapsed");
+              const toggleBtn = document.createElement("button");
+              toggleBtn.type = "button";
+              toggleBtn.className = "msg-expand-btn";
+              toggleBtn.textContent = "展開全文";
+              toggleBtn.addEventListener("click", () => {
+                const nowCollapsed = p.classList.toggle("collapsed");
+                toggleBtn.textContent = nowCollapsed ? "展開全文" : "收合內容";
+              });
+              li.appendChild(toggleBtn);
+            }
+
+            msgList.appendChild(li);
+          });
+        }
+
+        resultSection.classList.add("show");
+      }
+
+      function updateClearPwdButton() {
+        const hasSaved = Boolean(sessionStorage.getItem(SESSION_PWD_KEY));
+        clearPwdBtn.style.display = hasSaved ? "inline" : "none";
+      }
+
+      // -----------------------------------------------------------------------
+      // Event listeners
+      // -----------------------------------------------------------------------
+
+      groupTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          selectedGroup = tab.dataset.group;
+          groupTabs.forEach((btn) => {
+            const active = btn.dataset.group === selectedGroup;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+          });
+          if (decryptedMeta) {
+            renderMetaBarForGroup(selectedGroup);
+          }
+          hideBanner(feedbackBanner);
+        });
+      });
+
+      togglePwdBtn.addEventListener("click", () => {
+        const isPwd = passwordInput.type === "password";
+        passwordInput.type = isPwd ? "text" : "password";
+        togglePwdBtn.textContent = isPwd ? "隱藏" : "顯示";
+      });
+
+      clearPwdBtn.addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_PWD_KEY);
+        passwordInput.value = "";
+        verifiedPassword = null;
+        decryptedMeta = null;
+        metaBar.classList.remove("show");
+        resultSection.classList.remove("show");
+        hideBanner(feedbackBanner);
+        updateClearPwdButton();
+        statusText.textContent = "已清除暫存密碼";
+      });
+
+      queryForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideBanner(feedbackBanner);
+        resultSection.classList.remove("show");
+
+        if (!isWebCryptoAvailable()) {
+          showBanner(
+            envBanner,
+            "danger",
+            "目前瀏覽環境不支援 Web Crypto API（SubtleCrypto）。請透過 HTTPS 網址或本地伺服器（http://localhost）開啟此網頁，切勿以 file:// 直接開啟。"
+          );
+          return;
+        }
+
+        const password = passwordInput.value;
+        const rawNickname = nicknameInput.value;
+
+        if (!password) {
+          showBanner(feedbackBanner, "warn", "請先輸入群組通關密碼。");
+          passwordInput.focus();
+          return;
+        }
+        if (!rawNickname) {
+          showBanner(feedbackBanner, "warn", "請輸入要查詢的 LINE 暱稱。");
+          nicknameInput.focus();
+          return;
+        }
+
+        queryBtn.disabled = true;
+        try {
+          const encData = await loadEncryptedData();
+          const iterations = Number(encData.iterations) || 100000;
+
+          // Step 1: Decrypt meta_encrypted to verify password & show date range
+          if (verifiedPassword !== password || !decryptedMeta) {
+            statusText.textContent = "正在驗證群組密碼...";
+            try {
+              decryptedMeta = await decryptJsonBlob(
+                encData.meta_encrypted,
+                password,
+                iterations
+              );
+              verifiedPassword = password;
+              sessionStorage.setItem(SESSION_PWD_KEY, password);
+              updateClearPwdButton();
+            } catch (_err) {
+              verifiedPassword = null;
+              decryptedMeta = null;
+              metaBar.classList.remove("show");
+              sessionStorage.removeItem(SESSION_PWD_KEY);
+              updateClearPwdButton();
+              showBanner(feedbackBanner, "danger", "密碼錯誤，請確認群組公告密碼。");
+              statusText.textContent = "";
+              return;
+            }
+          }
+
+          // Password verified -> immediately display selected group's date range
+          renderMetaBarForGroup(selectedGroup);
+
+          // Step 2: Hash lookup key & decrypt personal record
+          statusText.textContent = "正在比對並解密個人紀錄...";
+          let matchedNickname = rawNickname;
+          let usedTrimFallback = false;
+
+          let recKey = await sha256Hex(
+            `${encData.key_salt}|${password}|${selectedGroup}|${rawNickname}`
+          );
+          let encRecordBlob = encData.records[recKey];
+
+          // 若輸入前後誤觸空白，先嚴格比對原字串；查無時再嘗試去除前後空白作為貼心輔助
+          if (!encRecordBlob) {
+            const trimmed = rawNickname.trim();
+            if (trimmed && trimmed !== rawNickname) {
+              const trimmedKey = await sha256Hex(
+                `${encData.key_salt}|${password}|${selectedGroup}|${trimmed}`
+              );
+              if (encData.records[trimmedKey]) {
+                matchedNickname = trimmed;
+                encRecordBlob = encData.records[trimmedKey];
+                usedTrimFallback = true;
+              }
+            }
+          }
+
+          if (!encRecordBlob) {
+            showBanner(
+              feedbackBanner,
+              "info",
+              `在 ${selectedGroup}群 紀錄中查無「${rawNickname}」，請確認群組別或暱稱字元（含空白、大小寫、符號與表情）是否完全一致，另外如果Eric有在他的Line內，將您的暱稱改名，這樣也會找不到，可先嘗試在您暱稱前面先加上「冰島_」，例如：「乖寶」請改用「冰島_乖寶」搜尋，如果還是不行，請直接詢問Eric。`
+            );
+            statusText.textContent = "";
+            return;
+          }
+
+          const recordSecret = `${password}|${selectedGroup}|${matchedNickname}`;
+          const record = await decryptJsonBlob(encRecordBlob, recordSecret, iterations);
+          renderResult(record, usedTrimFallback);
+          statusText.textContent = "查詢完成";
+        } catch (err) {
+          showBanner(
+            feedbackBanner,
+            "danger",
+            err && err.message ? err.message : "查詢過程發生未預期的錯誤，請稍後再試。"
+          );
+          statusText.textContent = "";
+        } finally {
+          queryBtn.disabled = false;
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // Init
+      // -----------------------------------------------------------------------
+
+      function init() {
+        if (!isWebCryptoAvailable()) {
+          showBanner(
+            envBanner,
+            "danger",
+            "偵測到目前環境無法使用瀏覽器原生 Web Crypto API（常見於直接以 file:// 雙擊開啟）。請改用 https:// 或本機伺服器（http://localhost:8000/line_join_tracker.html）開啟。"
+          );
+        }
+
+        const savedPwd = sessionStorage.getItem(SESSION_PWD_KEY);
+        if (savedPwd) {
+          passwordInput.value = savedPwd;
+        }
+        updateClearPwdButton();
+
+        // 預先載入 data.enc.json 以於標題下方顯示所有資料的統計區間，並加速首次查詢
+        loadEncryptedData()
+          .then(() => {
+            statusText.textContent = "";
+          })
+          .catch(() => {
+            overallRangeSubtitle.textContent = "";
+            statusText.textContent = "";
+          });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+
+</html>
