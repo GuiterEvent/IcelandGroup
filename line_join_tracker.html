@@ -115,7 +115,8 @@
       padding: 13px 16px;
       margin-bottom: 16px;
       font-size: 0.92rem;
-      line-height: 1.55;
+      line-height: 1.65;
+      white-space: pre-line;
       border: 1px solid transparent;
     }
 
@@ -143,6 +144,29 @@
 
     .banner strong {
       color: #ffffff;
+    }
+
+    .banner-title {
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .banner-steps {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .banner-steps li {
+      line-height: 1.55;
+    }
+
+    .banner-highlight {
+      color: #fde68a;
+      font-weight: 700;
     }
 
     /* Group meta bar (shown right after password verification) */
@@ -776,11 +800,11 @@
 
           <div class="field">
             <div class="field-header">
-              <label for="nicknameInput">3. LINE 暱稱（須完全相符）</label>
+              <label for="nicknameInput">3. LINE 暱稱（符號與空白數量皆須完全相符，建議直接複製）</label>
             </div>
             <div class="input-wrap">
-              <input type="text" id="nicknameInput" class="text-input" placeholder="請輸入完整 LINE 暱稱（含符號與表情）"
-                autocomplete="off" spellcheck="false" required>
+              <input type="text" id="nicknameInput" class="text-input" placeholder="請輸入LINE 完整暱稱" autocomplete="off"
+                spellcheck="false" required>
             </div>
           </div>
         </div>
@@ -847,13 +871,9 @@
       <h2 class="notice-title">📌 查詢說明</h2>
       <ul class="notice-list">
         <li class="notice-warn">
-          <strong>同名（菜市場名）重複計算說明：</strong>
-          因 LINE 匯出的對話紀錄不含個人專屬
-          ID，若群組內有<strong>暱稱完全相同（含符號與空白）</strong>的群友（例如常見菜市場名），系統無法區分，入群時間、發言次數、排名與發言內容將會<strong>合併／重複計算</strong>。
-        </li>
-        <li>
-          <strong>暱稱比對與改名說明：</strong>
-          請輸入與群組顯示完全一致的暱稱（含符號、大小寫、表情符號與空白）。資料中的暱稱係以 <strong>Eric 匯出對話紀錄當下所顯示的名稱</strong>為準；若 Eric 曾在他的 LINE 中針對您更改過備註暱稱，則以 Eric 端的紀錄為主，因此若查詢不到可直接向 Eric 詢問確認。
+          <strong>暱稱相同重複計算說明：</strong>
+          因 LINE 匯出的對話紀錄不含個人
+          ID，若群組內有<strong>暱稱完全相同</strong>的群友（例如常見菜市場名），因為系統無法區分，所以入群時間、發言次數、排名與發言內容將會<strong>合併／重複計算</strong>。
         </li>
       </ul>
     </section>
@@ -1002,6 +1022,49 @@
       function hideBanner(el) {
         el.className = "banner";
         el.textContent = "";
+      }
+
+      function showNotFoundBanner(group, nickname) {
+        feedbackBanner.className = "banner banner-info show";
+        feedbackBanner.textContent = "";
+
+        const title = document.createElement("div");
+        title.className = "banner-title";
+        title.textContent = `在 ${group}群 查無「${nickname}」，請依序確認：`;
+        feedbackBanner.appendChild(title);
+
+        const list = document.createElement("ol");
+        list.className = "banner-steps";
+
+        // 1. 重點提示：全選複製
+        const li1 = document.createElement("li");
+        const hi = document.createElement("span");
+        hi.className = "banner-highlight";
+        hi.textContent = "【最常見原因】請直接從 LINE「修改暱稱」處全選複製貼上";
+        li1.appendChild(hi);
+        li1.appendChild(
+          document.createTextNode("，避免全形／半形符號、大小寫、表情或空格數量不一致。")
+        );
+        list.appendChild(li1);
+
+        // 2. 加上 冰島_ 前綴
+        const li2 = document.createElement("li");
+        const b2 = document.createElement("strong");
+        b2.textContent = "嘗試加上「冰島_」前綴";
+        li2.appendChild(b2);
+        li2.appendChild(document.createTextNode("：若 Eric 曾在 LINE 幫您改名，請改用「"));
+        const exampleSpan = document.createElement("strong");
+        exampleSpan.textContent = `冰島_${nickname}`;
+        li2.appendChild(exampleSpan);
+        li2.appendChild(document.createTextNode("」搜尋看看。"));
+        list.appendChild(li2);
+
+        // 3. 確認群組或詢問 Eric
+        const li3 = document.createElement("li");
+        li3.textContent = "確認是否選錯群組；若仍查不到，請直接詢問 Eric。";
+        list.appendChild(li3);
+
+        feedbackBanner.appendChild(list);
       }
 
       function formatNumber(n) {
@@ -1344,11 +1407,7 @@
           }
 
           if (!encRecordBlob) {
-            showBanner(
-              feedbackBanner,
-              "info",
-              `在 ${selectedGroup}群 紀錄中查無「${rawNickname}」，請確認群組別或暱稱字元（含空白、大小寫、符號與表情）是否完全一致，另外如果Eric有在他的Line內，將您的暱稱改名，這樣也會找不到，可先嘗試在您暱稱前面先加上「冰島_」，例如：「乖寶」請改用「冰島_乖寶」搜尋，如果還是不行，請直接詢問Eric。`
-            );
+            showNotFoundBanner(selectedGroup, rawNickname);
             statusText.textContent = "";
             return;
           }
