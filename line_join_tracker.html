@@ -706,6 +706,281 @@
       color: #f8fafc;
     }
 
+    /* Mode Switcher (個人查詢 / 群組百名榜) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab:hover {
+      color: #f8fafc;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(3, 105, 161, 0.85) 0%, rgba(13, 148, 136, 0.85) 100%);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+      box-shadow: 0 3px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .input-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    /* Leaderboard section */
+    .leaderboard-section {
+      display: none;
+    }
+
+    .leaderboard-section.show {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .lb-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .lb-year-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ice-bg);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .lb-summary {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .year-filter-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .year-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .year-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .year-tab:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .year-tab.active {
+      background: var(--accent-deeper);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .lb-cols-header {
+      display: grid;
+      grid-template-columns: 68px 1fr 120px 115px;
+      gap: 10px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .lb-cols-header .col-right {
+      text-align: right;
+    }
+
+    .lb-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lb-row {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 68px 1fr 120px 115px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+
+    .lb-row.rank-1 {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.14) 0%, rgba(15, 23, 42, 0.96) 65%);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .lb-row.rank-2 {
+      background: linear-gradient(90deg, rgba(203, 213, 225, 0.13) 0%, rgba(15, 23, 42, 0.96) 65%);
+      border-color: rgba(203, 213, 225, 0.4);
+    }
+
+    .lb-row.rank-3 {
+      background: linear-gradient(90deg, rgba(217, 119, 6, 0.16) 0%, rgba(15, 23, 42, 0.96) 65%);
+      border-color: rgba(245, 158, 11, 0.42);
+    }
+
+    .lb-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(56, 189, 248, 0.07);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .lb-rank,
+    .lb-nick-cell,
+    .lb-join,
+    .lb-count {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lb-rank {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lb-row.rank-1 .lb-rank { color: #fde047; font-size: 1.05rem; }
+    .lb-row.rank-2 .lb-rank { color: #e2e8f0; font-size: 1.02rem; }
+    .lb-row.rank-3 .lb-rank { color: #fdba74; font-size: 1.02rem; }
+
+    .lb-nick-cell {
+      min-width: 0;
+    }
+
+    .lb-nick {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .lb-join-mobile {
+      display: none;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .lb-join {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .lb-count {
+      text-align: right;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .lb-cols-header {
+        grid-template-columns: 52px 1fr 86px;
+        padding: 6px 12px;
+      }
+      .lb-cols-header .col-join {
+        display: none;
+      }
+      .lb-row {
+        grid-template-columns: 52px 1fr 86px;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .lb-join {
+        display: none;
+      }
+      .lb-join-mobile {
+        display: block;
+      }
+      .lb-count {
+        font-size: 0.88rem;
+      }
+    }
+
     footer {
       margin-top: 40px;
       text-align: center;
@@ -775,6 +1050,11 @@
 
     <!-- 查詢表單卡片 -->
     <section class="card">
+      <div class="mode-tabs" role="tablist" aria-label="功能模式切換">
+        <button type="button" class="mode-tab active" data-mode="lookup" role="tab" aria-selected="true">🔍 個人查詢</button>
+        <button type="button" class="mode-tab" data-mode="leaderboard" role="tab" aria-selected="false">🏆 群組百名榜</button>
+      </div>
+
       <form id="queryForm" novalidate>
         <span class="form-section-label">1. 選擇查詢群組</span>
         <div class="group-tabs" role="radiogroup" aria-label="群組選擇">
@@ -784,7 +1064,7 @@
           <button type="button" class="group-tab" data-group="D" aria-pressed="false">D群</button>
         </div>
 
-        <div class="input-grid">
+        <div id="inputGrid" class="input-grid">
           <div class="field">
             <div class="field-header">
               <label for="passwordInput">2. 群組通關密碼</label>
@@ -798,7 +1078,7 @@
             </div>
           </div>
 
-          <div class="field">
+          <div id="nicknameField" class="field">
             <div class="field-header">
               <label for="nicknameInput">3. LINE 暱稱（符號與空白數量皆須完全相符，建議直接複製）</label>
             </div>
@@ -818,6 +1098,30 @@
 
     <!-- 錯誤或查無資料提示 -->
     <div id="feedbackBanner" class="banner" role="alert"></div>
+
+    <!-- 群組百名榜卡片 -->
+    <section id="leaderboardSection" class="card leaderboard-section" aria-live="polite">
+      <div class="lb-header">
+        <div class="lb-title-wrap">
+          <span id="lbGroupChip" class="group-chip">A群</span>
+          <h2 class="lb-title">發言百名榜</h2>
+          <span id="lbYearChip" class="lb-year-chip">全部年份</span>
+        </div>
+        <span id="lbSummary" class="lb-summary"></span>
+      </div>
+
+      <span class="year-filter-label">選擇統計年份</span>
+      <div id="yearTabs" class="year-tabs" role="radiogroup" aria-label="年份篩選"></div>
+
+      <div class="lb-cols-header" aria-hidden="true">
+        <span>名次</span>
+        <span>LINE 暱稱</span>
+        <span class="col-join">入群日期</span>
+        <span class="col-right">發言次數</span>
+      </div>
+      <ol id="lbList" class="lb-list"></ol>
+      <div id="lbEmpty" class="empty-msgs" style="display:none;">此群組在此年份尚無發言紀錄。</div>
+    </section>
 
     <!-- 查詢結果卡片 -->
     <section id="resultSection" class="card result-section" aria-live="polite">
@@ -911,8 +1215,11 @@
       const metaGeneratedAt = document.getElementById("metaGeneratedAt");
       const metaSpeakerPill = document.getElementById("metaSpeakerPill");
 
+      const modeTabs = Array.from(document.querySelectorAll(".mode-tab"));
       const queryForm = document.getElementById("queryForm");
       const groupTabs = Array.from(document.querySelectorAll(".group-tab"));
+      const inputGrid = document.getElementById("inputGrid");
+      const nicknameField = document.getElementById("nicknameField");
       const passwordInput = document.getElementById("passwordInput");
       const togglePwdBtn = document.getElementById("togglePwdBtn");
       const clearPwdBtn = document.getElementById("clearPwdBtn");
@@ -920,6 +1227,14 @@
       const queryBtn = document.getElementById("queryBtn");
       const statusText = document.getElementById("statusText");
       const feedbackBanner = document.getElementById("feedbackBanner");
+
+      const leaderboardSection = document.getElementById("leaderboardSection");
+      const lbGroupChip = document.getElementById("lbGroupChip");
+      const lbYearChip = document.getElementById("lbYearChip");
+      const lbSummary = document.getElementById("lbSummary");
+      const yearTabsContainer = document.getElementById("yearTabs");
+      const lbList = document.getElementById("lbList");
+      const lbEmpty = document.getElementById("lbEmpty");
 
       const resultSection = document.getElementById("resultSection");
       const resGroupChip = document.getElementById("resGroupChip");
@@ -938,11 +1253,14 @@
       const emptyMsgs = document.getElementById("emptyMsgs");
 
       // App state
+      let currentMode = "lookup"; // "lookup" | "leaderboard"
       let selectedGroup = "A";
+      let selectedYear = "all";
       let cachedEncData = null;
       let loadingDataPromise = null;
       let verifiedPassword = null;
       let decryptedMeta = null;
+      let decryptedLeaderboard = null;
 
       // -----------------------------------------------------------------------
       // Crypto helpers (compatible with build_data.py PBKDF2-SHA256 + AES-256-GCM)
@@ -1284,9 +1602,247 @@
         clearPwdBtn.style.display = hasSaved ? "inline" : "none";
       }
 
+      async function unlockWithPassword(encData, password) {
+        const iterations = Number(encData.iterations) || 100000;
+        if (verifiedPassword === password && decryptedMeta) {
+          if (!decryptedLeaderboard && encData.leaderboard_encrypted) {
+            decryptedLeaderboard = await decryptJsonBlob(
+              encData.leaderboard_encrypted,
+              password,
+              iterations
+            );
+          }
+          return true;
+        }
+
+        statusText.textContent = "正在驗證群組密碼...";
+        try {
+          const jobs = [decryptJsonBlob(encData.meta_encrypted, password, iterations)];
+          if (encData.leaderboard_encrypted) {
+            jobs.push(decryptJsonBlob(encData.leaderboard_encrypted, password, iterations));
+          }
+          const results = await Promise.all(jobs);
+          decryptedMeta = results[0];
+          decryptedLeaderboard = results.length > 1 ? results[1] : null;
+          verifiedPassword = password;
+          sessionStorage.setItem(SESSION_PWD_KEY, password);
+          updateClearPwdButton();
+          return true;
+        } catch (_err) {
+          verifiedPassword = null;
+          decryptedMeta = null;
+          decryptedLeaderboard = null;
+          metaBar.classList.remove("show");
+          leaderboardSection.classList.remove("show");
+          sessionStorage.removeItem(SESSION_PWD_KEY);
+          updateClearPwdButton();
+          showBanner(feedbackBanner, "danger", "密碼錯誤，請確認群組公告密碼。");
+          statusText.textContent = "";
+          return false;
+        }
+      }
+
+      function renderLeaderboard(groupId) {
+        if (!decryptedLeaderboard || !decryptedLeaderboard.groups) {
+          leaderboardSection.classList.remove("show");
+          showBanner(
+            feedbackBanner,
+            "warn",
+            "目前資料檔尚未包含百名榜資料，請重新執行 build_data.py 更新 data.enc.json。"
+          );
+          return;
+        }
+
+        const groupData = decryptedLeaderboard.groups[groupId];
+        const groupLabel =
+          (decryptedMeta && decryptedMeta.groups && decryptedMeta.groups[groupId] && decryptedMeta.groups[groupId].label) ||
+          `${groupId}群`;
+        lbGroupChip.textContent = groupLabel;
+
+        if (!groupData || !groupData.boards) {
+          yearTabsContainer.innerHTML = "";
+          lbList.innerHTML = "";
+          lbYearChip.textContent = "無資料";
+          lbSummary.textContent = "";
+          lbEmpty.style.display = "block";
+          leaderboardSection.classList.add("show");
+          return;
+        }
+
+        const availableYears = Array.isArray(groupData.years) ? groupData.years : [];
+        if (selectedYear !== "all" && !availableYears.includes(selectedYear)) {
+          selectedYear = "all";
+        }
+
+        // 建立年份篩選按鈕（全部 + 由新到舊年份）
+        yearTabsContainer.innerHTML = "";
+        const yearOptions = [{ key: "all", label: "全部" }].concat(
+          availableYears.map((y) => ({ key: y, label: `${y} 年` }))
+        );
+        yearOptions.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `year-tab${opt.key === selectedYear ? " active" : ""}`;
+          btn.textContent = opt.label;
+          btn.setAttribute("aria-pressed", String(opt.key === selectedYear));
+          btn.addEventListener("click", () => {
+            selectedYear = opt.key;
+            renderLeaderboard(selectedGroup);
+          });
+          yearTabsContainer.appendChild(btn);
+        });
+
+        lbYearChip.textContent = selectedYear === "all" ? "全部年份" : `${selectedYear} 年`;
+
+        const board = groupData.boards[selectedYear];
+        const entries = board && Array.isArray(board.entries) ? board.entries : [];
+
+        if (board) {
+          lbSummary.textContent = `共 ${formatNumber(board.total_speakers)} 位發言成員 ｜ ${formatNumber(board.total_messages)} 則發言`;
+        } else {
+          lbSummary.textContent = "";
+        }
+
+        lbList.innerHTML = "";
+        if (entries.length === 0) {
+          lbEmpty.style.display = "block";
+        } else {
+          lbEmpty.style.display = "none";
+          const maxCount = entries[0].c || 1;
+
+          entries.forEach((entry) => {
+            const li = document.createElement("li");
+            const rankClass = entry.r <= 3 ? ` rank-${entry.r}` : "";
+            li.className = `lb-row${rankClass}`;
+
+            const fill = document.createElement("div");
+            fill.className = "lb-bar-fill";
+            const pct = Math.max(2, Math.min(100, Math.round((entry.c / maxCount) * 100)));
+            fill.style.width = `${pct}%`;
+            li.appendChild(fill);
+
+            const rankSpan = document.createElement("span");
+            rankSpan.className = "lb-rank";
+            if (entry.r === 1) {
+              rankSpan.textContent = "🥇 1";
+            } else if (entry.r === 2) {
+              rankSpan.textContent = "🥈 2";
+            } else if (entry.r === 3) {
+              rankSpan.textContent = "🥉 3";
+            } else {
+              rankSpan.textContent = `#${entry.r}`;
+            }
+            li.appendChild(rankSpan);
+
+            const nickCell = document.createElement("div");
+            nickCell.className = "lb-nick-cell";
+            const nickSpan = document.createElement("span");
+            nickSpan.className = "lb-nick";
+            nickSpan.textContent = entry.n;
+            nickCell.appendChild(nickSpan);
+
+            const joinMobile = document.createElement("span");
+            joinMobile.className = "lb-join-mobile";
+            joinMobile.textContent = entry.j ? `入群：${entry.j}` : "入群：—";
+            nickCell.appendChild(joinMobile);
+            li.appendChild(nickCell);
+
+            const joinSpan = document.createElement("span");
+            joinSpan.className = "lb-join";
+            joinSpan.textContent = entry.j || "—";
+            li.appendChild(joinSpan);
+
+            const countSpan = document.createElement("span");
+            countSpan.className = "lb-count";
+            countSpan.textContent = `${formatNumber(entry.c)} 則`;
+            li.appendChild(countSpan);
+
+            lbList.appendChild(li);
+          });
+        }
+
+        leaderboardSection.classList.add("show");
+      }
+
+      async function openLeaderboardMode() {
+        hideBanner(feedbackBanner);
+        resultSection.classList.remove("show");
+
+        if (!isWebCryptoAvailable()) {
+          showBanner(
+            envBanner,
+            "danger",
+            "目前瀏覽環境不支援 Web Crypto API（SubtleCrypto）。請透過 HTTPS 網址或本地伺服器（http://localhost）開啟此網頁，切勿以 file:// 直接開啟。"
+          );
+          return;
+        }
+
+        const password = passwordInput.value;
+        if (!password) {
+          leaderboardSection.classList.remove("show");
+          statusText.textContent = "請先輸入群組通關密碼後點擊「查看百名榜」";
+          return;
+        }
+
+        queryBtn.disabled = true;
+        try {
+          const encData = await loadEncryptedData();
+          const ok = await unlockWithPassword(encData, password);
+          if (!ok) {
+            return;
+          }
+          renderMetaBarForGroup(selectedGroup);
+          renderLeaderboard(selectedGroup);
+          statusText.textContent = "";
+        } catch (err) {
+          showBanner(
+            feedbackBanner,
+            "danger",
+            err && err.message ? err.message : "載入百名榜時發生未預期的錯誤，請稍後再試。"
+          );
+          statusText.textContent = "";
+        } finally {
+          queryBtn.disabled = false;
+        }
+      }
+
+      function switchMode(mode) {
+        currentMode = mode;
+        modeTabs.forEach((btn) => {
+          const active = btn.dataset.mode === currentMode;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        hideBanner(feedbackBanner);
+        if (currentMode === "leaderboard") {
+          nicknameField.style.display = "none";
+          nicknameInput.required = false;
+          inputGrid.classList.add("single-col");
+          queryBtn.textContent = "查看百名榜";
+          resultSection.classList.remove("show");
+          openLeaderboardMode();
+        } else {
+          nicknameField.style.display = "";
+          nicknameInput.required = true;
+          inputGrid.classList.remove("single-col");
+          queryBtn.textContent = "開始查詢";
+          leaderboardSection.classList.remove("show");
+          statusText.textContent = "";
+        }
+      }
+
       // -----------------------------------------------------------------------
       // Event listeners
       // -----------------------------------------------------------------------
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.mode !== currentMode) {
+            switchMode(tab.dataset.mode);
+          }
+        });
+      });
 
       groupTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -1300,6 +1856,9 @@
             renderMetaBarForGroup(selectedGroup);
           }
           hideBanner(feedbackBanner);
+          if (currentMode === "leaderboard" && decryptedLeaderboard) {
+            renderLeaderboard(selectedGroup);
+          }
         });
       });
 
@@ -1314,8 +1873,10 @@
         passwordInput.value = "";
         verifiedPassword = null;
         decryptedMeta = null;
+        decryptedLeaderboard = null;
         metaBar.classList.remove("show");
         resultSection.classList.remove("show");
+        leaderboardSection.classList.remove("show");
         hideBanner(feedbackBanner);
         updateClearPwdButton();
         statusText.textContent = "已清除暫存密碼";
@@ -1324,6 +1885,17 @@
       queryForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         hideBanner(feedbackBanner);
+
+        if (currentMode === "leaderboard") {
+          if (!passwordInput.value) {
+            showBanner(feedbackBanner, "warn", "請先輸入群組通關密碼。");
+            passwordInput.focus();
+            return;
+          }
+          await openLeaderboardMode();
+          return;
+        }
+
         resultSection.classList.remove("show");
 
         if (!isWebCryptoAvailable()) {
@@ -1354,28 +1926,10 @@
           const encData = await loadEncryptedData();
           const iterations = Number(encData.iterations) || 100000;
 
-          // Step 1: Decrypt meta_encrypted to verify password & show date range
-          if (verifiedPassword !== password || !decryptedMeta) {
-            statusText.textContent = "正在驗證群組密碼...";
-            try {
-              decryptedMeta = await decryptJsonBlob(
-                encData.meta_encrypted,
-                password,
-                iterations
-              );
-              verifiedPassword = password;
-              sessionStorage.setItem(SESSION_PWD_KEY, password);
-              updateClearPwdButton();
-            } catch (_err) {
-              verifiedPassword = null;
-              decryptedMeta = null;
-              metaBar.classList.remove("show");
-              sessionStorage.removeItem(SESSION_PWD_KEY);
-              updateClearPwdButton();
-              showBanner(feedbackBanner, "danger", "密碼錯誤，請確認群組公告密碼。");
-              statusText.textContent = "";
-              return;
-            }
+          // Step 1: Decrypt meta_encrypted (& leaderboard_encrypted) to verify password
+          const unlocked = await unlockWithPassword(encData, password);
+          if (!unlocked) {
+            return;
           }
 
           // Password verified -> immediately display selected group's date range
