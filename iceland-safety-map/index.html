@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冰島外籍遊客重大致命事故分布地圖（2013–2026）｜冰島研究社</title>
+  <meta name="description" content="視覺化 2013 年至今冰島外籍遊客公開報導之重大致命事故分布，協助行前掌握高風險景點、氣候與路況風險。">
+
+  <!-- Leaflet 1.9.4 & Leaflet.markercluster 1.5.3 (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部導覽列 -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true"><img class="brand-flag" src="https://flagcdn.com/w40/is.png" srcset="https://flagcdn.com/w80/is.png 2x" alt="冰島國旗"></span>
+        <div class="brand-text">
+          <h1>冰島外籍遊客重大致命事故地圖</h1>
+          <p class="brand-sub">2013–2026 公開報導案例分布與行前風險參考</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="live-counter-pill" id="headerCountPill" aria-live="polite" title="地圖上每 1 標記代表 1 位罹難者">
+          顯示 <strong id="headerCountValue">--</strong> 位
+        </div>
+
+        <div class="basemap-switcher" role="group" aria-label="地圖底圖切換">
+          <button type="button" class="basemap-btn active" data-basemap="osm" title="OpenStreetMap 預設街道圖">標準</button>
+          <button type="button" class="basemap-btn" data-basemap="light" title="Esri Light Gray 淺色底圖">淺色</button>
+          <button type="button" class="basemap-btn" data-basemap="dark" title="Esri Dark Gray 深色底圖">深色</button>
+        </div>
+
+        <button type="button" class="btn-ghost" id="openAboutBtn" aria-haspopup="dialog">
+          <span aria-hidden="true">ℹ️</span>
+          <span class="btn-label-desktop">關於與免責</span>
+        </button>
+
+        <button type="button" class="btn-mobile-drawer" id="mobileDrawerToggle" aria-expanded="false" aria-controls="sidebarPanel">
+          <span aria-hidden="true">⚙️</span>
+          <span>篩選與統計</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主工作區：左側篩選/統計面板 + 右側互動地圖 -->
+    <div class="workspace">
+      <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+      <aside class="sidebar" id="sidebarPanel" aria-label="篩選與統計面板">
+        <div class="sidebar-mobile-header">
+          <strong>篩選條件與即時統計</strong>
+          <button type="button" class="btn-icon-close" id="closeDrawerBtn" aria-label="收合面板">✕</button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <!-- 即時統計摘要卡片 -->
+          <section class="panel-card stats-card" aria-labelledby="statsHeading">
+            <div class="panel-header">
+              <h2 id="statsHeading">即時統計總覽</h2>
+              <button type="button" class="btn-link-reset" id="resetAllFiltersBtn">重設全部篩選</button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-label">符合篩選（1 點 = 1 位）</span>
+                <div class="kpi-value">
+                  <span id="statFilteredCount">0</span>
+                  <span class="kpi-total">/ <span id="statTotalCount">0</span> 位</span>
+                </div>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">目前涵蓋年份</span>
+                <div class="kpi-value kpi-value-sm" id="statYearRangeText">2013–2026</div>
+              </div>
+            </div>
+
+            <div class="unmapped-notice" id="unmappedNotice" hidden></div>
+
+            <div class="chart-block">
+              <div class="chart-title">各事故類型佔比</div>
+              <div class="bar-chart" id="categoryBarChart" role="list" aria-label="各事故類型數量與佔比長條圖"></div>
+            </div>
+          </section>
+
+          <!-- 1. 事故類型篩選 -->
+          <section class="panel-card" aria-labelledby="categoryHeading">
+            <div class="panel-header">
+              <h2 id="categoryHeading">事故類型篩選</h2>
+              <div class="mini-actions">
+                <button type="button" class="btn-mini" id="selectAllCategoriesBtn">全選</button>
+                <button type="button" class="btn-mini" id="clearCategoriesBtn">清除</button>
+              </div>
+            </div>
+            <div class="category-list" id="categoryFilterList"></div>
+          </section>
+
+          <!-- 2. 年份區間與年份多選篩選 -->
+          <section class="panel-card" aria-labelledby="yearHeading">
+            <div class="panel-header">
+              <h2 id="yearHeading">發生年份（2013–2026）</h2>
+              <span class="year-selection-badge" id="yearSelectionLabel">2013–2026</span>
+            </div>
+
+            <div class="range-slider-wrap">
+              <div class="range-track-bg">
+                <div class="range-track-fill" id="yearRangeFill"></div>
+              </div>
+              <input type="range" id="yearStartSlider" min="2013" max="2026" value="2013" step="1" aria-label="起始年份">
+              <input type="range" id="yearEndSlider" min="2013" max="2026" value="2026" step="1" aria-label="結束年份">
+            </div>
+            <div class="range-scale">
+              <span>2013</span>
+              <span>2016</span>
+              <span>2019</span>
+              <span>2022</span>
+              <span>2026</span>
+            </div>
+
+            <div class="year-quick-row">
+              <button type="button" class="btn-mini" data-year-preset="all">全部 (2013–2026)</button>
+              <button type="button" class="btn-mini" data-year-preset="2013-2017">2013–2017</button>
+              <button type="button" class="btn-mini" data-year-preset="2018-2022">2018–2022</button>
+              <button type="button" class="btn-mini" data-year-preset="2023-2026">2023–2026</button>
+            </div>
+
+            <div class="year-chips" id="yearChipsContainer" role="group" aria-label="單一或多選年份切換"></div>
+            <p class="panel-hint" id="dataCoverageHint">可拖曳區間滑桿，或點選下方年份按鈕自由複選。</p>
+          </section>
+
+          <!-- 3. 分區快速定位 / 篩選 -->
+          <section class="panel-card" aria-labelledby="regionHeading">
+            <div class="panel-header">
+              <h2 id="regionHeading">冰島分區快速定位</h2>
+              <button type="button" class="btn-mini" id="fitIcelandBtn">全冰島視角</button>
+            </div>
+            <div class="region-grid" id="regionFilterGrid" role="group" aria-label="冰島分區篩選"></div>
+          </section>
+
+          <!-- 4. 遊客國籍篩選 -->
+          <section class="panel-card" aria-labelledby="nationalityHeading">
+            <div class="panel-header">
+              <h2 id="nationalityHeading">遊客國籍篩選</h2>
+              <div class="mini-actions">
+                <button type="button" class="btn-mini" id="selectAllNationalitiesBtn">全部</button>
+                <button type="button" class="btn-mini" id="excludeUnknownNationalityBtn">排除未公開</button>
+              </div>
+            </div>
+            <div class="nationality-select-row">
+              <select id="nationalitySelect" class="filter-select" aria-label="快速選擇單一國籍"></select>
+              <span class="year-selection-badge" id="nationalitySelectionLabel">全部國籍</span>
+            </div>
+            <div class="nationality-chips" id="nationalityChipsContainer" role="group" aria-label="國籍多選篩選按鈕"></div>
+            <p class="panel-hint">點選下方國籍可單選或多國複選；未揭露或無法確認者統一歸類為「未公開國籍」。</p>
+          </section>
+        </div>
+      </aside>
+
+      <!-- 地圖主畫布 -->
+      <main class="map-stage">
+        <div id="map" role="region" aria-label="冰島外籍遊客重大致命事故互動地圖"></div>
+
+        <!-- 桌面版側邊欄折疊按鈕 -->
+        <button type="button" class="sidebar-collapse-btn" id="desktopSidebarToggle" title="收合／展開側邊面板" aria-expanded="true" aria-controls="sidebarPanel">
+          <span id="desktopSidebarToggleIcon">◀</span>
+        </button>
+
+        <!-- 載入／錯誤浮動提示 -->
+        <div class="map-status-overlay" id="mapStatusOverlay" role="status">
+          <div class="status-card" id="mapStatusCard">
+            <div class="spinner" aria-hidden="true"></div>
+            <p id="mapStatusText">正在載入事故資料...</p>
+          </div>
+        </div>
+
+        <!-- 浮動圖例（桌面右下） -->
+        <div class="map-legend" id="mapLegend" aria-label="地圖標記圖例"></div>
+      </main>
+    </div>
+
+    <!-- 頁尾聲明列 -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>原始歷史資料參考：Kristján Hlynur Ingólfsson（ArcGIS Online, 2022）｜僅收錄公開媒體報導案例，非官方完整統計</span>
+        <span class="footer-sep">·</span>
+        <span id="footerUpdatedAt">資料更新時間：載入中</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank" rel="noopener noreferrer">冰島研究社 FB ↗</a>
+        <button type="button" class="footer-about-link" id="footerAboutBtn">來源與免責聲明</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 關於與免責聲明彈窗 -->
+  <div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="aboutModalTitle">關於本站與資料免責聲明</h2>
+        <button type="button" class="btn-icon-close" id="closeAboutModalBtn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="disclaimer-callout">
+          <strong>重要聲明：</strong>本互動地圖僅收錄公開媒體報導與冰島官方公開公告之外籍遊客重大致命事故案例，<strong>並非冰島官方完整統計</strong>。部分事件可能因隱私保護、新聞未完整揭露地點或報導時間差而未收錄或僅標示近似位置，資料僅供旅遊風險認知與行前安全準備參考。
+        </div>
+
+        <h3>資料來源與致謝</h3>
+        <ul>
+          <li>
+            <strong>2013–2022 歷史基礎資料：</strong>參考自 <strong>Kristján Hlynur Ingólfsson</strong> 公開建立於 ArcGIS Online 之「Fatal incidents among foreign tourists in Iceland」（2022 年更新版本，Item ID: <code>7405ae891a054eb58a369aae5972d481</code>）。
+          </li>
+          <li>
+            <strong>持續維護與人工核對：</strong>本專案透過 <code>data/incidents_raw.csv</code> 與自動化驗證腳本，持續支援 2013–2026 年公開報導（如 RÚV、Vísir、mbl.is、Iceland Review 等）之人工補充與核對。
+          </li>
+          <li>
+            <strong>目前載入資料狀態：</strong><span id="modalDataSummary">載入中...</span>
+          </li>
+        </ul>
+
+        <h3>操作小提示</h3>
+        <ul>
+          <li>縮小地圖時，鄰近事故會自動聚合顯示熱區總數；點擊聚合圓圈或放大地圖即可展開個別事件。</li>
+          <li>本圖資延續原始 ArcGIS 紀錄方式，採 <strong>1 點 ＝ 1 位罹難者</strong>；若同起事故造成多位外籍遊客罹難，點位會略微錯開並排顯示，並於點位視窗中標註同起事件總罹難人數。</li>
+          <li>本頁為純靜態前端應用，隸屬「冰島研究社－吉特事件簿」開源工具集。</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <a class="btn-fb" href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank" rel="noopener noreferrer">
+          加入 FB 社團：冰島研究社
+        </a>
+        <button type="button" class="btn-primary" id="confirmAboutModalBtn">我了解了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet & MarkerCluster Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

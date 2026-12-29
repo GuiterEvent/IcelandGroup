@@ -1,0 +1,1945 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.0643216688899,
+          63.405049029553
+        ]
+      },
+      "properties": {
+        "OBJECTID": 1,
+        "Year": 2018,
+        "Date": 1527638400000,
+        "Type": "Fall",
+        "Sex": "Female",
+        "Nationalit": "Undisclosed",
+        "Age": 1938,
+        "LINK": "http://www.ruv.is/frett/kona-latin-eftir-slys-vid-reynisfjoru",
+        "Location": "Reynisfjara",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.7551907038258,
+          63.9520887263024
+        ]
+      },
+      "properties": {
+        "OBJECTID": 2,
+        "Year": 2018,
+        "Date": 1516233600000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "French",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/rannsaka-andlat-ferdamanns-i-oraefum",
+        "Location": "Sandfell í Öræfum",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.9760574860723,
+          64.1958393265565
+        ]
+      },
+      "properties": {
+        "OBJECTID": 3,
+        "Year": 2018,
+        "Date": 1520467200000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/tvennt-lest-i-arekstri-a-lyngdalsheidi",
+        "Location": "Lyngdalsheiði",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.9716677741133,
+          64.1956004721113
+        ]
+      },
+      "properties": {
+        "OBJECTID": 4,
+        "Year": 2018,
+        "Date": 1520467200000,
+        "Type": "Car",
+        "Sex": "Female",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/tvennt-lest-i-arekstri-a-lyngdalsheidi",
+        "Location": "Lyngdalsheiði",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.9454131416799,
+          63.4193520286032
+        ]
+      },
+      "properties": {
+        "OBJECTID": 5,
+        "Year": 2018,
+        "Date": 1522886400000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": " ",
+        "Location": " ",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.0837148299444,
+          64.1249375697772
+        ]
+      },
+      "properties": {
+        "OBJECTID": 6,
+        "Year": 2018,
+        "Date": 1526774400000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/karl-og-kona-a-fimmtugsaldri-latin",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.0827558828702,
+          64.1247544779403
+        ]
+      },
+      "properties": {
+        "OBJECTID": 7,
+        "Year": 2018,
+        "Date": 1526774400000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "US",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/karl-og-kona-a-fimmtugsaldri-latin",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.0410319737833,
+          63.4020246951011
+        ]
+      },
+      "properties": {
+        "OBJECTID": 8,
+        "Year": 2017,
+        "Date": 1483920000000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "German",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/for-i-sjoinn-vid-kirkjufjoru-vid-dyrholaey",
+        "Location": "Dyrhólaey",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.1814438205782,
+          63.9604669432723
+        ]
+      },
+      "properties": {
+        "OBJECTID": 9,
+        "Year": 2017,
+        "Date": 1496275200000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "German",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/lest-eftir-bilslys-a-sudurlandsvegi",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.5105013905138,
+          64.1141325837259
+        ]
+      },
+      "properties": {
+        "OBJECTID": 10,
+        "Year": 2017,
+        "Date": 1495411200000,
+        "Type": "Bicycle",
+        "Sex": "Male",
+        "Nationalit": "Italian",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/italski-ferdamadurinn-er-latinn",
+        "Location": "Nesjavallavegur",
+        "AccidentType": "Bicycle"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.1219485207648,
+          64.3263732710464
+        ]
+      },
+      "properties": {
+        "OBJECTID": 11,
+        "Year": 2017,
+        "Date": 1500422400000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Georgian",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/ekki-leitad-af-sama-thunga-og-i-gaer",
+        "Location": "Gullfoss",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.0722556631411,
+          63.4060103766811
+        ]
+      },
+      "properties": {
+        "OBJECTID": 12,
+        "Year": 2017,
+        "Date": 1531864800000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "Canadian",
+        "Age": 0,
+        "LINK": " ",
+        "Location": "Reynisfjara",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.3643678859718,
+          63.4740547594627
+        ]
+      },
+      "properties": {
+        "OBJECTID": 13,
+        "Year": 2017,
+        "Date": 1531864800000,
+        "Type": "Hypothermia",
+        "Sex": "Male",
+        "Nationalit": "Indian",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/erlendi-ferdamadurinn-fannst-latinn",
+        "Location": "Jökulsá á Sólheimasandi",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.5752023869141,
+          63.9566112156308
+        ]
+      },
+      "properties": {
+        "OBJECTID": 14,
+        "Year": 2017,
+        "Date": 1514332800000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Chinese",
+        "Age": null,
+        "LINK": "https://www.almannavarnir.is/frettir/rutuslys-vid-kirkjubaejarklaustur-uppfaert/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1168898451523,
+          64.2552960116957
+        ]
+      },
+      "properties": {
+        "OBJECTID": 15,
+        "Year": 2016,
+        "Date": 1453939200000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "Chinese",
+        "Age": 26,
+        "LINK": "https://www.logreglan.is/kinverska-konan-sem-lenti-i-kofunarslysi-i-silfru-er-latin/",
+        "Location": "Silfra",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.1007988255052,
+          63.4040372009607
+        ]
+      },
+      "properties": {
+        "OBJECTID": 16,
+        "Year": 2016,
+        "Date": 1455062400000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Chinese",
+        "Age": 0,
+        "LINK": "https://www.logreglan.is/banaslys-i-reynisfjoru-i-myrdal/",
+        "Location": "Reynisfjara",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.3407113162082,
+          63.4863518838563
+        ]
+      },
+      "properties": {
+        "OBJECTID": 17,
+        "Year": 2016,
+        "Date": 1474070400000,
+        "Type": "Pedestrian",
+        "Sex": "Male",
+        "Nationalit": "Chinese",
+        "Age": 0,
+        "LINK": "https://www.logreglan.is/banaslys-a-sudurlandsvegi-a-solheimasandi/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Pedestrian"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.0215425771712,
+          63.8070528508124
+        ]
+      },
+      "properties": {
+        "OBJECTID": 18,
+        "Year": 2015,
+        "Date": 1427414400000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "https://www.logreglan.is/alvarlegt-umferdarslys-a-sudurlandsvegi-vestan-vid-kirkjubaejarklaustur/",
+        "Location": "Suðurlandsvegur/Kirkjubæjarklaustur",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 19,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.9790709053541,
+          64.002130386134
+        ]
+      },
+      "properties": {
+        "OBJECTID": 19,
+        "Year": 2015,
+        "Date": 1428710400000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Romanian",
+        "Age": 0,
+        "LINK": "https://www.logreglan.is/nafn-mannsins-sem-lest-i-bilveltu-a-biskupstungnabraut-i-fyrrakvold/",
+        "Location": "Biskupstungnabraut/Alviðra",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.1803806365312,
+          64.0484409798927
+        ]
+      },
+      "properties": {
+        "OBJECTID": 20,
+        "Year": 2015,
+        "Date": 1441324800000,
+        "Type": "Pedestrian",
+        "Sex": "Female",
+        "Nationalit": "Canadian",
+        "Age": 1956,
+        "LINK": "https://www.logreglan.is/nafn-konunnar-sem-lest-i-slysi-vid-jokulsarlon/",
+        "Location": "Jökulsárlón",
+        "AccidentType": "Pedestrian"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 21,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.9347998770572,
+          64.0063921113235
+        ]
+      },
+      "properties": {
+        "OBJECTID": 21,
+        "Year": 2015,
+        "Date": 1451088000000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Japanese",
+        "Age": 1969,
+        "LINK": "https://www.logreglan.is/rannsokn-umferdaslyss-i-oraefum-annan-i-jolum/",
+        "Location": "Hólá/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 22,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -15.1693643005959,
+          64.3249079194441
+        ]
+      },
+      "properties": {
+        "OBJECTID": 22,
+        "Year": 2015,
+        "Date": 1444867200000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "French",
+        "Age": 19,
+        "LINK": "https://www.logreglan.is/rannsokn-likfundar-i-laxardal-i-nesjum-lokid/",
+        "Location": "Laxárdalur/Nesjar",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 23,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.2199958906862,
+          64.0860487720404
+        ]
+      },
+      "properties": {
+        "OBJECTID": 23,
+        "Year": 2013,
+        "Date": 1378771200000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 1979,
+        "LINK": "https://www.logreglan.is/kennsl-borin-a-lik-sem-fannst-vid-haoldu/",
+        "Location": "Háalda/Landmannalaugar",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 24,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.2111114627552,
+          64.6993662507278
+        ]
+      },
+      "properties": {
+        "OBJECTID": 24,
+        "Year": 2013,
+        "Date": 1375056000000,
+        "Type": "Snowmobile",
+        "Sex": "Male",
+        "Nationalit": "Taiwan",
+        "Age": 60,
+        "LINK": "https://www.logreglan.is/banaslys-a-langjokli/",
+        "Location": "Langjökull",
+        "AccidentType": "Snowmobile"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 25,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.7383337017502,
+          63.891310662903
+        ]
+      },
+      "properties": {
+        "OBJECTID": 25,
+        "Year": 2013,
+        "Date": 1375574400000,
+        "Type": "Car",
+        "Sex": "Female",
+        "Nationalit": "Polish",
+        "Age": 1998,
+        "LINK": "https://www.logreglan.is/nofn-stulknanna-sem-letust-i-bilslysi/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 26,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.7391670607545,
+          63.8900270403057
+        ]
+      },
+      "properties": {
+        "OBJECTID": 26,
+        "Year": 2013,
+        "Date": 1375574400000,
+        "Type": "Car",
+        "Sex": "Female",
+        "Nationalit": "Polish",
+        "Age": 1997,
+        "LINK": "https://www.logreglan.is/nofn-stulknanna-sem-letust-i-bilslysi/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 27,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.9385814083114,
+          64.1460528988031
+        ]
+      },
+      "properties": {
+        "OBJECTID": 27,
+        "Year": 2018,
+        "Date": 1532908800000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 1992,
+        "LINK": "http://www.ruv.is/frett/ferdamadur-fannst-latinn-i-laekjargotu",
+        "Location": "Lækjargata/Reykjavík centrum",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 28,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.4920501616646,
+          64.6204543344141
+        ]
+      },
+      "properties": {
+        "OBJECTID": 28,
+        "Year": 2017,
+        "Date": 1541894400000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Polish",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/banaslys-i-borgarbyggd",
+        "Location": "Borgarfjarðarbraut",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 29,
+      "geometry": null,
+      "properties": {
+        "OBJECTID": 29,
+        "Year": 2018,
+        "Date": 1540684800000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/erlendur-ferdamadur-lest-i-arekstrinum",
+        "Location": "Reykjanesbraut",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 30,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -23.3052689067525,
+          64.9401906423018
+        ]
+      },
+      "properties": {
+        "OBJECTID": 30,
+        "Year": 2018,
+        "Date": 1537228800000,
+        "Type": "Fall",
+        "Sex": "Undisclosed",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/banaslys-i-hlidum-kirkjufells",
+        "Location": "Kirkjufell",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 31,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -23.3060341932212,
+          64.941235098423
+        ]
+      },
+      "properties": {
+        "OBJECTID": 31,
+        "Year": 2017,
+        "Date": 1499472000000,
+        "Type": "Fall",
+        "Sex": "Female",
+        "Nationalit": "Polish",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/nafn-konunnar-sem-lest-a-kirkjufelli",
+        "Location": "Kirkjufell",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 32,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.6035238254239,
+          63.6814230963523
+        ]
+      },
+      "properties": {
+        "OBJECTID": 32,
+        "Year": 2018,
+        "Date": 1535673600000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "United States",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/lest-i-slysi-i-steinsholtsa",
+        "Location": "Steinsholtsá",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 33,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1167965012111,
+          64.2553895769429
+        ]
+      },
+      "properties": {
+        "OBJECTID": 33,
+        "Year": 2010,
+        "Date": 1276905600000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "French",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/banaslys-a-thingvollum",
+        "Location": "Silfra",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 34,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.9191751846731,
+          64.0527809377768
+        ]
+      },
+      "properties": {
+        "OBJECTID": 34,
+        "Year": 2015,
+        "Date": 1442707200000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "Israel",
+        "Age": 65,
+        "LINK": "http://www.visir.is/g/2015150929726/missteig-sig-og-hrapadi-atta-metra",
+        "Location": "Svínafellsjökull",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 35,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.8931975796216,
+          64.1476972892086
+        ]
+      },
+      "properties": {
+        "OBJECTID": 35,
+        "Year": 2018,
+        "Date": 1541980800000,
+        "Type": "Pedestrian",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.ruv.is/frett/gangandi-vegfarandi-vard-fyrir-bil-og-lest",
+        "Location": "Sæbraut",
+        "AccidentType": "Pedestrian"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 36,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.3028342179885,
+          64.706082157711
+        ]
+      },
+      "properties": {
+        "OBJECTID": 36,
+        "Year": 2015,
+        "Date": 1431648000000,
+        "Type": "Motorbike",
+        "Sex": "Male",
+        "Nationalit": "Indian",
+        "Age": 0,
+        "LINK": "http://www.ruv.is/frett/annar-ferdamadur-latinn",
+        "Location": "Hvítársíða",
+        "AccidentType": "Motorbike"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 37,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.536638343222,
+          65.9375412137139
+        ]
+      },
+      "properties": {
+        "OBJECTID": 37,
+        "Year": 2017,
+        "Date": 1499385600000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "http://www.visir.is/g/2017170709143",
+        "Location": "Hljóðaklettar",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 38,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.9793611534757,
+          64.0159285510622
+        ]
+      },
+      "properties": {
+        "OBJECTID": 38,
+        "Year": 2017,
+        "Date": 1496275200000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "German",
+        "Age": 65,
+        "LINK": "https://www.logreglan.is/erlendur-ferdamadur-latinn-i-umferdarslysi/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 39,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.3494669464492,
+          63.9303785418488
+        ]
+      },
+      "properties": {
+        "OBJECTID": 39,
+        "Year": 2004,
+        "Date": 1088380800000,
+        "Type": "Hypothermia",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 25,
+        "LINK": "https://www.mbl.is/frettir/innlent/2004/06/28/erlendur_ferdamadur_fannst_latinn/",
+        "Location": "Laugarvegur",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 40,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.8111178418475,
+          64.1610203661379
+        ]
+      },
+      "properties": {
+        "OBJECTID": 40,
+        "Year": 2012,
+        "Date": 1342224000000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 45,
+        "LINK": "http://visir1.365cdn.is/g/2012120719515/erlendur-ferdamadur-lest-i-thjorsardal",
+        "Location": "Þjórsárdalur",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 41,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.5429463619947,
+          64.7968905786472
+        ]
+      },
+      "properties": {
+        "OBJECTID": 41,
+        "Year": 2016,
+        "Date": 1451779200000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 0,
+        "LINK": "http://www.visir.is/g/2016160109826/ferdamadur-fannst-latinn-a-snaefellsnesi",
+        "Location": "Löngufjörur",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 42,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.7343649842904,
+          65.0513016760696
+        ]
+      },
+      "properties": {
+        "OBJECTID": 42,
+        "Year": 2016,
+        "Date": 1473724800000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Switzerland",
+        "Age": 0,
+        "LINK": "http://www.visir.is/g/2016160929728",
+        "Location": "Askja",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 43,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.2121515923178,
+          63.9877598554913
+        ]
+      },
+      "properties": {
+        "OBJECTID": 43,
+        "Year": 2012,
+        "Date": 1340582400000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 25,
+        "LINK": "https://www.mbl.is/greinasafn/grein/1427105/",
+        "Location": "Landmannalaugar",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 44,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.1339217708264,
+          65.6121173104022
+        ]
+      },
+      "properties": {
+        "OBJECTID": 44,
+        "Year": 2016,
+        "Date": 1467676800000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Spanish",
+        "Age": 90,
+        "LINK": "https://www.feykir.is/is/frettir/ferdamadur-lest-vid-veidar-i-blondu",
+        "Location": "Blanda",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 45,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.5800091040144,
+          63.9559900523216
+        ]
+      },
+      "properties": {
+        "OBJECTID": 45,
+        "Year": 2017,
+        "Date": 1514332800000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "Chinese",
+        "Age": null,
+        "LINK": "https://www.almannavarnir.is/frettir/rutuslys-vid-kirkjubaejarklaustur-uppfaert/",
+        "Location": "Suðurlandsvegur/Route 1",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 46,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.5851097785247,
+          64.8345859324989
+        ]
+      },
+      "properties": {
+        "OBJECTID": 46,
+        "Year": 2019,
+        "Date": 1564524000000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 17,
+        "LINK": "https://www.ruv.is/frett/2020/10/26/banaslys-rakid-til-threytu-eftir-langt-flug-fra-ameriku",
+        "Location": "Snæfellsnes",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 47,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.3470900185804,
+          63.4727595654222
+        ]
+      },
+      "properties": {
+        "OBJECTID": 47,
+        "Year": 2020,
+        "Date": 1579132800000,
+        "Type": "Hypothermia",
+        "Sex": "Male",
+        "Nationalit": "Chinese",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/fundu-lik-karls-og-konu-a-solheimasandi",
+        "Location": "Sólheimasandur",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 48,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.3555083035845,
+          63.4676067803039
+        ]
+      },
+      "properties": {
+        "OBJECTID": 48,
+        "Year": 2020,
+        "Date": 1579132800000,
+        "Type": "Hypothermia",
+        "Sex": "Female",
+        "Nationalit": "Chinese",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/fundu-lik-karls-og-konu-a-solheimasandi",
+        "Location": "Sólheimasandur",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 49,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.0686441007482,
+          64.1367694244597
+        ]
+      },
+      "properties": {
+        "OBJECTID": 49,
+        "Year": 2019,
+        "Date": 1565481600000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/ferdamadur-eigandi-bakpokans-i-thingvallavatni",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 50,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.9847929428469,
+          64.0200463058228
+        ]
+      },
+      "properties": {
+        "OBJECTID": 50,
+        "Year": 2019,
+        "Date": 1564876800000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 70,
+        "LINK": "https://www.ruv.is/frett/lest-eftir-fall-i-ulfljotsvatn",
+        "Location": "Úlfljôtsvatn",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 51,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.3681930362983,
+          63.9402565046409
+        ]
+      },
+      "properties": {
+        "OBJECTID": 51,
+        "Year": 2019,
+        "Date": 1576627200000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "UK",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/adkoman-hraedileg-og-adstaedur-erfidar",
+        "Location": "Skeiðarársandur",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 52,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.3673757023403,
+          63.940041067035
+        ]
+      },
+      "properties": {
+        "OBJECTID": 52,
+        "Year": 2019,
+        "Date": 1577232000000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "UK",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/adkoman-hraedileg-og-adstaedur-erfidar",
+        "Location": "Skeiðarársandur",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 53,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.3665583674842,
+          63.9398794874475
+        ]
+      },
+      "properties": {
+        "OBJECTID": 53,
+        "Year": 2019,
+        "Date": 1577404800000,
+        "Type": "Car",
+        "Sex": "Undisclosed",
+        "Nationalit": "UK",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/adkoman-hraedileg-og-adstaedur-erfidar",
+        "Location": "Skeiðarársandur",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 54,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.7173997694872,
+          64.1270100780931
+        ]
+      },
+      "properties": {
+        "OBJECTID": 54,
+        "Year": 2019,
+        "Date": 1569024000000,
+        "Type": "Hypothermia",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 45,
+        "LINK": "https://www.mbl.is/frettir/innlent/2019/09/21/gekk_fram_a_lik_hjolreidamanns_a_sprengisandsleid/?fbclid=IwAR0huoIi3NiTOUvwbbn_V_R4b9nbqVTXtWzDCozdmZhUb9IwLylqxHBfFBo",
+        "Location": "Sprengisandsleið",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 55,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.836631140491,
+          64.5254453976475
+        ]
+      },
+      "properties": {
+        "OBJECTID": 55,
+        "Year": 2019,
+        "Date": 1568592000000,
+        "Type": "Car",
+        "Sex": "Woman",
+        "Nationalit": "Chinese",
+        "Age": 55,
+        "LINK": "https://www.visir.is/g/2019190929267/kona-sem-lest-a-borgarfjardarbraut-var-kinverskur-ferdamadur?fbclid=IwAR1_MaAROytZF4uE24hP56r7QTccsDIGMgxuR4vVMzRIb7sEEmMACgIoEoc",
+        "Location": "Borgarfjarðarbraut",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 56,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.1496317883894,
+          64.8619576385003
+        ]
+      },
+      "properties": {
+        "OBJECTID": 56,
+        "Year": 2020,
+        "Date": 1577923200000,
+        "Type": "Hypothermia",
+        "Sex": "Male",
+        "Nationalit": "Latvian",
+        "Age": null,
+        "LINK": "https://www.visir.is/g/2020200109913/nafn-mannsins-sem-leitad-er-a-snaefellesnesi?fbclid=IwAR3ZALWeU4Cvf8WxWjlhOyMQB142yz5cRgo4w_j8Z7dVR94PuZCxkN-93OQ",
+        "Location": "Snæfellsnes",
+        "AccidentType": "Hypothermia"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 57,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.3432263635243,
+          66.0395681669252
+        ]
+      },
+      "properties": {
+        "OBJECTID": 57,
+        "Year": 2020,
+        "Date": 1584403200000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "Australian",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/smitadur-madur-lest-a-husavik?fbclid=IwAR1hVyDpzKn5RoM4dvrW_IyIR8e_DKQ2Lcl-etH4ku2NpWWl6S-HcCuHZlA",
+        "Location": "Húsavík",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 58,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.955825397055,
+          65.2633842748803
+        ]
+      },
+      "properties": {
+        "OBJECTID": 58,
+        "Year": 2021,
+        "Date": 1626818400000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/2021/09/02/fjallgongumadurinn-latinn",
+        "Location": "Seyðisfjörður",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 59,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.2252408274813,
+          65.9014065210556
+        ]
+      },
+      "properties": {
+        "OBJECTID": 59,
+        "Year": 2019,
+        "Date": 1563919200000,
+        "Type": "Decompression sickness",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": 65,
+        "LINK": "https://www.ruv.is/frett/2021/02/03/talinn-hafa-latist-ur-kofunarveiki",
+        "Location": "Eyjafjörður",
+        "AccidentType": "Decompression sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 60,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.042180372856,
+          63.4013049013131
+        ]
+      },
+      "properties": {
+        "OBJECTID": 60,
+        "Year": 2022,
+        "Date": 1654905600000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 75,
+        "LINK": "https://www.ruv.is/frett/2022/06/11/lest-eftir-slys-i-reynisfjoru",
+        "Location": "Reynisfjara",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 61,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1283350708798,
+          64.2547645767604
+        ]
+      },
+      "properties": {
+        "OBJECTID": 61,
+        "Year": 2022,
+        "Date": 1656892800000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 65,
+        "LINK": "https://www.mbl.is/frettir/innlent/2022/07/04/lest_i_almannagja/",
+        "Location": "Þingvellir",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 62,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.9275643510893,
+          64.1383703292285
+        ]
+      },
+      "properties": {
+        "OBJECTID": 62,
+        "Year": 2021,
+        "Date": 1630022400000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 65,
+        "LINK": "https://www.ruv.is/frett/2021/08/27/their-latnu-vegna-covid-19-voru-erlendir-ferdamenn",
+        "Location": "Reykjavík",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 63,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.9273184282971,
+          64.1383703292285
+        ]
+      },
+      "properties": {
+        "OBJECTID": 63,
+        "Year": 2021,
+        "Date": 1629936000000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 55,
+        "LINK": "https://www.ruv.is/frett/2021/08/27/their-latnu-vegna-covid-19-voru-erlendir-ferdamenn",
+        "Location": "Reykjavík",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 64,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.0437508875858,
+          63.4020080729562
+        ]
+      },
+      "properties": {
+        "OBJECTID": 64,
+        "Year": 2021,
+        "Date": 1636502400000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "Chinese",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/2021/11/10/ung-kinversk-kona-fannst-latin-i-reynisfjoru",
+        "Location": "Reynisfjara",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 65,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1479693540087,
+          64.1712400886115
+        ]
+      },
+      "properties": {
+        "OBJECTID": 65,
+        "Year": 2022,
+        "Date": 1643846400000,
+        "Type": "Plane crash",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": null,
+        "LINK": "https://www.mbl.is/frettir/innlent/2022/02/04/flugmadurinn_reyndur_og_formadur_aopa/",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Plane crash"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 66,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1387830938784,
+          64.1700219717289
+        ]
+      },
+      "properties": {
+        "OBJECTID": 66,
+        "Year": 2022,
+        "Date": 1643846400000,
+        "Type": "Plane crash",
+        "Sex": "Male",
+        "Nationalit": "Belgian",
+        "Age": null,
+        "LINK": "https://www.mbl.is/frettir/innlent/2022/02/04/flugmadurinn_reyndur_og_formadur_aopa/",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Plane crash"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 67,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -21.1423777177591,
+          64.1745461372464
+        ]
+      },
+      "properties": {
+        "OBJECTID": 67,
+        "Year": 2022,
+        "Date": 1643846400000,
+        "Type": "Plane crash",
+        "Sex": "Male",
+        "Nationalit": "Dutsch",
+        "Age": null,
+        "LINK": "https://www.mbl.is/frettir/innlent/2022/02/04/flugmadurinn_reyndur_og_formadur_aopa/",
+        "Location": "Þingvallavatn",
+        "AccidentType": "Plane crash"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 68,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.7299858896407,
+          65.8023794883871
+        ]
+      },
+      "properties": {
+        "OBJECTID": 68,
+        "Year": 2022,
+        "Date": 1649289600000,
+        "Type": "Avalanche",
+        "Sex": "Male",
+        "Nationalit": "US",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/2022/04/08/lest-i-snjoflodinu-i-svarfadardal",
+        "Location": "Svarfaðardalur",
+        "AccidentType": "Avalanche"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 69,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.8818964019202,
+          65.080445438876
+        ]
+      },
+      "properties": {
+        "OBJECTID": 69,
+        "Year": 2022,
+        "Date": 1652227200000,
+        "Type": "Sickness",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "https://www.visir.is/g/20222261210d/madur-lest-vid-hengifoss",
+        "Location": "Hengifoss",
+        "AccidentType": "Sickness"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 70,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.4548294360698,
+          63.6158306580499
+        ]
+      },
+      "properties": {
+        "OBJECTID": 70,
+        "Year": 2022,
+        "Date": 1655337600000,
+        "Type": "Car",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": 65,
+        "LINK": "https://www.ruv.is/frett/2022/06/16/banaslys-a-sudurlandsvegi",
+        "Location": "Kúðafljót",
+        "AccidentType": "Car"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 71,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -14.2809484410259,
+          64.6590171484439
+        ]
+      },
+      "properties": {
+        "OBJECTID": 71,
+        "Year": 2022,
+        "Date": 1658268000000,
+        "Type": "Accident",
+        "Sex": "Male",
+        "Nationalit": "Undisclosed",
+        "Age": null,
+        "LINK": "https://www.visir.is/g/20222278163d/banaslys-a-djupavogi",
+        "Location": "Djúpivogur",
+        "AccidentType": "Accident"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 72,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -24.4051516736347,
+          65.4973137926749
+        ]
+      },
+      "properties": {
+        "OBJECTID": 72,
+        "Year": 2010,
+        "Date": 1276034400000,
+        "Type": "Fall",
+        "Sex": "Male",
+        "Nationalit": "German",
+        "Age": 40,
+        "LINK": "https://www.mbl.is/frettir/innlent/2010/06/09/banaslys_a_latrabjargi/",
+        "Location": "Látrabjarg",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 73,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -16.344605624763,
+          65.1734008624178
+        ]
+      },
+      "properties": {
+        "OBJECTID": 73,
+        "Year": 1984,
+        "Date": 460850400000,
+        "Type": "Fall",
+        "Sex": "Female",
+        "Nationalit": "Austrian",
+        "Age": null,
+        "LINK": "https://timarit.is/page/981634#page/n1/mode/2up",
+        "Location": "Herðubreið",
+        "AccidentType": "Fall"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 74,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.5965697460936,
+          64.7885834310864
+        ]
+      },
+      "properties": {
+        "OBJECTID": 74,
+        "Year": 1984,
+        "Date": 460936800000,
+        "Type": "Drowning",
+        "Sex": "Undisclosed",
+        "Nationalit": "Japanese",
+        "Age": null,
+        "LINK": "https://timarit.is/page/981634#page/n1/mode/2up",
+        "Location": "Rjúpnabrekkukvísl",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 75,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.5903899365233,
+          64.7830256772805
+        ]
+      },
+      "properties": {
+        "OBJECTID": 75,
+        "Year": 1984,
+        "Date": 460936800000,
+        "Type": "Drowning",
+        "Sex": "Undisclosed",
+        "Nationalit": "Japanese",
+        "Age": null,
+        "LINK": "https://timarit.is/page/981634#page/n1/mode/2up",
+        "Location": "Rjúpnabrekkukvísl",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 76,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -17.5821501904296,
+          64.7894608665038
+        ]
+      },
+      "properties": {
+        "OBJECTID": 76,
+        "Year": 1984,
+        "Date": 460936800000,
+        "Type": "Drowning",
+        "Sex": "Undisclosed",
+        "Nationalit": "Japanese",
+        "Age": null,
+        "LINK": "https://timarit.is/page/981634#page/n1/mode/2up",
+        "Location": "Rjúpnabrekkukvísl",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 77,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -19.5024432910156,
+          63.539027130072
+        ]
+      },
+      "properties": {
+        "OBJECTID": 77,
+        "Year": 1984,
+        "Date": 461109600000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Scottish",
+        "Age": null,
+        "LINK": "https://timarit.is/page/981634#page/n1/mode/2up",
+        "Location": "Skógá",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 78,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.4475897038783,
+          63.8796738073072
+        ]
+      },
+      "properties": {
+        "OBJECTID": 78,
+        "Year": 1985,
+        "Date": 489708000000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Norwegian",
+        "Age": null,
+        "LINK": "https://timarit.is/page/2954353#page/n3/mode/2up",
+        "Location": "Blue lagoon",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 79,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.4473965848292,
+          63.8792109051035
+        ]
+      },
+      "properties": {
+        "OBJECTID": 79,
+        "Year": 1988,
+        "Date": 589068000000,
+        "Type": "Drowning",
+        "Sex": "Female",
+        "Nationalit": "French",
+        "Age": null,
+        "LINK": "https://timarit.is/page/2954353#page/n3/mode/2up",
+        "Location": "Blue lagoon",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 80,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.4484050954189,
+          63.8791353285092
+        ]
+      },
+      "properties": {
+        "OBJECTID": 80,
+        "Year": 1990,
+        "Date": 649288800000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Belgian",
+        "Age": null,
+        "LINK": "https://timarit.is/page/2954353#page/n3/mode/2up",
+        "Location": "Blue lagoon",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 81,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.4480188573207,
+          63.8793620576821
+        ]
+      },
+      "properties": {
+        "OBJECTID": 81,
+        "Year": 1994,
+        "Date": 767743200000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Scottish",
+        "Age": null,
+        "LINK": "https://timarit.is/page/2954353#page/n3/mode/2up",
+        "Location": "Blue lagoon",
+        "AccidentType": "Drowning"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 82,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -22.4481958831159,
+          63.879657275217
+        ]
+      },
+      "properties": {
+        "OBJECTID": 82,
+        "Year": 2004,
+        "Date": 1091656800000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "Switzerland",
+        "Age": 14,
+        "LINK": "https://www.visir.is/g/2004408060410/banaslys-i-blaa-loninu",
+        "Location": "Blue lagoon",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 83,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -18.0523302100602,
+          66.1396445408675
+        ]
+      },
+      "properties": {
+        "OBJECTID": 83,
+        "Year": 2022,
+        "Date": 1658959200000,
+        "Type": "Undisclosed",
+        "Sex": "Male",
+        "Nationalit": "German",
+        "Age": 75,
+        "LINK": "https://www.ruv.is/frett/2022/07/28/fundu-latna-manneskju-i-skridum",
+        "Location": "Hvalvatnsfjörður",
+        "AccidentType": "Undisclosed"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 86,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -20.5144840323083,
+          64.2572159902897
+        ]
+      },
+      "properties": {
+        "OBJECTID": 86,
+        "Year": 2022,
+        "Date": 1658613600000,
+        "Type": "Drowning",
+        "Sex": "Male",
+        "Nationalit": "Canadian",
+        "Age": null,
+        "LINK": "https://www.ruv.is/frett/2022/07/24/madurinn-sem-fell-i-bruara-er-latinn",
+        "Location": "Miðfoss",
+        "AccidentType": "Drowning"
+      }
+    }
+  ],
+  "_fetch_metadata": {
+    "fetched_at": "2026-12-29T06:40:25.130915Z",
+    "item_id": "7405ae891a054eb58a369aae5972d481",
+    "item_title": "Fatal incidents among foreign tourists in Iceland",
+    "item_owner": "hlynur.ingolfsson@statkraft.com_StatkraftEU",
+    "item_modified": 1660028273000,
+    "layer_url": "https://services-eu1.arcgis.com/gT9GXnmrvUfNznLs/arcgis/rest/services/Fatal_Incidents_Iceland/FeatureServer/0"
+  }
+}
