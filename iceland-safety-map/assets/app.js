@@ -261,7 +261,7 @@
     }
     const iso = meta.iso;
     const emoji = meta.emoji;
-    return `<img class="nat-flag" src="https://flagcdn.com/w40/${iso}.png" srcset="https://flagcdn.com/w80/${iso}.png 2x" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${emoji}'))">`;
+    return `<img class="nat-flag" src="https://flagcdn.com/w40/${iso}.png" srcset="https://flagcdn.com/w80/${iso}.png 2x" alt="" loading="lazy" data-fallback-emoji="${emoji}">`;
   }
 
   function hasValidCoordinates(rec) {
@@ -967,6 +967,18 @@
         if (dom.workspace.classList.contains("mobile-drawer-open")) setMobileDrawer(false);
       }
     });
+
+    // Graceful emoji fallback when a flag image fails to load (CSP-safe, no inline onerror)
+    document.addEventListener(
+      "error",
+      (e) => {
+        const img = e.target;
+        if (img && img.tagName === "IMG" && img.dataset && img.dataset.fallbackEmoji) {
+          img.replaceWith(document.createTextNode(img.dataset.fallbackEmoji));
+        }
+      },
+      true
+    );
 
     window.addEventListener("resize", () => {
       if (map) map.invalidateSize();
