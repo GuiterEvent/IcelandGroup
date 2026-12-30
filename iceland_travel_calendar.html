@@ -2718,9 +2718,10 @@
             day: "2-digit",
             hour: "2-digit",
             minute: "2-digit",
+            second: "2-digit",
             hour12: false,
           }).format(new Date());
-          icelandClockPill.textContent = `🇮🇸 冰島時間 ${formatted} (UTC+0)`;
+          icelandClockPill.textContent = `🇮🇸 冰島目前當地時間 ${formatted} (UTC+0)`;
         } catch (_e) {
           icelandClockPill.textContent = `🇮🇸 冰島今日 ${formatSlashDate(state.todayIceland)} (UTC+0)`;
         }
@@ -4736,7 +4737,7 @@
       // =========================================================================
       async function init() {
         updateIcelandClock();
-        setInterval(updateIcelandClock, 30000);
+        setInterval(updateIcelandClock, 1000);
 
         if (!GAS_API_URL) {
           demoPreviewBtn.style.display = "inline-flex";
