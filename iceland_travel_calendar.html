@@ -1,0 +1,4787 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>冰島研究社｜島上冰友行程與活動日曆</title>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #1e293b;
+      --bg-card-soft: #162032;
+      --bg-input: #0f172a;
+      --bg-hover: #24334b;
+      --border: #334155;
+      --border-soft: rgba(51, 65, 85, 0.72);
+      --border-focus: #38bdf8;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --accent-deeper: #0369a1;
+      --aurora: #10b981;
+      --warn: #f59e0b;
+      --danger: #f87171;
+
+      /* 分類主題色 */
+      --cat-act: #f59e0b;
+      --cat-act-bg: rgba(245, 158, 11, 0.17);
+      --cat-act-border: rgba(245, 158, 11, 0.52);
+      --cat-act-text: #fde68a;
+
+      --cat-a: #38bdf8;
+      --cat-a-bg: rgba(56, 189, 248, 0.17);
+      --cat-a-border: rgba(56, 189, 248, 0.52);
+      --cat-a-text: #bae6fd;
+
+      --cat-b: #10b981;
+      --cat-b-bg: rgba(16, 185, 129, 0.17);
+      --cat-b-border: rgba(16, 185, 129, 0.52);
+      --cat-b-text: #a7f3d0;
+
+      --cat-c: #a78bfa;
+      --cat-c-bg: rgba(167, 139, 250, 0.18);
+      --cat-c-border: rgba(167, 139, 250, 0.54);
+      --cat-c-text: #ddd6fe;
+
+      --cat-d: #fb7185;
+      --cat-d-bg: rgba(251, 113, 133, 0.17);
+      --cat-d-border: rgba(251, 113, 133, 0.52);
+      --cat-d-text: #fecdd3;
+
+      --cat-other: #94a3b8;
+      --cat-other-bg: rgba(148, 163, 184, 0.16);
+      --cat-other-border: rgba(148, 163, 184, 0.45);
+      --cat-other-text: #e2e8f0;
+
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-body);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -15%, rgba(56, 189, 248, 0.15), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 92% 8%, rgba(16, 185, 129, 0.11), transparent 70%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px 52px;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .page-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.36rem, 3.8vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #f8fafc;
+    }
+
+    .header-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Cards & Banners */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .banner {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner-info {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+
+    .banner-warn {
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.46);
+      color: #fde68a;
+    }
+
+    .banner-danger {
+      background: rgba(248, 113, 113, 0.13);
+      border: 1px solid rgba(248, 113, 113, 0.46);
+      color: #fecaca;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-primary {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-deeper) 0%, var(--accent-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.94;
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-aurora {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(135deg, #065f46 0%, #0369a1 100%);
+      color: #ffffff;
+    }
+
+    .btn-aurora:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(148, 163, 184, 0.12);
+      border-color: transparent;
+      color: #f8fafc;
+    }
+
+    /* Auth Gate Card */
+    .auth-card {
+      max-width: 520px;
+      margin: 26px auto 34px;
+      padding: 28px 26px;
+    }
+
+    .auth-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-desc {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.has-toggle {
+      padding-right: 64px;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    input[type="date"] {
+      color-scheme: dark;
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 8px;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pwd-toggle:hover {
+      color: #f8fafc;
+      border-color: var(--accent);
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .auth-actions .btn-primary {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+    }
+
+    .privacy-note {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .privacy-note strong {
+      color: #7dd3fc;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: none;
+    }
+
+    .app-shell.show {
+      display: block;
+    }
+
+    /* Summary KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+    }
+
+    .kpi-card.clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.clickable:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .kpi-card.active-filter {
+      border-color: var(--aurora);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.24);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, var(--bg-card) 75%);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .kpi-value.aurora-text {
+      color: #6ee7b7;
+    }
+
+    .kpi-value.act-text {
+      font-size: 0.98rem;
+      color: #fde68a;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Companion Matcher Card */
+    .matcher-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.98) 0%, rgba(22, 32, 50, 0.98) 100%);
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .matcher-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .matcher-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .matcher-title {
+      margin: 0;
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .matcher-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .matcher-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .matcher-body.collapsed {
+      display: none;
+    }
+
+    .matcher-form-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .matcher-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .matcher-field .text-input,
+    .matcher-field .select-input {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      border-radius: 8px;
+    }
+
+    .matcher-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+
+    .tolerance-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tolerance-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .tol-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tol-pill:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .tol-pill.active {
+      background: var(--accent-deeper);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .scope-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .scope-check input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .matcher-results {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .matcher-results.show {
+      display: block;
+    }
+
+    .matcher-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .matcher-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .matcher-tab {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .matcher-tab:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .matcher-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .matcher-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    .match-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease, background-color 0.14s ease;
+    }
+
+    .match-item:hover {
+      background: #142038;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .match-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-item-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+    }
+
+    .match-item-name span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .diff-badge {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .diff-exact {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .diff-early {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #7dd3fc;
+    }
+
+    .diff-late {
+      background: rgba(167, 139, 250, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.48);
+      color: #ddd6fe;
+    }
+
+    .diff-overlap {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+
+    .match-item-dates {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .match-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter & View Toolbar */
+    .toolbar-card {
+      padding: 16px 18px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .chip-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cat-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-dim);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.45;
+      transition: opacity 0.15s ease;
+    }
+
+    .cat-chip .chip-cnt {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-chip.active {
+      color: #ffffff;
+    }
+
+    .cat-chip.active .dot {
+      opacity: 1;
+    }
+
+    .cat-chip[data-cat="ACTIVITY"] .dot {
+      background: var(--cat-act);
+    }
+
+    .cat-chip[data-cat="ACTIVITY"].active {
+      background: var(--cat-act-bg);
+      border-color: var(--cat-act-border);
+      color: var(--cat-act-text);
+    }
+
+    .cat-chip[data-cat="A"] .dot {
+      background: var(--cat-a);
+    }
+
+    .cat-chip[data-cat="A"].active {
+      background: var(--cat-a-bg);
+      border-color: var(--cat-a-border);
+      color: var(--cat-a-text);
+    }
+
+    .cat-chip[data-cat="B"] .dot {
+      background: var(--cat-b);
+    }
+
+    .cat-chip[data-cat="B"].active {
+      background: var(--cat-b-bg);
+      border-color: var(--cat-b-border);
+      color: var(--cat-b-text);
+    }
+
+    .cat-chip[data-cat="C"] .dot {
+      background: var(--cat-c);
+    }
+
+    .cat-chip[data-cat="C"].active {
+      background: var(--cat-c-bg);
+      border-color: var(--cat-c-border);
+      color: var(--cat-c-text);
+    }
+
+    .cat-chip[data-cat="D"] .dot {
+      background: var(--cat-d);
+    }
+
+    .cat-chip[data-cat="D"].active {
+      background: var(--cat-d-bg);
+      border-color: var(--cat-d-border);
+      color: var(--cat-d-text);
+    }
+
+    .cat-chip[data-cat="OTHER"] .dot {
+      background: var(--cat-other);
+    }
+
+    .cat-chip[data-cat="OTHER"].active {
+      background: var(--cat-other-bg);
+      border-color: var(--cat-other-border);
+      color: var(--cat-other-text);
+    }
+
+    .preset-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .preset-btn.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .toolbar-divider {
+      height: 1px;
+      background: var(--border-soft);
+      margin: 12px 0;
+    }
+
+    .toolbar-second-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 7px 32px 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.87rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .search-clear.show {
+      display: inline-block;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: var(--bg-input);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .view-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .view-tab:hover {
+      color: #f8fafc;
+    }
+
+    .view-tab.active {
+      background: var(--accent-dark);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.35);
+    }
+
+    /* Month Navigation Bar */
+    .month-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .month-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .current-month-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      min-width: 126px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-quick-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .month-pill {
+      appearance: none;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .month-pill:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .month-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .month-pill .m-cnt {
+      font-size: 0.72rem;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--accent);
+    }
+
+    /* Category Badges & Colors */
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .cat-ACTIVITY {
+      background: var(--cat-act-bg);
+      border: 1px solid var(--cat-act-border);
+      color: var(--cat-act-text);
+    }
+
+    .cat-A {
+      background: var(--cat-a-bg);
+      border: 1px solid var(--cat-a-border);
+      color: var(--cat-a-text);
+    }
+
+    .cat-B {
+      background: var(--cat-b-bg);
+      border: 1px solid var(--cat-b-border);
+      color: var(--cat-b-text);
+    }
+
+    .cat-C {
+      background: var(--cat-c-bg);
+      border: 1px solid var(--cat-c-border);
+      color: var(--cat-c-text);
+    }
+
+    .cat-D {
+      background: var(--cat-d-bg);
+      border: 1px solid var(--cat-d-border);
+      color: var(--cat-d-text);
+    }
+
+    .cat-OTHER {
+      background: var(--cat-other-bg);
+      border: 1px solid var(--cat-other-border);
+      color: var(--cat-other-text);
+    }
+
+    .border-cat-ACTIVITY {
+      border-left-color: var(--cat-act) !important;
+    }
+
+    .border-cat-A {
+      border-left-color: var(--cat-a) !important;
+    }
+
+    .border-cat-B {
+      border-left-color: var(--cat-b) !important;
+    }
+
+    .border-cat-C {
+      border-left-color: var(--cat-c) !important;
+    }
+
+    .border-cat-D {
+      border-left-color: var(--cat-d) !important;
+    }
+
+    .border-cat-OTHER {
+      border-left-color: var(--cat-other) !important;
+    }
+
+    /* =========================================================================
+       VIEW 1: MONTHLY CALENDAR GRID WITH MULTI-DAY BARS
+       ========================================================================= */
+    .calendar-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-input);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: #132036;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cal-weekday {
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-weekday.weekend {
+      color: #fda4af;
+    }
+
+    .cal-week {
+      position: relative;
+      border-bottom: 1px solid var(--border-soft);
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cal-week:last-child {
+      border-bottom: none;
+    }
+
+    .cal-week-bg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cal-day-bg {
+      border-right: 1px solid rgba(51, 65, 85, 0.45);
+      transition: background-color 0.15s ease;
+    }
+
+    .cal-day-bg:last-child {
+      border-right: none;
+    }
+
+    .cal-day-bg.is-other-month {
+      background: rgba(11, 17, 32, 0.55);
+    }
+
+    .cal-day-bg.is-past {
+      background: rgba(11, 17, 32, 0.68);
+      background-image: repeating-linear-gradient(-45deg,
+          transparent,
+          transparent 6px,
+          rgba(51, 65, 85, 0.12) 6px,
+          rgba(51, 65, 85, 0.12) 12px);
+    }
+
+    .cal-day-bg.is-today {
+      background: rgba(16, 185, 129, 0.11);
+      box-shadow: inset 0 2px 0 var(--aurora);
+    }
+
+    .cal-day-bg.is-my-trip {
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: inset 0 -2px 0 rgba(56, 189, 248, 0.65);
+    }
+
+    .cal-day-bg.is-today.is-my-trip {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(56, 189, 248, 0.14) 100%);
+    }
+
+    .cal-week-headers {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .cal-day-header {
+      padding: 6px 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .cal-day-header:hover .cal-day-num {
+      color: #ffffff;
+    }
+
+    .cal-day-header.is-past {
+      cursor: default;
+      opacity: 0.45;
+    }
+
+    .cal-day-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cal-day-header.is-other-month .cal-day-num {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .cal-day-header.is-today .cal-day-num {
+      background: var(--aurora);
+      color: #052e16;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .cal-day-headcount {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(71, 85, 105, 0.7);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cal-week-events {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-auto-rows: 23px;
+      row-gap: 3px;
+      padding: 2px 0 7px;
+    }
+
+    .cal-bar {
+      appearance: none;
+      border: 1px solid transparent;
+      margin: 0 2px;
+      padding: 0 7px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 21px;
+      height: 23px;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: filter 0.12s ease, transform 0.1s ease;
+    }
+
+    .cal-bar:hover {
+      filter: brightness(1.16);
+      z-index: 4;
+    }
+
+    .cal-bar.cont-left {
+      margin-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      border-left-style: dashed;
+    }
+
+    .cal-bar.cont-right {
+      margin-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right-style: dashed;
+    }
+
+    .cal-bar.bar-ACTIVITY {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fef3c7;
+    }
+
+    .cal-bar.bar-A {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.62);
+      color: #e0f2fe;
+    }
+
+    .cal-bar.bar-B {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(16, 185, 129, 0.62);
+      color: #d1fae5;
+    }
+
+    .cal-bar.bar-C {
+      background: rgba(167, 139, 250, 0.25);
+      border-color: rgba(167, 139, 250, 0.64);
+      color: #ede9fe;
+    }
+
+    .cal-bar.bar-D {
+      background: rgba(251, 113, 133, 0.24);
+      border-color: rgba(251, 113, 133, 0.62);
+      color: #ffe4e6;
+    }
+
+    .cal-bar.bar-OTHER {
+      background: rgba(148, 163, 184, 0.24);
+      border-color: rgba(148, 163, 184, 0.55);
+      color: #f1f5f9;
+    }
+
+    .cal-bar.is-self-highlight {
+      box-shadow: 0 0 0 1.5px #ffffff;
+    }
+
+    .cal-more-btn {
+      appearance: none;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(30, 41, 59, 0.88);
+      color: var(--accent);
+      margin: 0 3px;
+      padding: 0 6px;
+      height: 22px;
+      line-height: 20px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cal-more-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+    }
+
+    .cal-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       VIEW 2: TIMELINE / GANTT CHART
+       ========================================================================= */
+    .timeline-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .timeline-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tl-row {
+      display: grid;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+      align-items: stretch;
+    }
+
+    .tl-row:last-child {
+      border-bottom: none;
+    }
+
+    .tl-header-row {
+      background: #132036;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 6;
+    }
+
+    .tl-sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: #111b2e;
+      border-right: 1px solid var(--border);
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .tl-header-row .tl-sticky-col {
+      z-index: 7;
+      background: #132036;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tl-days-track {
+      position: relative;
+      display: grid;
+    }
+
+    .tl-day-head {
+      text-align: center;
+      padding: 5px 1px 4px;
+      border-right: 1px solid rgba(51, 65, 85, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .tl-day-head:hover {
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .tl-day-head.is-today {
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .tl-day-head.is-my-trip {
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .tl-day-head.is-past {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .tl-dow {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+    }
+
+    .tl-dow.weekend {
+      color: #fda4af;
+    }
+
+    .tl-dom {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-day-head.is-today .tl-dom {
+      color: #6ee7b7;
+    }
+
+    .tl-heat-wrap {
+      width: 100%;
+      height: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 1px;
+    }
+
+    .tl-heat-bar {
+      width: 68%;
+      border-radius: 2px 2px 0 0;
+      background: rgba(56, 189, 248, 0.65);
+      min-height: 2px;
+    }
+
+    .tl-heat-num {
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tl-name-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #f1f5f9;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tl-name-btn:hover {
+      color: var(--accent);
+    }
+
+    .tl-cell-bg {
+      border-right: 1px solid rgba(51, 65, 85, 0.25);
+      min-height: 36px;
+    }
+
+    .tl-cell-bg.is-weekend {
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .tl-cell-bg.is-today {
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 1.5px solid rgba(16, 185, 129, 0.65);
+    }
+
+    .tl-cell-bg.is-my-trip {
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .tl-cell-bg.is-past {
+      background: rgba(11, 17, 32, 0.55);
+    }
+
+    .tl-bar-layer {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .tl-bar {
+      pointer-events: auto;
+      appearance: none;
+      border: 1px solid transparent;
+      height: 24px;
+      margin: 0 2px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      transition: filter 0.12s ease;
+    }
+
+    .tl-bar:hover {
+      filter: brightness(1.18);
+    }
+
+    .tl-bar.cont-left {
+      margin-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      border-left-style: dashed;
+    }
+
+    .tl-bar.cont-right {
+      margin-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-right-style: dashed;
+    }
+
+    .tl-activity-row {
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .tl-activity-row .tl-sticky-col {
+      background: #1c1e26;
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       VIEW 3: LIST / CARD VIEW
+       ========================================================================= */
+    .list-section-group {
+      margin-bottom: 20px;
+    }
+
+    .list-section-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .list-group-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .list-group-heading.live-heading {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, var(--bg-input) 70%);
+      color: #a7f3d0;
+    }
+
+    .list-group-heading.act-heading {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14) 0%, var(--bg-input) 70%);
+      color: #fde68a;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 10px;
+    }
+
+    .traveler-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .traveler-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .tc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tc-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .tc-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-in-iceland {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.52);
+      color: #6ee7b7;
+    }
+
+    .status-soon {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .status-future {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+    }
+
+    .tc-dates {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tc-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 10, 22, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .detail-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-kv {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .detail-kv-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .detail-kv-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-desc-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .detail-links {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .detail-link-a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    .detail-link-a:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    .day-modal-group {
+      margin-bottom: 14px;
+    }
+
+    .day-modal-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-modal-group-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-modal-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-modal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left-width: 4px;
+      cursor: pointer;
+    }
+
+    .day-modal-row:hover {
+      border-color: var(--accent);
+      background: #142038;
+    }
+
+    .day-copy-trigger {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.14s ease, transform 0.1s ease;
+    }
+
+    .day-copy-trigger:active {
+      transform: scale(0.9);
+      opacity: 0.7;
+    }
+
+    .snackbar {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 250;
+      transform: translate(-50%, 10px);
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      white-space: nowrap;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .snackbar.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Footer（與 IcelandGroup 全站風格一致） */
+    footer {
+      margin-top: 38px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid #1e293b;
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .fb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #1877f2;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 2px 6px rgba(24, 119, 242, 0.3);
+    }
+
+    .fb-link:hover {
+      background-color: #166fe5;
+      transform: translateY(-1px);
+    }
+
+    .fb-link svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .copyright-text span {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .matcher-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 10px 44px;
+      }
+
+      .card {
+        padding: 14px 13px;
+      }
+
+      .kpi-grid {
+        gap: 8px;
+      }
+
+      .kpi-card {
+        padding: 11px 12px;
+      }
+
+      .kpi-value {
+        font-size: 1.25rem;
+      }
+
+      .matcher-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .view-tabs {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .view-tab {
+        flex: 1;
+        padding: 7px 6px;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      .cal-week {
+        min-height: 86px;
+      }
+
+      .cal-day-header {
+        padding: 4px 3px 2px;
+      }
+
+      .cal-day-num {
+        font-size: 0.74rem;
+      }
+
+      .cal-day-headcount {
+        font-size: 0.63rem;
+        padding: 0 4px;
+      }
+
+      .cal-bar {
+        font-size: 0.67rem;
+        padding: 0 4px;
+        height: 20px;
+        line-height: 18px;
+      }
+
+      .cal-week-events {
+        grid-auto-rows: 20px;
+        row-gap: 2px;
+      }
+
+      .detail-kv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="page-badge">🇮🇸 冰島研究社－吉特事件簿</div>
+      <h1>冰島研究社｜島上冰友行程與活動日曆</h1>
+      <div class="header-meta-bar">
+        <span id="icelandClockPill" class="header-meta-pill">🇮🇸 冰島時間載入中…</span>
+        <span id="syncInfoPill" class="header-meta-pill" style="display:none;"></span>
+        <span id="headerActionGroup" class="header-actions" style="display:none;">
+          <button type="button" id="refreshBtn" class="btn btn-sm" title="向伺服器重新抓取最新日曆">🔄 重新整理</button>
+          <button type="button" id="lockBtn" class="btn btn-sm" title="鎖定並清除本分頁暫存密碼">🔒 鎖定</button>
+        </span>
+      </div>
+    </header>
+
+    <!-- 示範模式或系統提示條 -->
+    <div id="globalBanner" class="banner" role="alert"></div>
+
+    <!-- =======================================================================
+         PASSCODE AUTH GATE
+         ======================================================================= -->
+    <section id="authSection" class="card auth-card">
+      <h2 class="auth-title">🔐 群組專屬通關驗證</h2>
+      <p class="auth-desc">
+        請輸入冰島研究社 LINE 群組公告通關密碼（與「入群時間與發言統計查詢」使用同一個密碼），即可查看目前在島上與即將出發的冰友行程、冰島節慶活動，並快速配對同梯抵達／離開的旅伴。
+      </p>
+
+      <div id="authBanner" class="banner" role="alert"></div>
+
+      <form id="authForm" novalidate>
+        <div class="field-label">
+          <label for="passcodeInput">群組通關密碼</label>
+        </div>
+        <div class="input-wrap">
+          <input type="password" id="passcodeInput" class="text-input has-toggle" placeholder="請輸入群組公告通關密碼"
+            autocomplete="current-password" required>
+          <button type="button" id="togglePwdBtn" class="pwd-toggle" aria-label="顯示或隱藏密碼">顯示</button>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" id="unlockBtn" class="btn btn-primary">驗證並進入日曆</button>
+          <button type="button" id="demoPreviewBtn" class="btn btn-aurora" style="display:none;">👀 使用示範資料預覽</button>
+        </div>
+      </form>
+
+      <div class="privacy-note">
+        <strong>🛡️ 隱私與時間保護機制：</strong>
+        本工具以<strong>冰島當地時間（UTC+0）</strong>判定，<strong>已完全離開冰島的冰友紀錄會於後端直接移除</strong>，無法往前翻閱或搜尋歷史名單。
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MAIN APP SHELL (Unlocked)
+         ======================================================================= -->
+    <main id="appShell" class="app-shell">
+      <!-- 1. KPI Summary Strip -->
+      <section class="kpi-grid" aria-label="即時概況">
+        <div id="kpiOnIsland" class="kpi-card clickable" role="button" tabindex="0" title="點擊切換：只看目前正在冰島上的冰友">
+          <div class="kpi-label">
+            <span>🟢 目前正在冰島上</span>
+            <span id="kpiOnIslandHint" style="font-size:0.71rem;color:#6ee7b7;">點擊篩選</span>
+          </div>
+          <div id="kpiOnIslandVal" class="kpi-value aurora-text">0 位</div>
+          <div id="kpiOnIslandSub" class="kpi-sub">—</div>
+        </div>
+
+        <div id="kpiNext30" class="kpi-card clickable" role="button" tabindex="0" title="點擊切換至從今天起 30 天時間軸">
+          <div class="kpi-label">
+            <span>✈️ 30 天內即將出發</span>
+            <span style="font-size:0.71rem;color:var(--accent);">看時間軸</span>
+          </div>
+          <div id="kpiNext30Val" class="kpi-value">0 位</div>
+          <div id="kpiNext30Sub" class="kpi-sub">即將前往冰島</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>👥 篩選後冰友總計</span></div>
+          <div id="kpiTotalTravelersVal" class="kpi-value">0 位</div>
+          <div id="kpiTotalTravelersSub" class="kpi-sub">僅含在島上與未來行程</div>
+        </div>
+
+        <div id="kpiNextAct" class="kpi-card clickable" role="button" tabindex="0" title="點擊查看下一個冰島活動詳情">
+          <div class="kpi-label">
+            <span>🎉 下一個冰島活動</span>
+            <span id="kpiNextActDate" style="font-size:0.72rem;color:#fde68a;">—</span>
+          </div>
+          <div id="kpiNextActVal" class="kpi-value act-text">尚無近期活動</div>
+          <div id="kpiNextActSub" class="kpi-sub">點此查看說明</div>
+        </div>
+      </section>
+
+      <!-- 2. Companion Matcher Card -->
+      <section class="card matcher-card" aria-label="找同梯旅伴">
+        <div id="matcherToggleHeader" class="matcher-header" role="button" tabindex="0" aria-expanded="true">
+          <div class="matcher-title-wrap">
+            <h2 class="matcher-title">🤝 找同梯旅伴（同時抵達／同時離開／行程重疊）</h2>
+            <span id="matcherActiveBadge" class="diff-badge diff-exact" style="display:none;">已啟用配對</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="matcher-hint">輸入行程日期或點選自己，馬上找機場共乘與島上夥伴</span>
+            <span id="matcherCollapseBtn" class="btn btn-sm" aria-hidden="true">收合 ▲</span>
+          </div>
+        </div>
+
+        <div id="matcherBody" class="matcher-body">
+          <div class="matcher-form-grid">
+            <div class="matcher-field">
+              <label for="selfSelect">快速帶入已登記的自己（選填）</label>
+              <select id="selfSelect" class="select-input">
+                <option value="">— 直接輸入下方日期，或點此選擇自己的名字 —</option>
+              </select>
+            </div>
+
+            <div class="matcher-field">
+              <label for="myArrivalInput">🛬 我的抵達冰島日</label>
+              <input type="date" id="myArrivalInput" class="text-input">
+            </div>
+
+            <div class="matcher-field">
+              <label for="myDepartureInput">🛫 我的離開冰島日</label>
+              <input type="date" id="myDepartureInput" class="text-input">
+            </div>
+
+            <div style="display:flex;gap:6px;">
+              <button type="button" id="clearMatcherBtn" class="btn" title="清除配對條件">清除</button>
+            </div>
+          </div>
+
+          <div class="matcher-controls-row">
+            <div class="tolerance-group" role="radiogroup" aria-label="相近天數彈性範圍">
+              <span class="tolerance-label">相近天數容許：</span>
+              <button type="button" class="tol-pill" data-tol="0">同一天</button>
+              <button type="button" class="tol-pill" data-tol="1">±1 天</button>
+              <button type="button" class="tol-pill active" data-tol="2">±2 天</button>
+              <button type="button" class="tol-pill" data-tol="3">±3 天</button>
+              <button type="button" class="tol-pill" data-tol="5">±5 天</button>
+              <button type="button" class="tol-pill" data-tol="7">±7 天</button>
+            </div>
+
+            <label class="scope-check">
+              <input type="checkbox" id="matcherAllGroupsCheck" checked>
+              <span>跨群配對（包含 A / B / C / D 全部群組）</span>
+            </label>
+          </div>
+
+          <div id="matcherResults" class="matcher-results">
+            <div class="matcher-tabs-bar">
+              <div class="matcher-tabs" role="tablist">
+                <button type="button" class="matcher-tab active" data-mtab="arrival" role="tab">
+                  🛬 同梯／相近抵達 <span id="mtabArrivalCnt" class="tab-count">0</span>
+                </button>
+                <button type="button" class="matcher-tab" data-mtab="departure" role="tab">
+                  🛫 同梯／相近離開 <span id="mtabDepartureCnt" class="tab-count">0</span>
+                </button>
+                <button type="button" class="matcher-tab" data-mtab="overlap" role="tab">
+                  🤝 島上行程重疊 <span id="mtabOverlapCnt" class="tab-count">0</span>
+                </button>
+                <button type="button" class="matcher-tab" data-mtab="activities" role="tab">
+                  🎉 期間冰島活動 <span id="mtabActCnt" class="tab-count">0</span>
+                </button>
+              </div>
+              <button type="button" id="copyMatchBtn" class="btn btn-sm">📋 複製目前名單</button>
+            </div>
+
+            <div id="matcherList" class="matcher-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Filter & View Toolbar -->
+      <section class="card toolbar-card" aria-label="篩選與檢視切換">
+        <div class="filter-row">
+          <div id="categoryChips" class="chip-group" role="group" aria-label="分類篩選">
+            <button type="button" class="cat-chip active" data-cat="ACTIVITY" aria-pressed="true">
+              <span class="dot"></span>🎉 活動 <span class="chip-cnt" data-cnt="ACTIVITY">0</span>
+            </button>
+            <button type="button" class="cat-chip active" data-cat="A" aria-pressed="true">
+              <span class="dot"></span>A 群 <span class="chip-cnt" data-cnt="A">0</span>
+            </button>
+            <button type="button" class="cat-chip active" data-cat="B" aria-pressed="true">
+              <span class="dot"></span>B 群 <span class="chip-cnt" data-cnt="B">0</span>
+            </button>
+            <button type="button" class="cat-chip active" data-cat="C" aria-pressed="true">
+              <span class="dot"></span>C 群 <span class="chip-cnt" data-cnt="C">0</span>
+            </button>
+            <button type="button" class="cat-chip active" data-cat="D" aria-pressed="true">
+              <span class="dot"></span>D 群 <span class="chip-cnt" data-cnt="D">0</span>
+            </button>
+            <button type="button" class="cat-chip active" data-cat="OTHER" aria-pressed="true" style="display:none;">
+              <span class="dot"></span>其他 <span class="chip-cnt" data-cnt="OTHER">0</span>
+            </button>
+          </div>
+
+          <div class="preset-group">
+            <button type="button" class="preset-btn" data-preset="all">全選</button>
+            <button type="button" class="preset-btn" data-preset="activity">只看活動</button>
+            <button type="button" class="preset-btn" data-preset="groups">只看 A~D 群</button>
+            <button type="button" class="preset-btn" data-preset="clear">清空重選</button>
+            <button type="button" id="onlyOnIslandBtn" class="preset-btn">🟢 只看在島上</button>
+          </div>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <div class="toolbar-second-row">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 搜尋冰友暱稱或活動名稱…" autocomplete="off" spellcheck="false">
+            <button type="button" id="searchClearBtn" class="search-clear" aria-label="清除搜尋">✕</button>
+          </div>
+
+          <div class="view-tabs" role="tablist" aria-label="切換檢視模式">
+            <button type="button" class="view-tab active" data-view="calendar" role="tab" aria-selected="true">📅
+              月曆時間條</button>
+            <button type="button" class="view-tab" data-view="timeline" role="tab" aria-selected="false">📏 時間軸</button>
+            <button type="button" class="view-tab" data-view="list" role="tab" aria-selected="false">📋 清單卡片</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Main Content Card -->
+      <section class="card" aria-live="polite">
+        <!-- 月份導覽列（月曆 & 時間軸共用） -->
+        <div id="monthNavSection">
+          <div class="month-nav-bar">
+            <div class="month-nav-controls">
+              <button type="button" id="prevMonthBtn" class="btn btn-sm">◀ 上個月</button>
+              <span id="currentMonthLabel" class="current-month-label">—</span>
+              <button type="button" id="nextMonthBtn" class="btn btn-sm">下個月 ▶</button>
+              <button type="button" id="jumpTodayMonthBtn" class="btn btn-sm">回到本月</button>
+            </div>
+
+            <div id="calendarExtraControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="expandLanesBtn" class="btn btn-sm">展開當週全部列</button>
+            </div>
+
+            <div id="timelineExtraControls" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="tlRangeMonthBtn" class="btn btn-sm btn-primary">當月區間</button>
+              <button type="button" id="tlRange30Btn" class="btn btn-sm">今起 30 天</button>
+              <select id="tlSortSelect" class="select-input" style="width:auto;padding:5px 9px;font-size:0.8rem;">
+                <option value="start">依抵達日排序</option>
+                <option value="group">依群組分組 (A→D)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 快捷未來月份列表（有資料的月份直接標示人數） -->
+          <div id="monthQuickStrip" class="month-quick-strip" aria-label="快速跳轉月份"></div>
+        </div>
+
+        <!-- View 1: Calendar -->
+        <div id="calendarView">
+          <div class="calendar-wrap">
+            <div class="cal-weekdays" aria-hidden="true">
+              <div class="cal-weekday weekend">日</div>
+              <div class="cal-weekday">一</div>
+              <div class="cal-weekday">二</div>
+              <div class="cal-weekday">三</div>
+              <div class="cal-weekday">四</div>
+              <div class="cal-weekday">五</div>
+              <div class="cal-weekday weekend">六</div>
+            </div>
+            <div id="calendarGrid"></div>
+          </div>
+          <div class="cal-footer-bar">
+            <span>💡 點擊任一時間條可看詳情或一鍵找同梯旅伴；點擊日期數字可看當日完整在島名單。</span>
+            <span>🔒 僅開放查閱冰島當月與未來，已離開冰友已隱藏。</span>
+          </div>
+        </div>
+
+        <!-- View 2: Timeline (Gantt) -->
+        <div id="timelineView" style="display:none;">
+          <div id="timelineContainer" class="timeline-scroll"></div>
+          <div class="cal-footer-bar">
+            <span>📊 上方藍色柱狀為「當日在島總人數」熱度；左右滑動可查看完整時間條。</span>
+            <span id="timelineLegendNote"></span>
+          </div>
+        </div>
+
+        <!-- View 3: List Cards -->
+        <div id="listView" style="display:none;"></div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="fb-link" href="https://www.facebook.com/groups/mingqwan.iceland" target="_blank"
+        rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+        加入 FB 社團：冰島研究社
+      </a>
+      <div class="copyright-text">
+        © <span>冰島研究社-吉特事件簿</span> ｜ 島上冰友行程與活動日曆
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detail Modal (Person / Activity / Day Overview) -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <button type="button" id="modalCloseBtn" class="modal-close" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =========================================================================
+      // 設定區：部署完 gas/calendar_api.gs 後，將 /exec 網址貼入下方引號內
+      // 範例：const GAS_API_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+      // =========================================================================
+      const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw-zu81BtLaKaiysnNxhWuKgvxhlP4yXFRTJZXj7wqMyNppmBiwtSSdS6hYP0VxDhvIWw/exec";
+
+      // 與 line_join_tracker.html 共用同一個 sessionStorage key，同分頁免重複輸入密碼
+      const SESSION_PWD_KEY = "iceland_line_tracker_pwd";
+      const ICELAND_TZ = "Atlantic/Reykjavik";
+
+      const CAT_META = {
+        ACTIVITY: { label: "活動", chipLabel: "🎉 活動", order: 0 },
+        A: { label: "A群", chipLabel: "A 群", order: 1 },
+        B: { label: "B群", chipLabel: "B 群", order: 2 },
+        C: { label: "C群", chipLabel: "C 群", order: 3 },
+        D: { label: "D群", chipLabel: "D 群", order: 4 },
+        OTHER: { label: "其他", chipLabel: "其他", order: 5 },
+      };
+
+      const DOW_LABELS = ["日", "一", "二", "三", "四", "五", "六"];
+
+      // =========================================================================
+      // Pure UTC YYYY-MM-DD Date Helpers (Zero local-timezone off-by-one bugs)
+      // =========================================================================
+      function getIcelandTodayYmd() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: ICELAND_TZ,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+          }).formatToParts(new Date());
+          const y = parts.find((p) => p.type === "year").value;
+          const m = parts.find((p) => p.type === "month").value;
+          const d = parts.find((p) => p.type === "day").value;
+          return `${y}-${m}-${d}`;
+        } catch (_e) {
+          const now = new Date();
+          const y = now.getUTCFullYear();
+          const m = String(now.getUTCMonth() + 1).padStart(2, "0");
+          const d = String(now.getUTCDate()).padStart(2, "0");
+          return `${y}-${m}-${d}`;
+        }
+      }
+
+      function ymdToUtcMs(ymd) {
+        const [y, m, d] = ymd.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+
+      function utcMsToYmd(ms) {
+        const dt = new Date(ms);
+        const y = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+        const d = String(dt.getUTCDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function addDaysYmd(ymd, delta) {
+        return utcMsToYmd(ymdToUtcMs(ymd) + delta * 86400000);
+      }
+
+      function diffDaysYmd(fromYmd, toYmd) {
+        return Math.round((ymdToUtcMs(toYmd) - ymdToUtcMs(fromYmd)) / 86400000);
+      }
+
+      function getDowYmd(ymd) {
+        return new Date(ymdToUtcMs(ymd)).getUTCDay();
+      }
+
+      function daysInMonth(year, month1) {
+        return new Date(Date.UTC(year, month1, 0)).getUTCDate();
+      }
+
+      function formatSlashDate(ymd) {
+        if (!ymd) return "—";
+        return ymd.replace(/-/g, "/");
+      }
+
+      function formatShortDate(ymd) {
+        if (!ymd) return "—";
+        return `${Number(ymd.slice(5, 7))}/${Number(ymd.slice(8, 10))}`;
+      }
+
+      function formatDateWithDow(ymd) {
+        return `${formatSlashDate(ymd)} (${DOW_LABELS[getDowYmd(ymd)]})`;
+      }
+
+      function addMonthsYm(ym, delta) {
+        const [y, m] = ym.split("-").map(Number);
+        const dt = new Date(Date.UTC(y, m - 1 + delta, 1));
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
+      }
+
+      function formatYmLabel(ym) {
+        const [y, m] = ym.split("-").map(Number);
+        return `${y} 年 ${m} 月`;
+      }
+
+      function isSafeHttpUrl(url) {
+        return typeof url === "string" && /^https?:\/\/[^\s<>"]+$/i.test(url.trim());
+      }
+
+      // =========================================================================
+      // Application State
+      // =========================================================================
+      const state = {
+        todayIceland: getIcelandTodayYmd(),
+        minMonth: "",
+        viewMonth: "",
+        isDemo: false,
+        authRequired: true,
+        activePasscode: "",
+        allEvents: [],
+        generatedAt: "",
+        fromCache: false,
+
+        // Filters
+        selectedCats: new Set(["ACTIVITY", "A", "B", "C", "D", "OTHER"]),
+        onlyOnIsland: false,
+        searchQuery: "",
+
+        // View
+        currentView: window.innerWidth <= 640 ? "list" : "calendar",
+        expandAllLanes: false,
+        tlRangeMode: "month", // "month" | "rolling30"
+        tlSortBy: "start",    // "start" | "group"
+
+        // Companion Matcher
+        matcherOpen: true,
+        matcherSelfId: "",
+        myArrival: "",
+        myDeparture: "",
+        toleranceDays: 2,
+        matcherAllGroups: true,
+        matcherTab: "arrival",
+      };
+
+      state.minMonth = state.todayIceland.slice(0, 7);
+      state.viewMonth = state.minMonth;
+
+      // =========================================================================
+      // DOM References
+      // =========================================================================
+      const icelandClockPill = document.getElementById("icelandClockPill");
+      const syncInfoPill = document.getElementById("syncInfoPill");
+      const headerActionGroup = document.getElementById("headerActionGroup");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const lockBtn = document.getElementById("lockBtn");
+      const globalBanner = document.getElementById("globalBanner");
+
+      const authSection = document.getElementById("authSection");
+      const authBanner = document.getElementById("authBanner");
+      const authForm = document.getElementById("authForm");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const togglePwdBtn = document.getElementById("togglePwdBtn");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const demoPreviewBtn = document.getElementById("demoPreviewBtn");
+
+      const appShell = document.getElementById("appShell");
+
+      const kpiOnIsland = document.getElementById("kpiOnIsland");
+      const kpiOnIslandVal = document.getElementById("kpiOnIslandVal");
+      const kpiOnIslandSub = document.getElementById("kpiOnIslandSub");
+      const kpiOnIslandHint = document.getElementById("kpiOnIslandHint");
+      const kpiNext30 = document.getElementById("kpiNext30");
+      const kpiNext30Val = document.getElementById("kpiNext30Val");
+      const kpiNext30Sub = document.getElementById("kpiNext30Sub");
+      const kpiTotalTravelersVal = document.getElementById("kpiTotalTravelersVal");
+      const kpiTotalTravelersSub = document.getElementById("kpiTotalTravelersSub");
+      const kpiNextAct = document.getElementById("kpiNextAct");
+      const kpiNextActDate = document.getElementById("kpiNextActDate");
+      const kpiNextActVal = document.getElementById("kpiNextActVal");
+      const kpiNextActSub = document.getElementById("kpiNextActSub");
+
+      const matcherToggleHeader = document.getElementById("matcherToggleHeader");
+      const matcherCollapseBtn = document.getElementById("matcherCollapseBtn");
+      const matcherActiveBadge = document.getElementById("matcherActiveBadge");
+      const matcherBody = document.getElementById("matcherBody");
+      const selfSelect = document.getElementById("selfSelect");
+      const myArrivalInput = document.getElementById("myArrivalInput");
+      const myDepartureInput = document.getElementById("myDepartureInput");
+      const clearMatcherBtn = document.getElementById("clearMatcherBtn");
+      const tolPills = Array.from(document.querySelectorAll(".tol-pill"));
+      const matcherAllGroupsCheck = document.getElementById("matcherAllGroupsCheck");
+      const matcherResults = document.getElementById("matcherResults");
+      const matcherTabs = Array.from(document.querySelectorAll(".matcher-tab"));
+      const mtabArrivalCnt = document.getElementById("mtabArrivalCnt");
+      const mtabDepartureCnt = document.getElementById("mtabDepartureCnt");
+      const mtabOverlapCnt = document.getElementById("mtabOverlapCnt");
+      const mtabActCnt = document.getElementById("mtabActCnt");
+      const copyMatchBtn = document.getElementById("copyMatchBtn");
+      const matcherList = document.getElementById("matcherList");
+
+      const catChips = Array.from(document.querySelectorAll(".cat-chip"));
+      const presetBtns = Array.from(document.querySelectorAll(".preset-btn[data-preset]"));
+      const onlyOnIslandBtn = document.getElementById("onlyOnIslandBtn");
+      const searchInput = document.getElementById("searchInput");
+      const searchClearBtn = document.getElementById("searchClearBtn");
+      const viewTabs = Array.from(document.querySelectorAll(".view-tab"));
+
+      const monthNavSection = document.getElementById("monthNavSection");
+      const prevMonthBtn = document.getElementById("prevMonthBtn");
+      const currentMonthLabel = document.getElementById("currentMonthLabel");
+      const nextMonthBtn = document.getElementById("nextMonthBtn");
+      const jumpTodayMonthBtn = document.getElementById("jumpTodayMonthBtn");
+      const calendarExtraControls = document.getElementById("calendarExtraControls");
+      const expandLanesBtn = document.getElementById("expandLanesBtn");
+      const timelineExtraControls = document.getElementById("timelineExtraControls");
+      const tlRangeMonthBtn = document.getElementById("tlRangeMonthBtn");
+      const tlRange30Btn = document.getElementById("tlRange30Btn");
+      const tlSortSelect = document.getElementById("tlSortSelect");
+      const monthQuickStrip = document.getElementById("monthQuickStrip");
+
+      const calendarView = document.getElementById("calendarView");
+      const calendarGrid = document.getElementById("calendarGrid");
+      const timelineView = document.getElementById("timelineView");
+      const timelineContainer = document.getElementById("timelineContainer");
+      const timelineLegendNote = document.getElementById("timelineLegendNote");
+      const listView = document.getElementById("listView");
+
+      const modalBackdrop = document.getElementById("modalBackdrop");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const modalCloseBtn = document.getElementById("modalCloseBtn");
+      const snackbarEl = document.getElementById("snackbar");
+      let snackbarTimer = null;
+
+      // =========================================================================
+      // Clock & Banner Helpers
+      // =========================================================================
+      function updateIcelandClock() {
+        try {
+          const formatted = new Intl.DateTimeFormat("zh-TW", {
+            timeZone: ICELAND_TZ,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(new Date());
+          icelandClockPill.textContent = `🇮🇸 冰島時間 ${formatted} (UTC+0)`;
+        } catch (_e) {
+          icelandClockPill.textContent = `🇮🇸 冰島今日 ${formatSlashDate(state.todayIceland)} (UTC+0)`;
+        }
+      }
+
+      function showBanner(el, type, text) {
+        el.className = `banner banner-${type} show`;
+        el.textContent = text;
+      }
+
+      function hideBanner(el) {
+        el.className = "banner";
+        el.textContent = "";
+      }
+
+      async function copyTextToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+      }
+
+      function showSnackbar(message) {
+        snackbarEl.textContent = message;
+        snackbarEl.classList.add("show");
+        clearTimeout(snackbarTimer);
+        snackbarTimer = setTimeout(() => {
+          snackbarEl.classList.remove("show");
+        }, 1600);
+      }
+
+      // =========================================================================
+      // Demo Data Generator (Used ONLY when GAS_API_URL is blank)
+      // Strictly fictional placeholder names; anchored dynamically to todayIceland
+      // =========================================================================
+      function buildDemoPayload() {
+        const t = state.todayIceland;
+        const raw = [
+          // 刻意放一筆「昨天剛離開冰島」的假資料，驗證前端雙重過濾會徹底隱藏
+          { id: "demo_past", category: "A", name: "示範已離開（不應顯示）", start: addDaysYmd(t, -12), end: addDaysYmd(t, -1) },
+
+          // 目前正在冰島上（含上上個月就登島的長住冰友、以及今天最後一天離開者）
+          { id: "demo_long", category: "C", name: "示範冰友・長住追光", start: addDaysYmd(t, -62), end: addDaysYmd(t, 5) },
+          { id: "demo_01", category: "A", name: "示範冰友・極光控", start: addDaysYmd(t, -5), end: addDaysYmd(t, 0) },
+          { id: "demo_02", category: "A", name: "示範冰友・雷市咖啡", start: addDaysYmd(t, -4), end: addDaysYmd(t, 8) },
+          { id: "demo_03", category: "D", name: "示範冰友・冰川健行", start: addDaysYmd(t, -2), end: addDaysYmd(t, 6) },
+          { id: "demo_04", category: "B", name: "示範冰友・南岸自駕", start: addDaysYmd(t, 0), end: addDaysYmd(t, 10) },
+
+          // 近期出發（互相有同天抵達、±1~2 天抵達、同天離開、高度重疊）
+          { id: "demo_05", category: "C", name: "示範旅伴・小海鸚", start: addDaysYmd(t, 5), end: addDaysYmd(t, 16) },
+          { id: "demo_06", category: "B", name: "示範旅伴・藍湖泡湯", start: addDaysYmd(t, 5), end: addDaysYmd(t, 18) },
+          { id: "demo_07", category: "D", name: "示範旅伴・環島逆時針", start: addDaysYmd(t, 6), end: addDaysYmd(t, 16) },
+          { id: "demo_08", category: "A", name: "示範旅伴・黑沙灘攝影", start: addDaysYmd(t, 7), end: addDaysYmd(t, 19) },
+          { id: "demo_09", category: "C", name: "示範旅伴・斯奈山半島", start: addDaysYmd(t, 12), end: addDaysYmd(t, 24) },
+          { id: "demo_10", category: "D", name: "示範旅伴・米湖追極光", start: addDaysYmd(t, 15), end: addDaysYmd(t, 26) },
+          { id: "demo_11", category: "A", name: "示範旅伴・黃金圈慢遊", start: addDaysYmd(t, 16), end: addDaysYmd(t, 26) },
+
+          // 下個月與再下個月
+          { id: "demo_12", category: "B", name: "示範旅伴・冰洞探險", start: addDaysYmd(t, 33), end: addDaysYmd(t, 45) },
+          { id: "demo_13", category: "C", name: "示範旅伴・鑽石沙灘", start: addDaysYmd(t, 34), end: addDaysYmd(t, 45) },
+          { id: "demo_14", category: "A", name: "示範旅伴・瀑布收集者", start: addDaysYmd(t, 35), end: addDaysYmd(t, 48) },
+          { id: "demo_15", category: "D", name: "示範旅伴・西峽灣旅人", start: addDaysYmd(t, 58), end: addDaysYmd(t, 72) },
+          { id: "demo_16", category: "A", name: "示範旅伴・雷市散步", start: addDaysYmd(t, 58), end: addDaysYmd(t, 68) },
+          { id: "demo_17", category: "B", name: "示範旅伴・教會山日出", start: addDaysYmd(t, 60), end: addDaysYmd(t, 72) },
+
+          // 示範活動
+          {
+            id: "demo_act1",
+            category: "ACTIVITY",
+            name: "雷克雅維克冬季燈光節 Winter Lights Festival（示範）",
+            start: addDaysYmd(t, 7),
+            end: addDaysYmd(t, 10),
+            description: "每年冬季於雷克雅維克市區舉辦的燈光與藝術慶典，博物館之夜與泳池之夜皆十分受歡迎。",
+            links: ["https://visitreykjavik.is/winter-lights-festival"],
+          },
+          {
+            id: "demo_act2",
+            category: "ACTIVITY",
+            name: "Konudagur 老婆節（示範）",
+            start: addDaysYmd(t, 20),
+            end: addDaysYmd(t, 20),
+            description: "冰島傳統節日，當地花店與烘焙坊都會推出節慶限定商品。",
+            links: [],
+          },
+          {
+            id: "demo_act3",
+            category: "ACTIVITY",
+            name: "冰島國慶日（示範活動）",
+            start: addDaysYmd(t, 62),
+            end: addDaysYmd(t, 62),
+            description: "冰島獨立紀念日，全國各地皆有遊行與戶外音樂表演。",
+            links: ["https://visitreykjavik.is/"],
+          },
+        ];
+
+        return {
+          ok: true,
+          todayIceland: t,
+          generatedAt: "示範預覽模式",
+          fromCache: false,
+          events: raw,
+        };
+      }
+
+      // =========================================================================
+      // Data Fetching & Authentication
+      // =========================================================================
+      async function fetchCalendarFromGas(passcode, forceRefresh = false) {
+        const resp = await fetch(GAS_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          credentials: "omit",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8",
+          },
+          body: JSON.stringify({
+            passcode: passcode || "",
+            forceRefresh: Boolean(forceRefresh),
+          }),
+        });
+
+        if (!resp.ok) {
+          throw new Error(`伺服器回應異常（HTTP ${resp.status}），請確認 GAS Web App 已部署為「所有人可存取」。`);
+        }
+
+        const text = await resp.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (_err) {
+          throw new Error("回傳內容非有效 JSON。請確認 GAS_API_URL 為 /exec 結尾且部署權限設為「所有人」。");
+        }
+        return data;
+      }
+
+      function applyPayload(data, passcode, isDemoMode) {
+        state.isDemo = isDemoMode;
+        state.todayIceland = data.todayIceland || getIcelandTodayYmd();
+        state.minMonth = state.todayIceland.slice(0, 7);
+        if (state.viewMonth < state.minMonth) {
+          state.viewMonth = state.minMonth;
+        }
+        state.generatedAt = data.generatedAt || "";
+        state.fromCache = Boolean(data.fromCache);
+        state.activePasscode = passcode || "";
+
+        // 雙重防線：前端再一次強制過濾 end >= todayIceland，確保已完全離開冰島的人絕不出現
+        const cleanEvents = (Array.isArray(data.events) ? data.events : [])
+          .filter((ev) => ev && ev.start && ev.end && ev.end >= state.todayIceland)
+          .map((ev) => ({
+            id: String(ev.id || `${ev.category}_${ev.name}_${ev.start}`),
+            category: CAT_META[ev.category] ? ev.category : "OTHER",
+            name: String(ev.name || "").trim(),
+            start: String(ev.start),
+            end: String(ev.end),
+            description: ev.description ? String(ev.description) : "",
+            links: Array.isArray(ev.links) ? ev.links.filter(isSafeHttpUrl) : [],
+            location: ev.location ? String(ev.location) : "",
+          }));
+
+        cleanEvents.sort((a, b) => {
+          if (a.start !== b.start) return a.start < b.start ? -1 : 1;
+          if (a.end !== b.end) return a.end < b.end ? -1 : 1;
+          const oa = CAT_META[a.category].order;
+          const ob = CAT_META[b.category].order;
+          if (oa !== ob) return oa - ob;
+          return a.name.localeCompare(b.name, "zh-Hant");
+        });
+
+        state.allEvents = cleanEvents;
+
+        // 離開日鎖死不得早於冰島今日；抵達日不限下限，讓上個月或上上個月就登島且仍在島上的冰友也能正常帶入
+        myArrivalInput.removeAttribute("min");
+        myDepartureInput.min = state.todayIceland;
+
+        // 切換為已解鎖主介面
+        authSection.style.display = "none";
+        appShell.classList.add("show");
+        headerActionGroup.style.display = "inline-flex";
+        syncInfoPill.style.display = "inline-flex";
+        if (state.isDemo) {
+          syncInfoPill.textContent = "🧪 示範資料模式";
+          lockBtn.textContent = "↩ 返回登入畫面";
+          refreshBtn.style.display = "none";
+          showBanner(
+            globalBanner,
+            "warn",
+            "目前為示範預覽模式（GAS_API_URL 尚未設定），顯示的為虛擬範例行程。部署完成 gas/calendar_api.gs 並填入網址後，即自動切換為正式群組即時資料。"
+          );
+        } else {
+          syncInfoPill.textContent = `🔄 同步：${state.generatedAt}${state.fromCache ? "（快取）" : ""}`;
+          lockBtn.style.display = state.authRequired ? "inline-flex" : "none";
+          lockBtn.textContent = "🔒 鎖定";
+          refreshBtn.style.display = "inline-flex";
+          hideBanner(globalBanner);
+        }
+
+        // 若有未分類（OTHER）人員才顯示「其他」篩選標籤
+        const hasOther = state.allEvents.some((ev) => ev.category === "OTHER");
+        const otherChip = document.querySelector('.cat-chip[data-cat="OTHER"]');
+        if (otherChip) {
+          otherChip.style.display = hasOther ? "inline-flex" : "none";
+        }
+
+        populateSelfSelect();
+        syncViewTabUI();
+        renderAll();
+      }
+
+      async function handleUnlock(passcode, silentAuto = false) {
+        hideBanner(authBanner);
+        unlockBtn.disabled = true;
+        unlockBtn.textContent = "驗證並載入日曆中…";
+
+        try {
+          const data = await fetchCalendarFromGas(passcode, false);
+          if (!data.ok) {
+            if (data.code === "INVALID_PASSCODE") {
+              sessionStorage.removeItem(SESSION_PWD_KEY);
+              if (!silentAuto) {
+                showBanner(authBanner, "danger", data.message || "通關密碼錯誤，請確認群組公告密碼。");
+                passcodeInput.focus();
+              }
+            } else {
+              showBanner(authBanner, "danger", data.message || "無法讀取日曆資料。");
+            }
+            return false;
+          }
+
+          if (passcode) {
+            sessionStorage.setItem(SESSION_PWD_KEY, passcode);
+          }
+          applyPayload(data, passcode, false);
+          return true;
+        } catch (err) {
+          showBanner(authBanner, "danger", err && err.message ? err.message : "連線發生錯誤，請稍後再試。");
+          return false;
+        } finally {
+          unlockBtn.disabled = false;
+          unlockBtn.textContent = "驗證並進入日曆";
+        }
+      }
+
+      function lockApp() {
+        sessionStorage.removeItem(SESSION_PWD_KEY);
+        state.activePasscode = "";
+        state.allEvents = [];
+        state.isDemo = false;
+        passcodeInput.value = "";
+        appShell.classList.remove("show");
+        headerActionGroup.style.display = "none";
+        syncInfoPill.style.display = "none";
+        authSection.style.display = "block";
+        hideBanner(globalBanner);
+        hideBanner(authBanner);
+        passcodeInput.focus();
+      }
+
+      // =========================================================================
+      // Data Queries & Computed Helpers
+      // =========================================================================
+      function isTraveler(ev) {
+        return ev.category !== "ACTIVITY";
+      }
+
+      function isOnIslandToday(ev) {
+        return isTraveler(ev) && ev.start <= state.todayIceland && ev.end >= state.todayIceland;
+      }
+
+      function getFilteredEvents() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.allEvents.filter((ev) => {
+          if (!state.selectedCats.has(ev.category)) return false;
+          if (state.onlyOnIsland && !isOnIslandToday(ev)) return false;
+          if (q) {
+            const hay = `${CAT_META[ev.category].label} ${ev.name} ${ev.description || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getEventStatusInfo(ev) {
+        const t = state.todayIceland;
+        if (!isTraveler(ev)) {
+          if (ev.start <= t && ev.end >= t) {
+            return { cls: "status-in-iceland", text: "🎉 活動進行中" };
+          }
+          const until = diffDaysYmd(t, ev.start);
+          if (until <= 14) return { cls: "status-soon", text: `🎉 ${until} 天後開始` };
+          return { cls: "status-future", text: `📅 ${formatShortDate(ev.start)}` };
+        }
+
+        if (ev.start <= t && ev.end >= t) {
+          const left = diffDaysYmd(t, ev.end);
+          if (left === 0) return { cls: "status-in-iceland", text: "🛫 今天離開冰島" };
+          return { cls: "status-in-iceland", text: `🟢 在島中・剩 ${left} 天` };
+        }
+
+        const until = diffDaysYmd(t, ev.start);
+        if (until === 1) return { cls: "status-soon", text: "🛬 明天抵達" };
+        if (until <= 14) return { cls: "status-soon", text: `⏳ ${until} 天後抵達` };
+        return { cls: "status-future", text: `📅 還有 ${until} 天` };
+      }
+
+      function getDurationDays(ev) {
+        return diffDaysYmd(ev.start, ev.end) + 1;
+      }
+
+      function isDateInMyTrip(ymd) {
+        if (state.myArrival && state.myDeparture) {
+          const s = state.myArrival <= state.myDeparture ? state.myArrival : state.myDeparture;
+          const e = state.myArrival <= state.myDeparture ? state.myDeparture : state.myArrival;
+          return ymd >= s && ymd <= e;
+        }
+        if (state.myArrival && ymd === state.myArrival) return true;
+        if (state.myDeparture && ymd === state.myDeparture) return true;
+        return false;
+      }
+
+      // =========================================================================
+      // Render: KPI Strip & Category Chip Counts
+      // =========================================================================
+      function renderKpisAndCounts() {
+        const counts = { ACTIVITY: 0, A: 0, B: 0, C: 0, D: 0, OTHER: 0 };
+        const onIslandByGroup = { A: 0, B: 0, C: 0, D: 0, OTHER: 0 };
+        let onIslandTotal = 0;
+        let next30Total = 0;
+        let nextActivity = null;
+        const limit30 = addDaysYmd(state.todayIceland, 30);
+
+        for (const ev of state.allEvents) {
+          counts[ev.category] = (counts[ev.category] || 0) + 1;
+          if (isTraveler(ev)) {
+            if (isOnIslandToday(ev)) {
+              onIslandTotal++;
+              onIslandByGroup[ev.category] = (onIslandByGroup[ev.category] || 0) + 1;
+            } else if (ev.start > state.todayIceland && ev.start <= limit30) {
+              next30Total++;
+            }
+          } else if (!nextActivity && ev.end >= state.todayIceland) {
+            nextActivity = ev;
+          }
+        }
+
+        // Update chip counters
+        document.querySelectorAll("[data-cnt]").forEach((el) => {
+          const key = el.dataset.cnt;
+          el.textContent = String(counts[key] || 0);
+        });
+
+        // KPI 1: On island now
+        kpiOnIslandVal.textContent = `${onIslandTotal} 位`;
+        const breakdown = ["A", "B", "C", "D"]
+          .filter((g) => onIslandByGroup[g] > 0)
+          .map((g) => `${g}群:${onIslandByGroup[g]}`);
+        if (onIslandByGroup.OTHER > 0) breakdown.push(`其他:${onIslandByGroup.OTHER}`);
+        kpiOnIslandSub.textContent = breakdown.length > 0 ? breakdown.join(" ｜ ") : "今日尚無登記在島冰友";
+        kpiOnIsland.classList.toggle("active-filter", state.onlyOnIsland);
+        kpiOnIslandHint.textContent = state.onlyOnIsland ? "✓ 篩選中" : "點擊篩選";
+        onlyOnIslandBtn.classList.toggle("active", state.onlyOnIsland);
+
+        // KPI 2: Departing within 30 days
+        kpiNext30Val.textContent = `${next30Total} 位`;
+        kpiNext30Sub.textContent = `${formatShortDate(addDaysYmd(state.todayIceland, 1))} ~ ${formatShortDate(limit30)} 抵達`;
+
+        // KPI 3: Filtered travelers total
+        const filteredTravelers = getFilteredEvents().filter(isTraveler);
+        kpiTotalTravelersVal.textContent = `${filteredTravelers.length} 位`;
+        const totalAllTravelers = state.allEvents.filter(isTraveler).length;
+        kpiTotalTravelersSub.textContent =
+          filteredTravelers.length === totalAllTravelers
+            ? `共 ${totalAllTravelers} 筆在島與未來行程`
+            : `已篩選（全部共 ${totalAllTravelers} 位）`;
+
+        // KPI 4: Next activity
+        kpiNextAct.dataset.actId = nextActivity ? nextActivity.id : "";
+        if (nextActivity) {
+          kpiNextActVal.textContent = nextActivity.name;
+          kpiNextActDate.textContent =
+            nextActivity.start === nextActivity.end
+              ? formatShortDate(nextActivity.start)
+              : `${formatShortDate(nextActivity.start)}~${formatShortDate(nextActivity.end)}`;
+          const d = diffDaysYmd(state.todayIceland, nextActivity.start);
+          kpiNextActSub.textContent = d <= 0 ? "目前進行中・點此看詳情" : `${d} 天後開始・點此看詳情`;
+        } else {
+          kpiNextActVal.textContent = "尚無近期活動";
+          kpiNextActDate.textContent = "—";
+          kpiNextActSub.textContent = "未來兩年無登錄活動";
+        }
+      }
+
+      // =========================================================================
+      // Render: Companion Matcher
+      // =========================================================================
+      function populateSelfSelect() {
+        const prevVal = state.matcherSelfId;
+        selfSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "— 直接輸入下方日期，或點此選擇自己的名字 —";
+        selfSelect.appendChild(placeholder);
+
+        const travelers = state.allEvents.filter(isTraveler);
+        for (const ev of travelers) {
+          const opt = document.createElement("option");
+          opt.value = ev.id;
+          opt.textContent = `[${CAT_META[ev.category].label}] ${ev.name}（${formatShortDate(ev.start)} ~ ${formatShortDate(ev.end)}）`;
+          selfSelect.appendChild(opt);
+        }
+
+        if (prevVal && travelers.some((ev) => ev.id === prevVal)) {
+          selfSelect.value = prevVal;
+        } else {
+          state.matcherSelfId = "";
+        }
+      }
+
+      function computeMatches() {
+        const arr = state.myArrival;
+        const dep = state.myDeparture;
+        const tol = state.toleranceDays;
+        const pool = state.allEvents.filter((ev) => {
+          if (ev.id === state.matcherSelfId) return false;
+          if (!isTraveler(ev)) return false;
+          if (!state.matcherAllGroups && !state.selectedCats.has(ev.category)) return false;
+          return true;
+        });
+
+        const arrivalMatches = [];
+        const departureMatches = [];
+        const overlapMatches = [];
+        const activityMatches = [];
+
+        if (arr) {
+          for (const ev of pool) {
+            const diff = diffDaysYmd(arr, ev.start);
+            if (Math.abs(diff) <= tol) {
+              arrivalMatches.push({ ev, diff });
+            }
+          }
+          arrivalMatches.sort((a, b) => {
+            if (Math.abs(a.diff) !== Math.abs(b.diff)) return Math.abs(a.diff) - Math.abs(b.diff);
+            if (a.diff !== b.diff) return a.diff - b.diff;
+            return a.ev.name.localeCompare(b.ev.name, "zh-Hant");
+          });
+        }
+
+        if (dep) {
+          for (const ev of pool) {
+            const diff = diffDaysYmd(dep, ev.end);
+            if (Math.abs(diff) <= tol) {
+              departureMatches.push({ ev, diff });
+            }
+          }
+          departureMatches.sort((a, b) => {
+            if (Math.abs(a.diff) !== Math.abs(b.diff)) return Math.abs(a.diff) - Math.abs(b.diff);
+            if (a.diff !== b.diff) return a.diff - b.diff;
+            return a.ev.name.localeCompare(b.ev.name, "zh-Hant");
+          });
+        }
+
+        // 有效區間（若只填其中一個日期，以單日或容許區間來找活動）
+        const rangeStart = arr && dep ? (arr <= dep ? arr : dep) : (arr || dep);
+        const rangeEnd = arr && dep ? (arr <= dep ? dep : arr) : (dep || arr);
+
+        if (rangeStart && rangeEnd) {
+          for (const ev of pool) {
+            const ovStart = ev.start > rangeStart ? ev.start : rangeStart;
+            const ovEnd = ev.end < rangeEnd ? ev.end : rangeEnd;
+            if (ovStart <= ovEnd) {
+              const overlapDays = diffDaysYmd(ovStart, ovEnd) + 1;
+              overlapMatches.push({ ev, ovStart, ovEnd, overlapDays });
+            }
+          }
+          overlapMatches.sort((a, b) => {
+            if (b.overlapDays !== a.overlapDays) return b.overlapDays - a.overlapDays;
+            return a.ev.start < b.ev.start ? -1 : 1;
+          });
+
+          const actStart = arr && dep ? rangeStart : addDaysYmd(rangeStart, -tol);
+          const actEnd = arr && dep ? rangeEnd : addDaysYmd(rangeEnd, tol);
+          for (const ev of state.allEvents) {
+            if (isTraveler(ev)) continue;
+            if (ev.start <= actEnd && ev.end >= actStart) {
+              activityMatches.push({ ev });
+            }
+          }
+        }
+
+        return { arrivalMatches, departureMatches, overlapMatches, activityMatches };
+      }
+
+      function renderMatcher() {
+        const hasDate = Boolean(state.myArrival || state.myDeparture);
+        matcherActiveBadge.style.display = hasDate ? "inline-flex" : "none";
+
+        if (!hasDate) {
+          matcherResults.classList.remove("show");
+          matcherList.innerHTML = "";
+          return;
+        }
+
+        // 若只填離開日且當前停在抵達頁籤，自動切換到離開頁籤更貼心
+        if (!state.myArrival && state.myDeparture && state.matcherTab === "arrival") {
+          state.matcherTab = "departure";
+        } else if (state.myArrival && !state.myDeparture && state.matcherTab === "departure") {
+          state.matcherTab = "arrival";
+        }
+
+        const { arrivalMatches, departureMatches, overlapMatches, activityMatches } = computeMatches();
+
+        mtabArrivalCnt.textContent = String(arrivalMatches.length);
+        mtabDepartureCnt.textContent = String(departureMatches.length);
+        mtabOverlapCnt.textContent = String(overlapMatches.length);
+        mtabActCnt.textContent = String(activityMatches.length);
+
+        matcherTabs.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mtab === state.matcherTab);
+        });
+
+        matcherList.innerHTML = "";
+        matcherResults.classList.add("show");
+
+        const renderEmpty = (title, desc) => {
+          const div = document.createElement("div");
+          div.className = "empty-state";
+          div.style.gridColumn = "1 / -1";
+          div.style.padding = "20px 12px";
+          const st = document.createElement("strong");
+          st.textContent = title;
+          div.appendChild(st);
+          div.appendChild(document.createTextNode(desc));
+          matcherList.appendChild(div);
+        };
+
+        if (state.matcherTab === "arrival") {
+          if (!state.myArrival) {
+            renderEmpty("請先填寫「我的抵達冰島日」", "填寫抵達日後，即可尋找同天或相近日期抵達冰島的旅伴。");
+            return;
+          }
+          if (arrivalMatches.length === 0) {
+            renderEmpty(
+              `在 ${formatShortDate(state.myArrival)}（±${state.toleranceDays} 天）找不到相近抵達的冰友`,
+              "可以試著放寬上方的彈性天數（例如 ±3 天或 ±5 天）。"
+            );
+            return;
+          }
+          arrivalMatches.forEach(({ ev, diff }) => {
+            const badgeText =
+              diff === 0 ? "✨ 同一天抵達" : diff < 0 ? `早 ${Math.abs(diff)} 天抵達` : `晚 ${diff} 天抵達`;
+            const badgeCls = diff === 0 ? "diff-exact" : diff < 0 ? "diff-early" : "diff-late";
+            let extraSub = "";
+            if (state.myArrival && state.myDeparture) {
+              const s = state.myArrival <= state.myDeparture ? state.myArrival : state.myDeparture;
+              const e = state.myArrival <= state.myDeparture ? state.myDeparture : state.myArrival;
+              const ovS = ev.start > s ? ev.start : s;
+              const ovE = ev.end < e ? ev.end : e;
+              if (ovS <= ovE) {
+                extraSub = `與你行程重疊 ${diffDaysYmd(ovS, ovE) + 1} 天（${formatShortDate(ovS)}~${formatShortDate(ovE)}）`;
+              }
+            }
+            matcherList.appendChild(createMatchCard(ev, badgeText, badgeCls, extraSub));
+          });
+        } else if (state.matcherTab === "departure") {
+          if (!state.myDeparture) {
+            renderEmpty("請先填寫「我的離開冰島日」", "填寫離開日後，即可尋找同天或相近日期離開的旅伴（方便機場共乘或交接物資）。");
+            return;
+          }
+          if (departureMatches.length === 0) {
+            renderEmpty(
+              `在 ${formatShortDate(state.myDeparture)}（±${state.toleranceDays} 天）找不到相近離開的冰友`,
+              "可以試著放寬上方的彈性天數（例如 ±3 天或 ±5 天）。"
+            );
+            return;
+          }
+          departureMatches.forEach(({ ev, diff }) => {
+            const badgeText =
+              diff === 0 ? "✨ 同一天離開" : diff < 0 ? `早 ${Math.abs(diff)} 天離開` : `晚 ${diff} 天離開`;
+            const badgeCls = diff === 0 ? "diff-exact" : diff < 0 ? "diff-early" : "diff-late";
+            let extraSub = "";
+            if (state.myArrival && state.myDeparture) {
+              const s = state.myArrival <= state.myDeparture ? state.myArrival : state.myDeparture;
+              const e = state.myArrival <= state.myDeparture ? state.myDeparture : state.myArrival;
+              const ovS = ev.start > s ? ev.start : s;
+              const ovE = ev.end < e ? ev.end : e;
+              if (ovS <= ovE) {
+                extraSub = `與你行程重疊 ${diffDaysYmd(ovS, ovE) + 1} 天（${formatShortDate(ovS)}~${formatShortDate(ovE)}）`;
+              }
+            }
+            matcherList.appendChild(createMatchCard(ev, badgeText, badgeCls, extraSub));
+          });
+        } else if (state.matcherTab === "overlap") {
+          if (overlapMatches.length === 0) {
+            renderEmpty("這段期間目前還沒有其他已登記冰友重疊", "等更多冰友登記後可再回來看看！");
+            return;
+          }
+          overlapMatches.forEach(({ ev, ovStart, ovEnd, overlapDays }) => {
+            const badgeText = `重疊 ${overlapDays} 天`;
+            const sub = `重疊區間：${formatShortDate(ovStart)} ~ ${formatShortDate(ovEnd)}`;
+            matcherList.appendChild(createMatchCard(ev, badgeText, "diff-overlap", sub));
+          });
+        } else if (state.matcherTab === "activities") {
+          if (activityMatches.length === 0) {
+            renderEmpty("你的停留期間內沒有登錄中的冰島節慶活動", "可切換到「只看活動」瀏覽全年冰島特色節日。");
+            return;
+          }
+          activityMatches.forEach(({ ev }) => {
+            const badgeText =
+              ev.start === ev.end ? formatShortDate(ev.start) : `${formatShortDate(ev.start)}~${formatShortDate(ev.end)}`;
+            matcherList.appendChild(createMatchCard(ev, badgeText, "diff-overlap", ev.description ? ev.description.slice(0, 60) : "點擊查看活動詳情"));
+          });
+        }
+      }
+
+      function createMatchCard(ev, badgeText, badgeCls, subText) {
+        const card = document.createElement("div");
+        card.className = `match-item border-cat-${ev.category}`;
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.addEventListener("click", () => openEventModal(ev));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openEventModal(ev);
+          }
+        });
+
+        const top = document.createElement("div");
+        top.className = "match-item-top";
+
+        const nameWrap = document.createElement("div");
+        nameWrap.className = "match-item-name";
+        const catSpan = document.createElement("span");
+        catSpan.className = `cat-badge cat-${ev.category}`;
+        catSpan.textContent = CAT_META[ev.category].label;
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = ev.name;
+        nameWrap.appendChild(catSpan);
+        nameWrap.appendChild(nameSpan);
+
+        const diffBadge = document.createElement("span");
+        diffBadge.className = `diff-badge ${badgeCls}`;
+        diffBadge.textContent = badgeText;
+
+        top.appendChild(nameWrap);
+        top.appendChild(diffBadge);
+        card.appendChild(top);
+
+        const dates = document.createElement("div");
+        dates.className = "match-item-dates";
+        const dateRange = document.createElement("span");
+        dateRange.textContent =
+          ev.start === ev.end
+            ? `📅 ${formatDateWithDow(ev.start)}`
+            : `📅 ${formatShortDate(ev.start)} → ${formatShortDate(ev.end)}（${getDurationDays(ev)} 天）`;
+        dates.appendChild(dateRange);
+        card.appendChild(dates);
+
+        if (subText) {
+          const sub = document.createElement("div");
+          sub.className = "match-item-sub";
+          sub.textContent = subText;
+          card.appendChild(sub);
+        }
+
+        return card;
+      }
+
+      async function copyCurrentMatches() {
+        const { arrivalMatches, departureMatches, overlapMatches, activityMatches } = computeMatches();
+        const lines = [];
+        if (state.matcherTab === "arrival") {
+          lines.push(`【冰島研究社｜${formatSlashDate(state.myArrival)} ±${state.toleranceDays}天 相近抵達名單】`);
+          arrivalMatches.forEach(({ ev, diff }) => {
+            const tag = diff === 0 ? "同天抵達" : diff < 0 ? `早${Math.abs(diff)}天` : `晚${diff}天`;
+            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜${formatShortDate(ev.start)}~${formatShortDate(ev.end)}（${tag}）`);
+          });
+        } else if (state.matcherTab === "departure") {
+          lines.push(`【冰島研究社｜${formatSlashDate(state.myDeparture)} ±${state.toleranceDays}天 相近離開名單】`);
+          departureMatches.forEach(({ ev, diff }) => {
+            const tag = diff === 0 ? "同天離開" : diff < 0 ? `早${Math.abs(diff)}天` : `晚${diff}天`;
+            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜${formatShortDate(ev.start)}~${formatShortDate(ev.end)}（${tag}）`);
+          });
+        } else if (state.matcherTab === "overlap") {
+          lines.push(`【冰島研究社｜${formatShortDate(state.myArrival)}~${formatShortDate(state.myDeparture)} 行程重疊名單】`);
+          overlapMatches.forEach(({ ev, ovStart, ovEnd, overlapDays }) => {
+            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜重疊${overlapDays}天（${formatShortDate(ovStart)}~${formatShortDate(ovEnd)}）`);
+          });
+        } else {
+          lines.push(`【冰島期間活動名單】`);
+          activityMatches.forEach(({ ev }) => {
+            lines.push(`- ${ev.name}｜${formatSlashDate(ev.start)}${ev.end !== ev.start ? "~" + formatSlashDate(ev.end) : ""}`);
+          });
+        }
+
+        const text = lines.join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = copyMatchBtn.textContent;
+        copyMatchBtn.textContent = "✓ 已複製名單";
+        setTimeout(() => {
+          copyMatchBtn.textContent = orig;
+        }, 1800);
+      }
+
+      // =========================================================================
+      // Render: Month Navigation & Quick Jump Strip
+      // =========================================================================
+      function renderMonthNav(filteredEvents) {
+        const showNav = state.currentView === "calendar" || state.currentView === "timeline";
+        monthNavSection.style.display = showNav ? "block" : "none";
+        if (!showNav) return;
+
+        calendarExtraControls.style.display = state.currentView === "calendar" ? "flex" : "none";
+        timelineExtraControls.style.display = state.currentView === "timeline" ? "flex" : "none";
+
+        const isRolling30 = state.currentView === "timeline" && state.tlRangeMode === "rolling30";
+        if (isRolling30) {
+          const end30 = addDaysYmd(state.todayIceland, 29);
+          currentMonthLabel.textContent = `${formatShortDate(state.todayIceland)} ~ ${formatShortDate(end30)}`;
+          prevMonthBtn.disabled = true;
+          nextMonthBtn.disabled = true;
+        } else {
+          currentMonthLabel.textContent = formatYmLabel(state.viewMonth);
+          prevMonthBtn.disabled = state.viewMonth <= state.minMonth;
+          prevMonthBtn.title =
+            state.viewMonth <= state.minMonth ? "已離開冰島的過去月份不提供往前查閱" : "切換至上個月";
+          const maxMonth = addMonthsYm(state.minMonth, 24);
+          nextMonthBtn.disabled = state.viewMonth >= maxMonth;
+        }
+
+        // 建立未來 15 個月快速跳轉膠囊（僅顯示本月起，有資料或前 6 個月）
+        monthQuickStrip.innerHTML = "";
+        monthQuickStrip.style.display = isRolling30 ? "none" : "flex";
+        if (isRolling30) return;
+
+        const maxMonth = addMonthsYm(state.minMonth, 18);
+        let cursor = state.minMonth;
+        while (cursor <= maxMonth) {
+          const [y, m] = cursor.split("-").map(Number);
+          const mStart = `${cursor}-01`;
+          const mEnd = `${cursor}-${String(daysInMonth(y, m)).padStart(2, "0")}`;
+
+          let countInMonth = 0;
+          for (const ev of filteredEvents) {
+            if (ev.start <= mEnd && ev.end >= mStart) {
+              countInMonth++;
+            }
+          }
+
+          const diffIdx = (y - Number(state.minMonth.slice(0, 4))) * 12 + (m - Number(state.minMonth.slice(5, 7)));
+          if (diffIdx < 6 || countInMonth > 0 || cursor === state.viewMonth) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `month-pill${cursor === state.viewMonth ? " active" : ""}`;
+            const labelText = document.createTextNode(`${y}/${String(m).padStart(2, "0")}`);
+            btn.appendChild(labelText);
+
+            if (countInMonth > 0) {
+              const cnt = document.createElement("span");
+              cnt.className = "m-cnt";
+              cnt.textContent = String(countInMonth);
+              btn.appendChild(cnt);
+            }
+
+            const targetYm = cursor;
+            btn.addEventListener("click", () => {
+              state.viewMonth = targetYm;
+              renderAll();
+            });
+            monthQuickStrip.appendChild(btn);
+          }
+
+          cursor = addMonthsYm(cursor, 1);
+        }
+      }
+
+      // =========================================================================
+      // Render View 1: Monthly Calendar Grid with Multi-Day Span Bars
+      // =========================================================================
+      function renderCalendarView(filteredEvents) {
+        calendarGrid.innerHTML = "";
+        const [year, month] = state.viewMonth.split("-").map(Number);
+        const firstOfMonth = `${state.viewMonth}-01`;
+        const totalDays = daysInMonth(year, month);
+        const lastOfMonth = `${state.viewMonth}-${String(totalDays).padStart(2, "0")}`;
+
+        const startDow = getDowYmd(firstOfMonth);
+        const gridStart = addDaysYmd(firstOfMonth, -startDow);
+        const endDow = getDowYmd(lastOfMonth);
+        const gridEnd = addDaysYmd(lastOfMonth, 6 - endDow);
+
+        const totalGridDays = diffDaysYmd(gridStart, gridEnd) + 1;
+        const numWeeks = Math.ceil(totalGridDays / 7);
+        const maxLanes = state.expandAllLanes ? 99 : window.innerWidth <= 640 ? 3 : 6;
+
+        expandLanesBtn.textContent = state.expandAllLanes ? "收合過多列" : "展開當週全部列";
+
+        for (let w = 0; w < numWeeks; w++) {
+          const weekDates = [];
+          for (let c = 0; c < 7; c++) {
+            weekDates.push(addDaysYmd(gridStart, w * 7 + c));
+          }
+          const wStart = weekDates[0];
+          const wEnd = weekDates[6];
+
+          const weekEl = document.createElement("div");
+          weekEl.className = "cal-week";
+
+          // Background layer (day shading, today highlight, my-trip spotlight)
+          const bgLayer = document.createElement("div");
+          bgLayer.className = "cal-week-bg";
+
+          // Header row (day numbers + headcount pills)
+          const headerRow = document.createElement("div");
+          headerRow.className = "cal-week-headers";
+
+          const dayHeadcounts = new Array(7).fill(0);
+          const weekEvents = filteredEvents.filter((ev) => ev.start <= wEnd && ev.end >= wStart);
+
+          for (let c = 0; c < 7; c++) {
+            const dStr = weekDates[c];
+            if (dStr >= state.todayIceland) {
+              for (const ev of weekEvents) {
+                if (isTraveler(ev) && ev.start <= dStr && ev.end >= dStr) {
+                  dayHeadcounts[c]++;
+                }
+              }
+            }
+          }
+
+          for (let c = 0; c < 7; c++) {
+            const dStr = weekDates[c];
+            const isOtherMonth = dStr.slice(0, 7) !== state.viewMonth;
+            const isPast = dStr < state.todayIceland;
+            const isToday = dStr === state.todayIceland;
+            const isMyTrip = !isPast && isDateInMyTrip(dStr);
+
+            const bgCell = document.createElement("div");
+            bgCell.className = "cal-day-bg";
+            if (isOtherMonth) bgCell.classList.add("is-other-month");
+            if (isPast) bgCell.classList.add("is-past");
+            if (isToday) bgCell.classList.add("is-today");
+            if (isMyTrip) bgCell.classList.add("is-my-trip");
+            bgLayer.appendChild(bgCell);
+
+            const headCell = document.createElement("div");
+            headCell.className = "cal-day-header";
+            if (isOtherMonth) headCell.classList.add("is-other-month");
+            if (isPast) headCell.classList.add("is-past");
+            if (isToday) headCell.classList.add("is-today");
+
+            const numSpan = document.createElement("span");
+            numSpan.className = "cal-day-num";
+            const dayNum = Number(dStr.slice(8, 10));
+            numSpan.textContent = isToday
+              ? `${dayNum} 今`
+              : dayNum === 1
+                ? `${Number(dStr.slice(5, 7))}/1`
+                : String(dayNum);
+            headCell.appendChild(numSpan);
+
+            if (!isPast && dayHeadcounts[c] > 0) {
+              const hc = document.createElement("span");
+              hc.className = "cal-day-headcount";
+              hc.textContent = `${dayHeadcounts[c]}人`;
+              headCell.appendChild(hc);
+            }
+
+            if (!isPast) {
+              headCell.title = `查看 ${formatSlashDate(dStr)} 當日完整在島名單與活動`;
+              headCell.addEventListener("click", () => openDayModal(dStr));
+            }
+            headerRow.appendChild(headCell);
+          }
+
+          // Multi-day interval lane packing
+          weekEvents.sort((a, b) => {
+            const aAct = a.category === "ACTIVITY" ? 0 : 1;
+            const bAct = b.category === "ACTIVITY" ? 0 : 1;
+            if (aAct !== bAct) return aAct - bAct;
+            const aStart = a.start < wStart ? wStart : a.start;
+            const bStart = b.start < wStart ? wStart : b.start;
+            if (aStart !== bStart) return aStart < bStart ? -1 : 1;
+            const aEnd = a.end > wEnd ? wEnd : a.end;
+            const bEnd = b.end > wEnd ? wEnd : b.end;
+            const aSpan = diffDaysYmd(aStart, aEnd);
+            const bSpan = diffDaysYmd(bStart, bEnd);
+            if (bSpan !== aSpan) return bSpan - aSpan;
+            return CAT_META[a.category].order - CAT_META[b.category].order;
+          });
+
+          const lanes = [];
+          const placements = [];
+
+          for (const ev of weekEvents) {
+            const clippedStart = ev.start < wStart ? wStart : ev.start;
+            const clippedEnd = ev.end > wEnd ? wEnd : ev.end;
+            const startCol = diffDaysYmd(wStart, clippedStart);
+            const endCol = diffDaysYmd(wStart, clippedEnd);
+
+            let laneIdx = -1;
+            for (let l = 0; l < lanes.length; l++) {
+              let free = true;
+              for (let col = startCol; col <= endCol; col++) {
+                if (lanes[l][col]) {
+                  free = false;
+                  break;
+                }
+              }
+              if (free) {
+                laneIdx = l;
+                break;
+              }
+            }
+            if (laneIdx === -1) {
+              laneIdx = lanes.length;
+              lanes.push(new Array(7).fill(false));
+            }
+            for (let col = startCol; col <= endCol; col++) {
+              lanes[laneIdx][col] = true;
+            }
+            placements.push({
+              ev,
+              startCol,
+              endCol,
+              spanCols: endCol - startCol + 1,
+              lane: laneIdx,
+              contLeft: ev.start < wStart,
+              contRight: ev.end > wEnd,
+            });
+          }
+
+          const eventsGrid = document.createElement("div");
+          eventsGrid.className = "cal-week-events";
+
+          const hiddenByCol = new Array(7).fill(0);
+          for (const p of placements) {
+            if (p.lane < maxLanes) {
+              const bar = document.createElement("button");
+              bar.type = "button";
+              bar.className = `cal-bar bar-${p.ev.category}`;
+              if (p.contLeft) bar.classList.add("cont-left");
+              if (p.contRight) bar.classList.add("cont-right");
+              if (p.ev.id === state.matcherSelfId) bar.classList.add("is-self-highlight");
+
+              bar.style.gridColumn = `${p.startCol + 1} / span ${p.spanCols}`;
+              bar.style.gridRow = String(p.lane + 1);
+
+              const prefix = p.ev.category === "ACTIVITY" ? "🎉 " : `${p.ev.category}-`;
+              bar.textContent = `${prefix}${p.ev.name}`;
+              bar.title = `[${CAT_META[p.ev.category].label}] ${p.ev.name}（${formatSlashDate(p.ev.start)} ~ ${formatSlashDate(p.ev.end)}）`;
+              bar.addEventListener("click", () => openEventModal(p.ev));
+              eventsGrid.appendChild(bar);
+            } else {
+              for (let col = p.startCol; col <= p.endCol; col++) {
+                hiddenByCol[col]++;
+              }
+            }
+          }
+
+          // Render "+N 更多" pill in columns that overflowed
+          for (let col = 0; col < 7; col++) {
+            if (hiddenByCol[col] > 0) {
+              const moreBtn = document.createElement("button");
+              moreBtn.type = "button";
+              moreBtn.className = "cal-more-btn";
+              moreBtn.style.gridColumn = `${col + 1} / span 1`;
+              moreBtn.style.gridRow = String(maxLanes + 1);
+              moreBtn.textContent = `+${hiddenByCol[col]} 筆`;
+              const targetDate = weekDates[col];
+              moreBtn.addEventListener("click", () => openDayModal(targetDate));
+              eventsGrid.appendChild(moreBtn);
+            }
+          }
+
+          weekEl.appendChild(bgLayer);
+          weekEl.appendChild(headerRow);
+          weekEl.appendChild(eventsGrid);
+          calendarGrid.appendChild(weekEl);
+        }
+      }
+
+      // =========================================================================
+      // Render View 2: Horizontal Timeline / Gantt Chart
+      // =========================================================================
+      function renderTimelineView(filteredEvents) {
+        timelineContainer.innerHTML = "";
+        tlRangeMonthBtn.classList.toggle("btn-primary", state.tlRangeMode === "month");
+        tlRange30Btn.classList.toggle("btn-primary", state.tlRangeMode === "rolling30");
+        tlSortSelect.value = state.tlSortBy;
+
+        let winStart;
+        let winEnd;
+        if (state.tlRangeMode === "rolling30") {
+          winStart = state.todayIceland;
+          winEnd = addDaysYmd(state.todayIceland, 29);
+        } else {
+          const [y, m] = state.viewMonth.split("-").map(Number);
+          winStart = `${state.viewMonth}-01`;
+          winEnd = `${state.viewMonth}-${String(daysInMonth(y, m)).padStart(2, "0")}`;
+        }
+
+        const totalDays = diffDaysYmd(winStart, winEnd) + 1;
+        const dates = [];
+        for (let i = 0; i < totalDays; i++) {
+          dates.push(addDaysYmd(winStart, i));
+        }
+
+        const inWindow = filteredEvents.filter((ev) => ev.start <= winEnd && ev.end >= winStart);
+        const activities = inWindow.filter((ev) => !isTraveler(ev));
+        const travelers = inWindow.filter(isTraveler);
+
+        if (state.tlSortBy === "group") {
+          travelers.sort((a, b) => {
+            const oa = CAT_META[a.category].order;
+            const ob = CAT_META[b.category].order;
+            if (oa !== ob) return oa - ob;
+            if (a.start !== b.start) return a.start < b.start ? -1 : 1;
+            return a.name.localeCompare(b.name, "zh-Hant");
+          });
+        } else {
+          travelers.sort((a, b) => {
+            if (a.start !== b.start) return a.start < b.start ? -1 : 1;
+            if (a.end !== b.end) return a.end < b.end ? -1 : 1;
+            return a.name.localeCompare(b.name, "zh-Hant");
+          });
+        }
+
+        if (travelers.length === 0 && activities.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const st = document.createElement("strong");
+          st.textContent = "此區間內沒有符合篩選條件的行程或活動";
+          empty.appendChild(st);
+          empty.appendChild(document.createTextNode("可點上方快捷月份跳至其他有行程的月份，或調整篩選條件。"));
+          timelineContainer.appendChild(empty);
+          timelineLegendNote.textContent = "";
+          return;
+        }
+
+        const dayCounts = dates.map((d) => {
+          if (d < state.todayIceland) return 0;
+          let c = 0;
+          for (const ev of travelers) {
+            if (ev.start <= d && ev.end >= d) c++;
+          }
+          return c;
+        });
+        const maxDayCount = Math.max(1, ...dayCounts);
+
+        const leftWidth = window.innerWidth <= 640 ? 128 : 184;
+        const colWidth = window.innerWidth <= 640 ? 30 : 34;
+        const gridColsCss = `${leftWidth}px ${totalDays * colWidth}px`;
+        const trackColsCss = `repeat(${totalDays}, ${colWidth}px)`;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "timeline-table";
+
+        // 1. Header Row (Dates + Daily Headcount Mini-bars)
+        const headerRow = document.createElement("div");
+        headerRow.className = "tl-row tl-header-row";
+        headerRow.style.gridTemplateColumns = gridColsCss;
+
+        const leftHead = document.createElement("div");
+        leftHead.className = "tl-sticky-col";
+        const lhTitle = document.createElement("span");
+        lhTitle.textContent = `冰友名單（${travelers.length} 位）`;
+        const lhSub = document.createElement("span");
+        lhSub.style.fontSize = "0.7rem";
+        lhSub.style.color = "var(--text-dim)";
+        lhSub.textContent = `單日最高：${Math.max(0, ...dayCounts)} 人`;
+        leftHead.appendChild(lhTitle);
+        leftHead.appendChild(lhSub);
+        headerRow.appendChild(leftHead);
+
+        const daysHeadTrack = document.createElement("div");
+        daysHeadTrack.className = "tl-days-track";
+        daysHeadTrack.style.gridTemplateColumns = trackColsCss;
+
+        dates.forEach((d, idx) => {
+          const isPast = d < state.todayIceland;
+          const isToday = d === state.todayIceland;
+          const isMyTrip = !isPast && isDateInMyTrip(d);
+          const dow = getDowYmd(d);
+
+          const cell = document.createElement("div");
+          cell.className = "tl-day-head";
+          if (isPast) cell.classList.add("is-past");
+          if (isToday) cell.classList.add("is-today");
+          if (isMyTrip) cell.classList.add("is-my-trip");
+
+          const dowEl = document.createElement("span");
+          dowEl.className = `tl-dow${dow === 0 || dow === 6 ? " weekend" : ""}`;
+          dowEl.textContent = DOW_LABELS[dow];
+
+          const domEl = document.createElement("span");
+          domEl.className = "tl-dom";
+          const dayNum = Number(d.slice(8, 10));
+          domEl.textContent = dayNum === 1 || idx === 0 ? `${Number(d.slice(5, 7))}/${dayNum}` : String(dayNum);
+
+          const heatWrap = document.createElement("div");
+          heatWrap.className = "tl-heat-wrap";
+          const cnt = dayCounts[idx];
+          if (cnt > 0) {
+            const numEl = document.createElement("span");
+            numEl.className = "tl-heat-num";
+            numEl.textContent = String(cnt);
+            const barEl = document.createElement("div");
+            barEl.className = "tl-heat-bar";
+            barEl.style.height = `${Math.max(3, Math.round((cnt / maxDayCount) * 11))}px`;
+            heatWrap.appendChild(numEl);
+            heatWrap.appendChild(barEl);
+          }
+
+          cell.appendChild(dowEl);
+          cell.appendChild(domEl);
+          cell.appendChild(heatWrap);
+
+          if (!isPast) {
+            cell.title = `${formatSlashDate(d)}：${cnt} 位冰友在島上（點擊看名單）`;
+            cell.addEventListener("click", () => openDayModal(d));
+          }
+          daysHeadTrack.appendChild(cell);
+        });
+
+        headerRow.appendChild(daysHeadTrack);
+        wrapper.appendChild(headerRow);
+
+        // Helper to build background cells for a track
+        const appendDayCellsBg = (trackEl) => {
+          dates.forEach((d) => {
+            const dow = getDowYmd(d);
+            const bg = document.createElement("div");
+            bg.className = "tl-cell-bg";
+            if (dow === 0 || dow === 6) bg.classList.add("is-weekend");
+            if (d < state.todayIceland) bg.classList.add("is-past");
+            if (d === state.todayIceland) bg.classList.add("is-today");
+            if (d >= state.todayIceland && isDateInMyTrip(d)) bg.classList.add("is-my-trip");
+            trackEl.appendChild(bg);
+          });
+        };
+
+        // 2. Pinned Activity Row(s) if any activities appear in window
+        if (activities.length > 0) {
+          activities.forEach((act) => {
+            const row = document.createElement("div");
+            row.className = "tl-row tl-activity-row";
+            row.style.gridTemplateColumns = gridColsCss;
+
+            const left = document.createElement("div");
+            left.className = "tl-sticky-col";
+            const badge = document.createElement("span");
+            badge.className = "cat-badge cat-ACTIVITY";
+            badge.textContent = "活動";
+            const nameBtn = document.createElement("button");
+            nameBtn.type = "button";
+            nameBtn.className = "tl-name-btn";
+            nameBtn.style.color = "#fde68a";
+            nameBtn.textContent = act.name;
+            nameBtn.title = act.name;
+            nameBtn.addEventListener("click", () => openEventModal(act));
+            left.appendChild(badge);
+            left.appendChild(nameBtn);
+            row.appendChild(left);
+
+            const track = document.createElement("div");
+            track.className = "tl-days-track";
+            track.style.gridTemplateColumns = trackColsCss;
+            appendDayCellsBg(track);
+
+            const barLayer = document.createElement("div");
+            barLayer.className = "tl-bar-layer";
+            barLayer.style.gridTemplateColumns = trackColsCss;
+
+            const cStart = act.start < winStart ? winStart : act.start;
+            const cEnd = act.end > winEnd ? winEnd : act.end;
+            const startCol = diffDaysYmd(winStart, cStart);
+            const spanCols = diffDaysYmd(cStart, cEnd) + 1;
+
+            const bar = document.createElement("button");
+            bar.type = "button";
+            bar.className = "tl-bar bar-ACTIVITY";
+            if (act.start < winStart) bar.classList.add("cont-left");
+            if (act.end > winEnd) bar.classList.add("cont-right");
+            bar.style.gridColumn = `${startCol + 1} / span ${spanCols}`;
+            bar.textContent = spanCols >= 2 ? `🎉 ${act.name}` : "🎉";
+            bar.title = `[活動] ${act.name}（${formatSlashDate(act.start)} ~ ${formatSlashDate(act.end)}）`;
+            bar.addEventListener("click", () => openEventModal(act));
+            barLayer.appendChild(bar);
+
+            track.appendChild(barLayer);
+            row.appendChild(track);
+            wrapper.appendChild(row);
+          });
+        }
+
+        // 3. Traveler Rows
+        travelers.forEach((ev) => {
+          const row = document.createElement("div");
+          row.className = "tl-row";
+          row.style.gridTemplateColumns = gridColsCss;
+
+          const left = document.createElement("div");
+          left.className = "tl-sticky-col";
+          const badge = document.createElement("span");
+          badge.className = `cat-badge cat-${ev.category}`;
+          badge.textContent = CAT_META[ev.category].label;
+          const nameBtn = document.createElement("button");
+          nameBtn.type = "button";
+          nameBtn.className = "tl-name-btn";
+          nameBtn.textContent = ev.name;
+          nameBtn.title = `[${CAT_META[ev.category].label}] ${ev.name}`;
+          nameBtn.addEventListener("click", () => openEventModal(ev));
+          left.appendChild(badge);
+          left.appendChild(nameBtn);
+          row.appendChild(left);
+
+          const track = document.createElement("div");
+          track.className = "tl-days-track";
+          track.style.gridTemplateColumns = trackColsCss;
+          appendDayCellsBg(track);
+
+          const barLayer = document.createElement("div");
+          barLayer.className = "tl-bar-layer";
+          barLayer.style.gridTemplateColumns = trackColsCss;
+
+          const cStart = ev.start < winStart ? winStart : ev.start;
+          const cEnd = ev.end > winEnd ? winEnd : ev.end;
+          const startCol = diffDaysYmd(winStart, cStart);
+          const spanCols = diffDaysYmd(cStart, cEnd) + 1;
+
+          const bar = document.createElement("button");
+          bar.type = "button";
+          bar.className = `tl-bar bar-${ev.category}`;
+          if (ev.start < winStart) bar.classList.add("cont-left");
+          if (ev.end > winEnd) bar.classList.add("cont-right");
+          if (ev.id === state.matcherSelfId) bar.classList.add("is-self-highlight");
+          bar.style.gridColumn = `${startCol + 1} / span ${spanCols}`;
+          bar.textContent =
+            spanCols >= 4
+              ? `${formatShortDate(ev.start)} → ${formatShortDate(ev.end)} (${getDurationDays(ev)}天)`
+              : spanCols >= 2
+                ? `${getDurationDays(ev)}天`
+                : "•";
+          bar.title = `[${CAT_META[ev.category].label}] ${ev.name}：${formatSlashDate(ev.start)} ~ ${formatSlashDate(ev.end)}（${getDurationDays(ev)} 天）`;
+          bar.addEventListener("click", () => openEventModal(ev));
+          barLayer.appendChild(bar);
+
+          track.appendChild(barLayer);
+          row.appendChild(track);
+          wrapper.appendChild(row);
+        });
+
+        timelineContainer.appendChild(wrapper);
+        timelineLegendNote.textContent =
+          state.myArrival || state.myDeparture ? "🔵 淡藍底色為你設定的同梯配對區間" : "";
+      }
+
+      // =========================================================================
+      // Render View 3: List / Mobile-First Cards
+      // =========================================================================
+      function renderListView(filteredEvents) {
+        listView.innerHTML = "";
+
+        if (filteredEvents.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const st = document.createElement("strong");
+          st.textContent = "目前沒有符合篩選條件的行程或活動";
+          empty.appendChild(st);
+          empty.appendChild(document.createTextNode("請試著勾選更多群組分類或清除關鍵字搜尋。"));
+          listView.appendChild(empty);
+          return;
+        }
+
+        const onIsland = [];
+        const upcomingByMonth = new Map();
+        const activities = [];
+
+        for (const ev of filteredEvents) {
+          if (!isTraveler(ev)) {
+            activities.push(ev);
+          } else if (isOnIslandToday(ev)) {
+            onIsland.push(ev);
+          } else {
+            const ym = ev.start.slice(0, 7);
+            if (!upcomingByMonth.has(ym)) upcomingByMonth.set(ym, []);
+            upcomingByMonth.get(ym).push(ev);
+          }
+        }
+
+        // Section 1: Currently on Iceland
+        if (onIsland.length > 0) {
+          listView.appendChild(
+            buildListSection(`🟢 目前正在冰島上（${onIsland.length} 位）`, "live-heading", onIsland)
+          );
+        }
+
+        // Section 2: Upcoming travelers grouped by arrival month
+        const sortedMonths = Array.from(upcomingByMonth.keys()).sort();
+        for (const ym of sortedMonths) {
+          const items = upcomingByMonth.get(ym);
+          listView.appendChild(
+            buildListSection(`✈️ ${formatYmLabel(ym)} 抵達（${items.length} 位）`, "", items)
+          );
+        }
+
+        // Section 3: Activities
+        if (activities.length > 0) {
+          listView.appendChild(
+            buildListSection(`🎉 冰島特色活動與節慶（${activities.length} 項）`, "act-heading", activities)
+          );
+        }
+      }
+
+      function buildListSection(headingText, headingCls, items) {
+        const sec = document.createElement("div");
+        sec.className = "list-section-group";
+
+        const head = document.createElement("div");
+        head.className = `list-group-heading ${headingCls}`.trim();
+        head.textContent = headingText;
+        sec.appendChild(head);
+
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+
+        items.forEach((ev) => {
+          const card = document.createElement("article");
+          card.className = `traveler-card border-cat-${ev.category}`;
+
+          const top = document.createElement("div");
+          top.className = "tc-top";
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "tc-title-wrap";
+          const badge = document.createElement("span");
+          badge.className = `cat-badge cat-${ev.category}`;
+          badge.textContent = CAT_META[ev.category].label;
+          const nameEl = document.createElement("span");
+          nameEl.className = "tc-name";
+          nameEl.textContent = ev.name;
+          titleWrap.appendChild(badge);
+          titleWrap.appendChild(nameEl);
+
+          const stInfo = getEventStatusInfo(ev);
+          const statusEl = document.createElement("span");
+          statusEl.className = `status-pill ${stInfo.cls}`;
+          statusEl.textContent = stInfo.text;
+
+          top.appendChild(titleWrap);
+          top.appendChild(statusEl);
+          card.appendChild(top);
+
+          const dates = document.createElement("div");
+          dates.className = "tc-dates";
+          const dSpan = document.createElement("span");
+          dSpan.textContent =
+            ev.start === ev.end
+              ? `📅 ${formatDateWithDow(ev.start)}`
+              : `📅 ${formatDateWithDow(ev.start)} → ${formatDateWithDow(ev.end)}`;
+          const durSpan = document.createElement("span");
+          durSpan.style.color = "var(--text-muted)";
+          durSpan.textContent = ev.start === ev.end ? "單日" : `共 ${getDurationDays(ev)} 天`;
+          dates.appendChild(dSpan);
+          dates.appendChild(durSpan);
+          card.appendChild(dates);
+
+          if (!isTraveler(ev) && ev.description) {
+            const p = document.createElement("p");
+            p.className = "tc-desc";
+            p.textContent = ev.description;
+            card.appendChild(p);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "tc-actions";
+
+          if (isTraveler(ev)) {
+            const matchBtn = document.createElement("button");
+            matchBtn.type = "button";
+            matchBtn.className = "btn btn-sm";
+            matchBtn.textContent = "🤝 找同梯旅伴";
+            matchBtn.addEventListener("click", () => applyTravelerToMatcher(ev));
+            actions.appendChild(matchBtn);
+          }
+
+          const detailBtn = document.createElement("button");
+          detailBtn.type = "button";
+          detailBtn.className = "btn btn-sm";
+          detailBtn.textContent = "詳情";
+          detailBtn.addEventListener("click", () => openEventModal(ev));
+          actions.appendChild(detailBtn);
+
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+
+        sec.appendChild(grid);
+        return sec;
+      }
+
+      // =========================================================================
+      // Modals: Event Detail & Day Detail
+      // =========================================================================
+      function openEventModal(ev) {
+        modalTitle.innerHTML = "";
+        const badge = document.createElement("span");
+        badge.className = `cat-badge cat-${ev.category}`;
+        badge.textContent = CAT_META[ev.category].label;
+        const text = document.createElement("span");
+        text.textContent = ev.name;
+        modalTitle.appendChild(badge);
+        modalTitle.appendChild(text);
+
+        modalBody.innerHTML = "";
+
+        const kvGrid = document.createElement("div");
+        kvGrid.className = "detail-kv-grid";
+
+        const makeKv = (label, val) => {
+          const box = document.createElement("div");
+          box.className = "detail-kv";
+          const l = document.createElement("div");
+          l.className = "detail-kv-label";
+          l.textContent = label;
+          const v = document.createElement("div");
+          v.className = "detail-kv-val";
+          v.textContent = val;
+          box.appendChild(l);
+          box.appendChild(v);
+          return box;
+        };
+
+        if (isTraveler(ev)) {
+          kvGrid.appendChild(makeKv("🛬 抵達冰島日", formatDateWithDow(ev.start)));
+          kvGrid.appendChild(makeKv("🛫 離開冰島日", formatDateWithDow(ev.end)));
+          kvGrid.appendChild(makeKv("⏱️ 在島總天數", `${getDurationDays(ev)} 天`));
+          kvGrid.appendChild(makeKv("📌 目前狀態", getEventStatusInfo(ev).text));
+        } else {
+          kvGrid.appendChild(makeKv("📅 開始日期", formatDateWithDow(ev.start)));
+          kvGrid.appendChild(makeKv("📅 結束日期", formatDateWithDow(ev.end)));
+        }
+        modalBody.appendChild(kvGrid);
+
+        if (!isTraveler(ev)) {
+          if (ev.description) {
+            const desc = document.createElement("div");
+            desc.className = "detail-desc-box";
+            desc.textContent = ev.description;
+            modalBody.appendChild(desc);
+          }
+          if (ev.links && ev.links.length > 0) {
+            const linksWrap = document.createElement("div");
+            linksWrap.className = "detail-links";
+            ev.links.forEach((url) => {
+              const a = document.createElement("a");
+              a.className = "detail-link-a";
+              a.href = url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.textContent = `🔗 官方連結：${url}`;
+              linksWrap.appendChild(a);
+            });
+            modalBody.appendChild(linksWrap);
+          }
+        } else {
+          // 顯示與此冰友重疊的統計 + 一鍵套用到配對器
+          const overlaps = state.allEvents.filter(
+            (other) => other.id !== ev.id && isTraveler(other) && other.start <= ev.end && other.end >= ev.start
+          );
+          const sameArr = overlaps.filter((o) => o.start === ev.start).length;
+          const sameDep = overlaps.filter((o) => o.end === ev.end).length;
+
+          const summaryBox = document.createElement("div");
+          summaryBox.className = "privacy-note";
+          summaryBox.style.marginTop = "0";
+          summaryBox.style.marginBottom = "14px";
+          summaryBox.textContent = `這段期間在島上可遇到的其他冰友共 ${overlaps.length} 位（其中同天抵達 ${sameArr} 位、同天離開 ${sameDep} 位）。`;
+          modalBody.appendChild(summaryBox);
+
+          const btnRow = document.createElement("div");
+          btnRow.style.display = "flex";
+          btnRow.style.gap = "8px";
+          btnRow.style.flexWrap = "wrap";
+
+          const findBtn = document.createElement("button");
+          findBtn.type = "button";
+          findBtn.className = "btn btn-primary";
+          findBtn.style.flex = "1";
+          findBtn.textContent = "🤝 帶入配對器，找與他同梯的旅伴";
+          findBtn.addEventListener("click", () => {
+            closeModal();
+            applyTravelerToMatcher(ev);
+          });
+          btnRow.appendChild(findBtn);
+          modalBody.appendChild(btnRow);
+        }
+
+        openModal();
+      }
+
+      function openDayModal(ymd) {
+        if (ymd < state.todayIceland) return;
+
+        modalTitle.innerHTML = "";
+        modalBody.innerHTML = "";
+
+        const filtered = getFilteredEvents().filter((ev) => ev.start <= ymd && ev.end >= ymd);
+        const grouped = new Map();
+        for (const cat of ["ACTIVITY", "A", "B", "C", "D", "OTHER"]) {
+          const list = filtered.filter((ev) => ev.category === cat);
+          if (list.length > 0) grouped.set(cat, list);
+        }
+
+        // 低調複製按鈕：點擊標題左側 📅 圖示即複製當日在島冰友（去除群組，@暱稱 換行格式）
+        const copyTrigger = document.createElement("span");
+        copyTrigger.className = "day-copy-trigger";
+        copyTrigger.setAttribute("role", "button");
+        copyTrigger.tabIndex = 0;
+        copyTrigger.setAttribute("aria-label", "複製當日在島冰友名單");
+        copyTrigger.textContent = "📅";
+
+        const doCopyDayMembers = async () => {
+          const seen = new Set();
+          const lines = [];
+          for (const cat of ["A", "B", "C", "D", "OTHER"]) {
+            const list = grouped.get(cat);
+            if (!list) continue;
+            for (const ev of list) {
+              const cleanName = ev.name.trim();
+              if (!cleanName || seen.has(cleanName)) continue;
+              seen.add(cleanName);
+              lines.push(`@${cleanName}`);
+            }
+          }
+          if (lines.length === 0) {
+            showSnackbar("當日無冰友名單");
+            return;
+          }
+          await copyTextToClipboard(lines.join("\n"));
+          showSnackbar(`已複製 ${lines.length} 位冰友`);
+        };
+
+        copyTrigger.addEventListener("click", doCopyDayMembers);
+        copyTrigger.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            doCopyDayMembers();
+          }
+        });
+
+        const titleText = document.createElement("span");
+        titleText.textContent = `${formatDateWithDow(ymd)} 在島名單與活動`;
+        modalTitle.appendChild(copyTrigger);
+        modalTitle.appendChild(titleText);
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.style.padding = "22px 10px";
+          empty.textContent = "這一天沒有符合目前篩選條件的冰友或活動。";
+          modalBody.appendChild(empty);
+          openModal();
+          return;
+        }
+
+        grouped.forEach((items, cat) => {
+          const sec = document.createElement("div");
+          sec.className = "day-modal-group";
+
+          const title = document.createElement("div");
+          title.className = "day-modal-group-title";
+          const b = document.createElement("span");
+          b.className = `cat-badge cat-${cat}`;
+          b.textContent = CAT_META[cat].label;
+          title.appendChild(b);
+          title.appendChild(document.createTextNode(`共 ${items.length} ${cat === "ACTIVITY" ? "項" : "位"}`));
+          sec.appendChild(title);
+
+          const listEl = document.createElement("div");
+          listEl.className = "day-modal-items";
+
+          items.forEach((ev) => {
+            const row = document.createElement("div");
+            row.className = `day-modal-row border-cat-${ev.category}`;
+            row.addEventListener("click", () => openEventModal(ev));
+
+            const name = document.createElement("strong");
+            name.style.fontSize = "0.91rem";
+            name.style.color = "#f8fafc";
+            name.textContent = ev.name;
+
+            const tag = document.createElement("span");
+            tag.style.fontSize = "0.78rem";
+            tag.style.color = "var(--text-muted)";
+            tag.style.whiteSpace = "nowrap";
+            if (!isTraveler(ev)) {
+              tag.textContent = ev.start === ev.end ? "當日活動" : `${formatShortDate(ev.start)}~${formatShortDate(ev.end)}`;
+            } else if (ev.start === ymd && ev.end === ymd) {
+              tag.textContent = "當日往返";
+            } else if (ev.start === ymd) {
+              tag.textContent = `🛬 當日抵達（~${formatShortDate(ev.end)}）`;
+              tag.style.color = "#7dd3fc";
+            } else if (ev.end === ymd) {
+              tag.textContent = `🛫 當日離開（${formatShortDate(ev.start)}~）`;
+              tag.style.color = "#fda4af";
+            } else {
+              tag.textContent = `${formatShortDate(ev.start)} ~ ${formatShortDate(ev.end)}`;
+            }
+
+            row.appendChild(name);
+            row.appendChild(tag);
+            listEl.appendChild(row);
+          });
+
+          sec.appendChild(listEl);
+          modalBody.appendChild(sec);
+        });
+
+        openModal();
+      }
+
+      function openModal() {
+        modalBackdrop.classList.add("show");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("show");
+        document.body.style.overflow = "";
+      }
+
+      function applyTravelerToMatcher(ev) {
+        state.matcherSelfId = ev.id;
+        state.myArrival = ev.start;
+        state.myDeparture = ev.end;
+        selfSelect.value = ev.id;
+        myArrivalInput.value = state.myArrival;
+        myDepartureInput.value = state.myDeparture;
+
+        // 展開配對器並捲動過去
+        setMatcherOpen(true);
+        renderAll();
+        matcherToggleHeader.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function setMatcherOpen(open) {
+        state.matcherOpen = open;
+        matcherBody.classList.toggle("collapsed", !open);
+        matcherToggleHeader.setAttribute("aria-expanded", String(open));
+        matcherCollapseBtn.textContent = open ? "收合 ▲" : "展開 ▼";
+      }
+
+      // =========================================================================
+      // Master Render & Sync UI
+      // =========================================================================
+      function syncCategoryChipsUI() {
+        catChips.forEach((chip) => {
+          const on = state.selectedCats.has(chip.dataset.cat);
+          chip.classList.toggle("active", on);
+          chip.setAttribute("aria-pressed", String(on));
+        });
+      }
+
+      function syncViewTabUI() {
+        viewTabs.forEach((tab) => {
+          const active = tab.dataset.view === state.currentView;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        calendarView.style.display = state.currentView === "calendar" ? "block" : "none";
+        timelineView.style.display = state.currentView === "timeline" ? "block" : "none";
+        listView.style.display = state.currentView === "list" ? "block" : "none";
+      }
+
+      function renderAll() {
+        syncCategoryChipsUI();
+        renderKpisAndCounts();
+        renderMatcher();
+
+        const filtered = getFilteredEvents();
+        renderMonthNav(filtered);
+
+        if (state.currentView === "calendar") {
+          renderCalendarView(filtered);
+        } else if (state.currentView === "timeline") {
+          renderTimelineView(filtered);
+        } else {
+          renderListView(filtered);
+        }
+      }
+
+      // =========================================================================
+      // Event Listeners
+      // =========================================================================
+      togglePwdBtn.addEventListener("click", () => {
+        const isPwd = passcodeInput.type === "password";
+        passcodeInput.type = isPwd ? "text" : "password";
+        togglePwdBtn.textContent = isPwd ? "隱藏" : "顯示";
+      });
+
+      authForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!GAS_API_URL) {
+          showBanner(
+            authBanner,
+            "warn",
+            "尚未在程式碼設定 GAS_API_URL。請先依 gas/README.md 部署 Google Apps Script，或直接點右側「👀 使用示範資料預覽」體驗介面！"
+          );
+          return;
+        }
+        const pwd = passcodeInput.value;
+        if (!pwd) {
+          showBanner(authBanner, "warn", "請輸入群組通關密碼。");
+          passcodeInput.focus();
+          return;
+        }
+        await handleUnlock(pwd, false);
+      });
+
+      demoPreviewBtn.addEventListener("click", () => {
+        applyPayload(buildDemoPayload(), "", true);
+      });
+
+      refreshBtn.addEventListener("click", async () => {
+        if (state.isDemo || !GAS_API_URL) return;
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = "更新中…";
+        try {
+          const data = await fetchCalendarFromGas(state.activePasscode, true);
+          if (data.ok) {
+            applyPayload(data, state.activePasscode, false);
+          } else if (data.code === "INVALID_PASSCODE") {
+            lockApp();
+            showBanner(authBanner, "danger", "密碼已變更或失效，請重新輸入群組通關密碼。");
+          } else {
+            showBanner(globalBanner, "danger", data.message || "重新整理失敗。");
+          }
+        } catch (err) {
+          showBanner(globalBanner, "danger", err && err.message ? err.message : "重新整理失敗。");
+        } finally {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = "🔄 重新整理";
+        }
+      });
+
+      lockBtn.addEventListener("click", lockApp);
+
+      // KPI Clicks
+      const toggleOnIsland = () => {
+        state.onlyOnIsland = !state.onlyOnIsland;
+        if (state.onlyOnIsland) {
+          // 確保至少有勾選 A~D 群
+          ["A", "B", "C", "D", "OTHER"].forEach((g) => state.selectedCats.add(g));
+        }
+        renderAll();
+      };
+      kpiOnIsland.addEventListener("click", toggleOnIsland);
+      kpiOnIsland.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleOnIsland();
+        }
+      });
+
+      const openNext30Timeline = () => {
+        state.currentView = "timeline";
+        state.tlRangeMode = "rolling30";
+        state.onlyOnIsland = false;
+        syncViewTabUI();
+        renderAll();
+      };
+      kpiNext30.addEventListener("click", openNext30Timeline);
+      kpiNext30.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNext30Timeline();
+        }
+      });
+
+      const openNextActModal = () => {
+        const id = kpiNextAct.dataset.actId;
+        if (!id) return;
+        const ev = state.allEvents.find((x) => x.id === id);
+        if (ev) openEventModal(ev);
+      };
+      kpiNextAct.addEventListener("click", openNextActModal);
+      kpiNextAct.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNextActModal();
+        }
+      });
+
+      // Companion Matcher Listeners
+      matcherToggleHeader.addEventListener("click", () => setMatcherOpen(!state.matcherOpen));
+      matcherToggleHeader.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setMatcherOpen(!state.matcherOpen);
+        }
+      });
+
+      selfSelect.addEventListener("change", () => {
+        const id = selfSelect.value;
+        state.matcherSelfId = id;
+        if (id) {
+          const ev = state.allEvents.find((x) => x.id === id);
+          if (ev) {
+            state.myArrival = ev.start;
+            state.myDeparture = ev.end;
+            myArrivalInput.value = ev.start;
+            myDepartureInput.value = ev.end;
+          }
+        }
+        renderAll();
+      });
+
+      myArrivalInput.addEventListener("change", () => {
+        state.matcherSelfId = "";
+        selfSelect.value = "";
+        state.myArrival = myArrivalInput.value;
+        if (state.myArrival && state.myDeparture && state.myDeparture < state.myArrival) {
+          state.myDeparture = state.myArrival;
+          myDepartureInput.value = state.myDeparture;
+        }
+        renderAll();
+      });
+
+      myDepartureInput.addEventListener("change", () => {
+        state.matcherSelfId = "";
+        selfSelect.value = "";
+        state.myDeparture = myDepartureInput.value;
+        renderAll();
+      });
+
+      clearMatcherBtn.addEventListener("click", () => {
+        state.matcherSelfId = "";
+        state.myArrival = "";
+        state.myDeparture = "";
+        selfSelect.value = "";
+        myArrivalInput.value = "";
+        myDepartureInput.value = "";
+        renderAll();
+      });
+
+      tolPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.toleranceDays = Number(pill.dataset.tol);
+          tolPills.forEach((p) => p.classList.toggle("active", p === pill));
+          renderMatcher();
+        });
+      });
+
+      matcherAllGroupsCheck.addEventListener("change", () => {
+        state.matcherAllGroups = matcherAllGroupsCheck.checked;
+        renderMatcher();
+      });
+
+      matcherTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.matcherTab = tab.dataset.mtab;
+          renderMatcher();
+        });
+      });
+
+      copyMatchBtn.addEventListener("click", copyCurrentMatches);
+
+      // Category Chips & Presets
+      catChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const cat = chip.dataset.cat;
+          if (state.selectedCats.has(cat)) {
+            state.selectedCats.delete(cat);
+          } else {
+            state.selectedCats.add(cat);
+          }
+          renderAll();
+        });
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const preset = btn.dataset.preset;
+          if (preset === "all") {
+            state.selectedCats = new Set(["ACTIVITY", "A", "B", "C", "D", "OTHER"]);
+            state.onlyOnIsland = false;
+          } else if (preset === "activity") {
+            state.selectedCats = new Set(["ACTIVITY"]);
+            state.onlyOnIsland = false;
+          } else if (preset === "groups") {
+            state.selectedCats = new Set(["A", "B", "C", "D", "OTHER"]);
+          } else if (preset === "clear") {
+            state.selectedCats = new Set();
+            state.onlyOnIsland = false;
+          }
+          renderAll();
+        });
+      });
+
+      onlyOnIslandBtn.addEventListener("click", toggleOnIsland);
+
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value;
+        searchClearBtn.classList.toggle("show", Boolean(state.searchQuery));
+        renderAll();
+      });
+
+      searchClearBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        searchClearBtn.classList.remove("show");
+        renderAll();
+      });
+
+      // View Tabs
+      viewTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.currentView = tab.dataset.view;
+          syncViewTabUI();
+          renderAll();
+        });
+      });
+
+      // Month Navigation
+      prevMonthBtn.addEventListener("click", () => {
+        if (state.viewMonth <= state.minMonth) return;
+        state.viewMonth = addMonthsYm(state.viewMonth, -1);
+        renderAll();
+      });
+
+      nextMonthBtn.addEventListener("click", () => {
+        const maxMonth = addMonthsYm(state.minMonth, 24);
+        if (state.viewMonth >= maxMonth) return;
+        state.viewMonth = addMonthsYm(state.viewMonth, 1);
+        renderAll();
+      });
+
+      jumpTodayMonthBtn.addEventListener("click", () => {
+        state.viewMonth = state.minMonth;
+        if (state.currentView === "timeline") {
+          state.tlRangeMode = "month";
+        }
+        renderAll();
+      });
+
+      expandLanesBtn.addEventListener("click", () => {
+        state.expandAllLanes = !state.expandAllLanes;
+        renderAll();
+      });
+
+      tlRangeMonthBtn.addEventListener("click", () => {
+        state.tlRangeMode = "month";
+        renderAll();
+      });
+
+      tlRange30Btn.addEventListener("click", () => {
+        state.tlRangeMode = "rolling30";
+        renderAll();
+      });
+
+      tlSortSelect.addEventListener("change", () => {
+        state.tlSortBy = tlSortSelect.value;
+        renderAll();
+      });
+
+      // Modal close handlers
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("show")) {
+          closeModal();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        if (!appShell.classList.contains("show")) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.currentView === "calendar" || state.currentView === "timeline") {
+            renderAll();
+          }
+        }, 180);
+      });
+
+      // =========================================================================
+      // Initialization
+      // =========================================================================
+      async function init() {
+        updateIcelandClock();
+        setInterval(updateIcelandClock, 30000);
+
+        if (!GAS_API_URL) {
+          demoPreviewBtn.style.display = "inline-flex";
+          showBanner(
+            authBanner,
+            "info",
+            "尚未設定 GAS_API_URL：你可以先點「👀 使用示範資料預覽」體驗完整功能與介面，部署完 gas/calendar_api.gs 後再把 /exec 網址貼入即可正式上線。"
+          );
+          return;
+        }
+
+        // 若同分頁已在 line_join_tracker.html 輸入過群組密碼，自動帶入嘗試無縫解鎖
+        const savedPwd = sessionStorage.getItem(SESSION_PWD_KEY);
+        if (savedPwd) {
+          passcodeInput.value = savedPwd;
+          await handleUnlock(savedPwd, true);
+          return;
+        }
+
+        // 輕量探測後端是否設為公開模式（PUBLIC_NO_PASSWORD），若是則自動進入
+        try {
+          const probe = await fetch(GAS_API_URL, {
+            method: "GET",
+            redirect: "follow",
+            credentials: "omit",
+          });
+          if (probe.ok) {
+            const info = await probe.json();
+            if (info && info.ok && info.configured && info.authRequired === false) {
+              state.authRequired = false;
+              await handleUnlock("", true);
+            }
+          }
+        } catch (_ignore) {
+          // 網路探測失敗不阻擋手動輸入密碼
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+
+</html>
