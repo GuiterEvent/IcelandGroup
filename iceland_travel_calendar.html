@@ -2255,18 +2255,18 @@
 
       <!-- 2. Companion Matcher Card -->
       <section class="card matcher-card" aria-label="找同梯冰友">
-        <div id="matcherToggleHeader" class="matcher-header" role="button" tabindex="0" aria-expanded="true">
+        <div id="matcherToggleHeader" class="matcher-header" role="button" tabindex="0" aria-expanded="false">
           <div class="matcher-title-wrap">
             <h2 class="matcher-title">🤝 找同梯冰友</h2>
             <span id="matcherActiveBadge" class="diff-badge diff-exact" style="display:none;">已啟用配對</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="matcher-hint">輸入行程日期或點選自己，馬上找島上冰友</span>
-            <span id="matcherCollapseBtn" class="btn btn-sm" aria-hidden="true">收合 ▲</span>
+            <span id="matcherCollapseBtn" class="btn btn-sm" aria-hidden="true">展開 ▼</span>
           </div>
         </div>
 
-        <div id="matcherBody" class="matcher-body">
+        <div id="matcherBody" class="matcher-body collapsed">
           <div class="matcher-form-grid">
             <div class="matcher-field">
               <label for="selfSelect">快速帶入已登記的自己（選填）</label>
@@ -2323,7 +2323,6 @@
                   🎉 期間冰島活動 <span id="mtabActCnt" class="tab-count">0</span>
                 </button>
               </div>
-              <button type="button" id="copyMatchBtn" class="btn btn-sm">📋 複製目前名單</button>
             </div>
 
             <div id="matcherList" class="matcher-list"></div>
@@ -2607,7 +2606,7 @@
         tlSortBy: "start",    // "start" | "group"
 
         // Companion Matcher
-        matcherOpen: true,
+        matcherOpen: false,
         matcherSelfId: "",
         myArrival: "",
         myDeparture: "",
@@ -2668,7 +2667,6 @@
       const mtabDepartureCnt = document.getElementById("mtabDepartureCnt");
       const mtabOverlapCnt = document.getElementById("mtabOverlapCnt");
       const mtabActCnt = document.getElementById("mtabActCnt");
-      const copyMatchBtn = document.getElementById("copyMatchBtn");
       const matcherList = document.getElementById("matcherList");
 
       const catChips = Array.from(document.querySelectorAll(".cat-chip"));
@@ -3394,53 +3392,6 @@
         }
 
         return card;
-      }
-
-      async function copyCurrentMatches() {
-        const { arrivalMatches, departureMatches, overlapMatches, activityMatches } = computeMatches();
-        const lines = [];
-        if (state.matcherTab === "arrival") {
-          lines.push(`【冰島研究社｜${formatSlashDate(state.myArrival)} ±${state.toleranceDays}天 相近抵達名單】`);
-          arrivalMatches.forEach(({ ev, diff }) => {
-            const tag = diff === 0 ? "同天抵達" : diff < 0 ? `早${Math.abs(diff)}天` : `晚${diff}天`;
-            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜${formatShortDate(ev.start)}~${formatShortDate(ev.end)}（${tag}）`);
-          });
-        } else if (state.matcherTab === "departure") {
-          lines.push(`【冰島研究社｜${formatSlashDate(state.myDeparture)} ±${state.toleranceDays}天 相近離開名單】`);
-          departureMatches.forEach(({ ev, diff }) => {
-            const tag = diff === 0 ? "同天離開" : diff < 0 ? `早${Math.abs(diff)}天` : `晚${diff}天`;
-            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜${formatShortDate(ev.start)}~${formatShortDate(ev.end)}（${tag}）`);
-          });
-        } else if (state.matcherTab === "overlap") {
-          lines.push(`【冰島研究社｜${formatShortDate(state.myArrival)}~${formatShortDate(state.myDeparture)} 行程重疊名單】`);
-          overlapMatches.forEach(({ ev, ovStart, ovEnd, overlapDays }) => {
-            lines.push(`- [${CAT_META[ev.category].label}] ${ev.name}｜重疊${overlapDays}天（${formatShortDate(ovStart)}~${formatShortDate(ovEnd)}）`);
-          });
-        } else {
-          lines.push(`【冰島期間活動名單】`);
-          activityMatches.forEach(({ ev }) => {
-            lines.push(`- ${ev.name}｜${formatSlashDate(ev.start)}${ev.end !== ev.start ? "~" + formatSlashDate(ev.end) : ""}`);
-          });
-        }
-
-        const text = lines.join("\n");
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch (_e) {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        const orig = copyMatchBtn.textContent;
-        copyMatchBtn.textContent = "✓ 已複製名單";
-        setTimeout(() => {
-          copyMatchBtn.textContent = orig;
-        }, 1800);
       }
 
       // =========================================================================
@@ -4603,8 +4554,6 @@
           renderMatcher();
         });
       });
-
-      copyMatchBtn.addEventListener("click", copyCurrentMatches);
 
       // Category Chips & Presets
       catChips.forEach((chip) => {
