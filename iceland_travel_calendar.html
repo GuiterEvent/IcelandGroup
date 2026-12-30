@@ -2177,7 +2177,6 @@
         <span id="syncInfoPill" class="header-meta-pill" style="display:none;"></span>
         <span id="headerActionGroup" class="header-actions" style="display:none;">
           <button type="button" id="refreshBtn" class="btn btn-sm" title="向伺服器重新抓取最新日曆">🔄 重新整理</button>
-          <button type="button" id="lockBtn" class="btn btn-sm" title="鎖定並清除本分頁暫存密碼">🔒 鎖定</button>
         </span>
       </div>
     </header>
@@ -2191,7 +2190,7 @@
     <section id="authSection" class="card auth-card">
       <h2 class="auth-title">🔐 群組專屬驗證</h2>
       <p class="auth-desc">
-        請輸入冰島研究社 LINE 群組公告密碼，即可查看目前在島上與即將出發的冰友行程、冰島節慶活動，並快速找到同梯抵達／離開的旅伴。
+        請輸入冰島研究社 LINE 群組公告密碼，即可查看目前在島上與即將出發的冰友行程、冰島節慶活動，並快速找到同梯抵達／離開的冰友。
       </p>
 
       <div id="authBanner" class="banner" role="alert"></div>
@@ -2255,14 +2254,14 @@
       </section>
 
       <!-- 2. Companion Matcher Card -->
-      <section class="card matcher-card" aria-label="找同梯旅伴">
+      <section class="card matcher-card" aria-label="找同梯冰友">
         <div id="matcherToggleHeader" class="matcher-header" role="button" tabindex="0" aria-expanded="true">
           <div class="matcher-title-wrap">
-            <h2 class="matcher-title">🤝 找同梯旅伴（同時抵達／同時離開／行程重疊）</h2>
+            <h2 class="matcher-title">🤝 找同梯冰友</h2>
             <span id="matcherActiveBadge" class="diff-badge diff-exact" style="display:none;">已啟用配對</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="matcher-hint">輸入行程日期或點選自己，馬上找機場共乘與島上夥伴</span>
+            <span class="matcher-hint">輸入行程日期或點選自己，馬上找島上冰友</span>
             <span id="matcherCollapseBtn" class="btn btn-sm" aria-hidden="true">收合 ▲</span>
           </div>
         </div>
@@ -2374,9 +2373,10 @@
           </div>
 
           <div class="view-tabs" role="tablist" aria-label="切換檢視模式">
-            <button type="button" class="view-tab active" data-view="calendar" role="tab" aria-selected="true">📅
+            <button type="button" class="view-tab" data-view="calendar" role="tab" aria-selected="false">📅
               月曆時間條</button>
-            <button type="button" class="view-tab" data-view="timeline" role="tab" aria-selected="false">📏 時間軸</button>
+            <button type="button" class="view-tab active" data-view="timeline" role="tab" aria-selected="true">📏
+              時間軸</button>
             <button type="button" class="view-tab" data-view="list" role="tab" aria-selected="false">📋 清單卡片</button>
           </div>
         </div>
@@ -2413,7 +2413,7 @@
         </div>
 
         <!-- View 1: Calendar -->
-        <div id="calendarView">
+        <div id="calendarView" style="display:none;">
           <div class="calendar-wrap">
             <div class="cal-weekdays" aria-hidden="true">
               <div class="cal-weekday weekend">日</div>
@@ -2427,13 +2427,13 @@
             <div id="calendarGrid"></div>
           </div>
           <div class="cal-footer-bar">
-            <span>💡 點擊任一時間條可看詳情或一鍵找同梯旅伴；點擊日期數字可看當日完整在島名單。</span>
+            <span>💡 點擊任一時間條可看詳情或一鍵找同梯冰友；點擊日期數字可看當日完整在島名單。</span>
             <span>🔒 僅開放查閱冰島當月與未來，已離開冰友已隱藏。</span>
           </div>
         </div>
 
         <!-- View 2: Timeline (Gantt) -->
-        <div id="timelineView" style="display:none;">
+        <div id="timelineView">
           <div id="timelineContainer" class="timeline-scroll"></div>
           <div class="cal-footer-bar">
             <span>📊 上方藍色柱狀為「當日在島總人數」熱度；左右滑動可查看完整時間條。</span>
@@ -2601,7 +2601,7 @@
         searchQuery: "",
 
         // View
-        currentView: window.innerWidth <= 640 ? "list" : "calendar",
+        currentView: "timeline",
         expandAllLanes: false,
         tlRangeMode: "month", // "month" | "rolling30"
         tlSortBy: "start",    // "start" | "group"
@@ -2626,7 +2626,6 @@
       const syncInfoPill = document.getElementById("syncInfoPill");
       const headerActionGroup = document.getElementById("headerActionGroup");
       const refreshBtn = document.getElementById("refreshBtn");
-      const lockBtn = document.getElementById("lockBtn");
       const globalBanner = document.getElementById("globalBanner");
 
       const authSection = document.getElementById("authSection");
@@ -2779,21 +2778,21 @@
           { id: "demo_04", category: "B", name: "示範冰友・南岸自駕", start: addDaysYmd(t, 0), end: addDaysYmd(t, 10) },
 
           // 近期出發（互相有同天抵達、±1~2 天抵達、同天離開、高度重疊）
-          { id: "demo_05", category: "C", name: "示範旅伴・小海鸚", start: addDaysYmd(t, 5), end: addDaysYmd(t, 16) },
-          { id: "demo_06", category: "B", name: "示範旅伴・藍湖泡湯", start: addDaysYmd(t, 5), end: addDaysYmd(t, 18) },
-          { id: "demo_07", category: "D", name: "示範旅伴・環島逆時針", start: addDaysYmd(t, 6), end: addDaysYmd(t, 16) },
-          { id: "demo_08", category: "A", name: "示範旅伴・黑沙灘攝影", start: addDaysYmd(t, 7), end: addDaysYmd(t, 19) },
-          { id: "demo_09", category: "C", name: "示範旅伴・斯奈山半島", start: addDaysYmd(t, 12), end: addDaysYmd(t, 24) },
-          { id: "demo_10", category: "D", name: "示範旅伴・米湖追極光", start: addDaysYmd(t, 15), end: addDaysYmd(t, 26) },
-          { id: "demo_11", category: "A", name: "示範旅伴・黃金圈慢遊", start: addDaysYmd(t, 16), end: addDaysYmd(t, 26) },
+          { id: "demo_05", category: "C", name: "示範冰友・小海鸚", start: addDaysYmd(t, 5), end: addDaysYmd(t, 16) },
+          { id: "demo_06", category: "B", name: "示範冰友・藍湖泡湯", start: addDaysYmd(t, 5), end: addDaysYmd(t, 18) },
+          { id: "demo_07", category: "D", name: "示範冰友・環島逆時針", start: addDaysYmd(t, 6), end: addDaysYmd(t, 16) },
+          { id: "demo_08", category: "A", name: "示範冰友・黑沙灘攝影", start: addDaysYmd(t, 7), end: addDaysYmd(t, 19) },
+          { id: "demo_09", category: "C", name: "示範冰友・斯奈山半島", start: addDaysYmd(t, 12), end: addDaysYmd(t, 24) },
+          { id: "demo_10", category: "D", name: "示範冰友・米湖追極光", start: addDaysYmd(t, 15), end: addDaysYmd(t, 26) },
+          { id: "demo_11", category: "A", name: "示範冰友・黃金圈慢遊", start: addDaysYmd(t, 16), end: addDaysYmd(t, 26) },
 
           // 下個月與再下個月
-          { id: "demo_12", category: "B", name: "示範旅伴・冰洞探險", start: addDaysYmd(t, 33), end: addDaysYmd(t, 45) },
-          { id: "demo_13", category: "C", name: "示範旅伴・鑽石沙灘", start: addDaysYmd(t, 34), end: addDaysYmd(t, 45) },
-          { id: "demo_14", category: "A", name: "示範旅伴・瀑布收集者", start: addDaysYmd(t, 35), end: addDaysYmd(t, 48) },
-          { id: "demo_15", category: "D", name: "示範旅伴・西峽灣旅人", start: addDaysYmd(t, 58), end: addDaysYmd(t, 72) },
-          { id: "demo_16", category: "A", name: "示範旅伴・雷市散步", start: addDaysYmd(t, 58), end: addDaysYmd(t, 68) },
-          { id: "demo_17", category: "B", name: "示範旅伴・教會山日出", start: addDaysYmd(t, 60), end: addDaysYmd(t, 72) },
+          { id: "demo_12", category: "B", name: "示範冰友・冰洞探險", start: addDaysYmd(t, 33), end: addDaysYmd(t, 45) },
+          { id: "demo_13", category: "C", name: "示範冰友・鑽石沙灘", start: addDaysYmd(t, 34), end: addDaysYmd(t, 45) },
+          { id: "demo_14", category: "A", name: "示範冰友・瀑布收集者", start: addDaysYmd(t, 35), end: addDaysYmd(t, 48) },
+          { id: "demo_15", category: "D", name: "示範冰友・西峽灣旅人", start: addDaysYmd(t, 58), end: addDaysYmd(t, 72) },
+          { id: "demo_16", category: "A", name: "示範冰友・雷市散步", start: addDaysYmd(t, 58), end: addDaysYmd(t, 68) },
+          { id: "demo_17", category: "B", name: "示範冰友・教會山日出", start: addDaysYmd(t, 60), end: addDaysYmd(t, 72) },
 
           // 示範活動
           {
@@ -2912,7 +2911,6 @@
         syncInfoPill.style.display = "inline-flex";
         if (state.isDemo) {
           syncInfoPill.textContent = "🧪 示範資料模式";
-          lockBtn.textContent = "↩ 返回登入畫面";
           refreshBtn.style.display = "none";
           showBanner(
             globalBanner,
@@ -2920,9 +2918,7 @@
             "目前為示範預覽模式（GAS_API_URL 尚未設定），顯示的為虛擬範例行程。部署完成 gas/calendar_api.gs 並填入網址後，即自動切換為正式群組即時資料。"
           );
         } else {
-          syncInfoPill.textContent = `🔄 同步：${state.generatedAt}${state.fromCache ? "（快取）" : ""}`;
-          lockBtn.style.display = state.authRequired ? "inline-flex" : "none";
-          lockBtn.textContent = "🔒 鎖定";
+          syncInfoPill.textContent = `🔄 資訊同步時間：${state.generatedAt}${state.fromCache ? "（快取）" : ""}`;
           refreshBtn.style.display = "inline-flex";
           hideBanner(globalBanner);
         }
@@ -3269,7 +3265,7 @@
 
         if (state.matcherTab === "arrival") {
           if (!state.myArrival) {
-            renderEmpty("請先填寫「我的抵達冰島日」", "填寫抵達日後，即可尋找同天或相近日期抵達冰島的旅伴。");
+            renderEmpty("請先填寫「我的抵達冰島日」", "填寫抵達日後，即可尋找同天或相近日期抵達冰島的冰友。");
             return;
           }
           if (arrivalMatches.length === 0) {
@@ -3297,7 +3293,7 @@
           });
         } else if (state.matcherTab === "departure") {
           if (!state.myDeparture) {
-            renderEmpty("請先填寫「我的離開冰島日」", "填寫離開日後，即可尋找同天或相近日期離開的旅伴（方便機場共乘或交接物資）。");
+            renderEmpty("請先填寫「我的離開冰島日」", "填寫離開日後，即可尋找同天或相近日期離開的冰友。");
             return;
           }
           if (departureMatches.length === 0) {
@@ -4125,7 +4121,7 @@
             const matchBtn = document.createElement("button");
             matchBtn.type = "button";
             matchBtn.className = "btn btn-sm";
-            matchBtn.textContent = "🤝 找同梯旅伴";
+            matchBtn.textContent = "🤝 找同梯冰友";
             matchBtn.addEventListener("click", () => applyTravelerToMatcher(ev));
             actions.appendChild(matchBtn);
           }
@@ -4233,7 +4229,7 @@
           findBtn.type = "button";
           findBtn.className = "btn btn-primary";
           findBtn.style.flex = "1";
-          findBtn.textContent = "🤝 帶入配對器，找與他同梯的旅伴";
+          findBtn.textContent = "🤝 帶入配對器，找與他同梯的冰友";
           findBtn.addEventListener("click", () => {
             closeModal();
             applyTravelerToMatcher(ev);
@@ -4489,8 +4485,6 @@
           refreshBtn.textContent = "🔄 重新整理";
         }
       });
-
-      lockBtn.addEventListener("click", lockApp);
 
       // KPI Clicks
       const toggleOnIsland = () => {
