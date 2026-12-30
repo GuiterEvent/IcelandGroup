@@ -2261,7 +2261,7 @@
             <span id="matcherActiveBadge" class="diff-badge diff-exact" style="display:none;">已啟用配對</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
-            <span class="matcher-hint">輸入行程日期或點選自己，馬上找島上冰友</span>
+            <span class="matcher-hint">輸入行程日期或點選自己，馬上找同梯冰友</span>
             <span id="matcherCollapseBtn" class="btn btn-sm" aria-hidden="true">展開 ▼</span>
           </div>
         </div>
@@ -2397,9 +2397,10 @@
               <button type="button" id="expandLanesBtn" class="btn btn-sm">展開當週全部列</button>
             </div>
 
-            <div id="timelineExtraControls" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button type="button" id="tlRangeMonthBtn" class="btn btn-sm btn-primary">當月區間</button>
-              <button type="button" id="tlRange30Btn" class="btn btn-sm">今起 30 天</button>
+            <div id="timelineExtraControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="tlRangeMonthBtn" class="btn btn-sm">當月區間</button>
+              <button type="button" id="tlRange30Btn" class="btn btn-sm btn-primary">今起 30 天</button>
+              <button type="button" id="tlRange60Btn" class="btn btn-sm">今起 60 天</button>
               <select id="tlSortSelect" class="select-input" style="width:auto;padding:5px 9px;font-size:0.8rem;">
                 <option value="start">依抵達日排序</option>
                 <option value="group">依群組分組 (A→D)</option>
@@ -2602,7 +2603,7 @@
         // View
         currentView: "timeline",
         expandAllLanes: false,
-        tlRangeMode: "month", // "month" | "rolling30"
+        tlRangeMode: "rolling30", // "month" | "rolling30" | "rolling60"
         tlSortBy: "start",    // "start" | "group"
 
         // Companion Matcher
@@ -2686,6 +2687,7 @@
       const timelineExtraControls = document.getElementById("timelineExtraControls");
       const tlRangeMonthBtn = document.getElementById("tlRangeMonthBtn");
       const tlRange30Btn = document.getElementById("tlRange30Btn");
+      const tlRange60Btn = document.getElementById("tlRange60Btn");
       const tlSortSelect = document.getElementById("tlSortSelect");
       const monthQuickStrip = document.getElementById("monthQuickStrip");
 
@@ -3405,10 +3407,13 @@
         calendarExtraControls.style.display = state.currentView === "calendar" ? "flex" : "none";
         timelineExtraControls.style.display = state.currentView === "timeline" ? "flex" : "none";
 
-        const isRolling30 = state.currentView === "timeline" && state.tlRangeMode === "rolling30";
-        if (isRolling30) {
-          const end30 = addDaysYmd(state.todayIceland, 29);
-          currentMonthLabel.textContent = `${formatShortDate(state.todayIceland)} ~ ${formatShortDate(end30)}`;
+        const isRolling =
+          state.currentView === "timeline" &&
+          (state.tlRangeMode === "rolling30" || state.tlRangeMode === "rolling60");
+        if (isRolling) {
+          const rollingDays = state.tlRangeMode === "rolling60" ? 60 : 30;
+          const endRolling = addDaysYmd(state.todayIceland, rollingDays - 1);
+          currentMonthLabel.textContent = `${formatShortDate(state.todayIceland)} ~ ${formatShortDate(endRolling)}`;
           prevMonthBtn.disabled = true;
           nextMonthBtn.disabled = true;
         } else {
@@ -3420,10 +3425,9 @@
           nextMonthBtn.disabled = state.viewMonth >= maxMonth;
         }
 
-        // 建立未來 15 個月快速跳轉膠囊（僅顯示本月起，有資料或前 6 個月）
+        // 建立未來月份快速跳轉膠囊（僅顯示本月起，有資料或前 6 個月；點擊可直接切至該月）
         monthQuickStrip.innerHTML = "";
-        monthQuickStrip.style.display = isRolling30 ? "none" : "flex";
-        if (isRolling30) return;
+        monthQuickStrip.style.display = "flex";
 
         const maxMonth = addMonthsYm(state.minMonth, 18);
         let cursor = state.minMonth;
@@ -3443,7 +3447,7 @@
           if (diffIdx < 6 || countInMonth > 0 || cursor === state.viewMonth) {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = `month-pill${cursor === state.viewMonth ? " active" : ""}`;
+            btn.className = `month-pill${!isRolling && cursor === state.viewMonth ? " active" : ""}`;
             const labelText = document.createTextNode(`${y}/${String(m).padStart(2, "0")}`);
             btn.appendChild(labelText);
 
@@ -3457,6 +3461,9 @@
             const targetYm = cursor;
             btn.addEventListener("click", () => {
               state.viewMonth = targetYm;
+              if (state.currentView === "timeline") {
+                state.tlRangeMode = "month";
+              }
               renderAll();
             });
             monthQuickStrip.appendChild(btn);
@@ -3679,6 +3686,7 @@
         timelineContainer.innerHTML = "";
         tlRangeMonthBtn.classList.toggle("btn-primary", state.tlRangeMode === "month");
         tlRange30Btn.classList.toggle("btn-primary", state.tlRangeMode === "rolling30");
+        tlRange60Btn.classList.toggle("btn-primary", state.tlRangeMode === "rolling60");
         tlSortSelect.value = state.tlSortBy;
 
         let winStart;
@@ -3686,6 +3694,9 @@
         if (state.tlRangeMode === "rolling30") {
           winStart = state.todayIceland;
           winEnd = addDaysYmd(state.todayIceland, 29);
+        } else if (state.tlRangeMode === "rolling60") {
+          winStart = state.todayIceland;
+          winEnd = addDaysYmd(state.todayIceland, 59);
         } else {
           const [y, m] = state.viewMonth.split("-").map(Number);
           winStart = `${state.viewMonth}-01`;
@@ -4645,6 +4656,11 @@
 
       tlRange30Btn.addEventListener("click", () => {
         state.tlRangeMode = "rolling30";
+        renderAll();
+      });
+
+      tlRange60Btn.addEventListener("click", () => {
+        state.tlRangeMode = "rolling60";
         renderAll();
       });
 
