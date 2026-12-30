@@ -1824,6 +1824,18 @@
       margin-bottom: 6px;
     }
 
+    .empty-state-note {
+      margin: 14px auto 0;
+      max-width: 560px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed;
@@ -2599,6 +2611,7 @@
         selectedCats: new Set(["ACTIVITY", "A", "B", "C", "D", "OTHER"]),
         onlyOnIsland: false,
         searchQuery: "",
+        searchAutoFocus: false,
 
         // View
         currentView: "timeline",
@@ -3399,6 +3412,18 @@
       // =========================================================================
       // Render: Month Navigation & Quick Jump Strip
       // =========================================================================
+      function getSearchFocusedTimelineWindow(filteredEvents) {
+        if (!state.searchAutoFocus || !state.searchQuery.trim() || filteredEvents.length === 0) {
+          return null;
+        }
+        const earliestEv = filteredEvents[0];
+        const winStart = earliestEv.start >= state.todayIceland ? earliestEv.start : state.todayIceland;
+        const firstSpan = diffDaysYmd(winStart, earliestEv.end) + 1;
+        const days = Math.min(60, Math.max(30, firstSpan));
+        const winEnd = addDaysYmd(winStart, days - 1);
+        return { winStart, winEnd };
+      }
+
       function renderMonthNav(filteredEvents) {
         const showNav = state.currentView === "calendar" || state.currentView === "timeline";
         monthNavSection.style.display = showNav ? "block" : "none";
@@ -3407,10 +3432,16 @@
         calendarExtraControls.style.display = state.currentView === "calendar" ? "flex" : "none";
         timelineExtraControls.style.display = state.currentView === "timeline" ? "flex" : "none";
 
+        const searchWin = state.currentView === "timeline" ? getSearchFocusedTimelineWindow(filteredEvents) : null;
         const isRolling =
+          !searchWin &&
           state.currentView === "timeline" &&
           (state.tlRangeMode === "rolling30" || state.tlRangeMode === "rolling60");
-        if (isRolling) {
+        if (searchWin) {
+          currentMonthLabel.textContent = `🔍 ${formatShortDate(searchWin.winStart)} ~ ${formatShortDate(searchWin.winEnd)}`;
+          prevMonthBtn.disabled = true;
+          nextMonthBtn.disabled = true;
+        } else if (isRolling) {
           const rollingDays = state.tlRangeMode === "rolling60" ? 60 : 30;
           const endRolling = addDaysYmd(state.todayIceland, rollingDays - 1);
           currentMonthLabel.textContent = `${formatShortDate(state.todayIceland)} ~ ${formatShortDate(endRolling)}`;
@@ -3447,7 +3478,7 @@
           if (diffIdx < 6 || countInMonth > 0 || cursor === state.viewMonth) {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = `month-pill${!isRolling && cursor === state.viewMonth ? " active" : ""}`;
+            btn.className = `month-pill${!isRolling && !searchWin && cursor === state.viewMonth ? " active" : ""}`;
             const labelText = document.createTextNode(`${y}/${String(m).padStart(2, "0")}`);
             btn.appendChild(labelText);
 
@@ -3460,6 +3491,7 @@
 
             const targetYm = cursor;
             btn.addEventListener("click", () => {
+              state.searchAutoFocus = false;
               state.viewMonth = targetYm;
               if (state.currentView === "timeline") {
                 state.tlRangeMode = "month";
@@ -3684,14 +3716,18 @@
       // =========================================================================
       function renderTimelineView(filteredEvents) {
         timelineContainer.innerHTML = "";
-        tlRangeMonthBtn.classList.toggle("btn-primary", state.tlRangeMode === "month");
-        tlRange30Btn.classList.toggle("btn-primary", state.tlRangeMode === "rolling30");
-        tlRange60Btn.classList.toggle("btn-primary", state.tlRangeMode === "rolling60");
+        const searchWin = getSearchFocusedTimelineWindow(filteredEvents);
+        tlRangeMonthBtn.classList.toggle("btn-primary", !searchWin && state.tlRangeMode === "month");
+        tlRange30Btn.classList.toggle("btn-primary", !searchWin && state.tlRangeMode === "rolling30");
+        tlRange60Btn.classList.toggle("btn-primary", !searchWin && state.tlRangeMode === "rolling60");
         tlSortSelect.value = state.tlSortBy;
 
         let winStart;
         let winEnd;
-        if (state.tlRangeMode === "rolling30") {
+        if (searchWin) {
+          winStart = searchWin.winStart;
+          winEnd = searchWin.winEnd;
+        } else if (state.tlRangeMode === "rolling30") {
           winStart = state.todayIceland;
           winEnd = addDaysYmd(state.todayIceland, 29);
         } else if (state.tlRangeMode === "rolling60") {
@@ -3736,6 +3772,10 @@
           st.textContent = "此區間內沒有符合篩選條件的行程或活動";
           empty.appendChild(st);
           empty.appendChild(document.createTextNode("可點上方快捷月份跳至其他有行程的月份，或調整篩選條件。"));
+          const note = document.createElement("div");
+          note.className = "empty-state-note";
+          note.textContent = "📌 僅紀錄已經申請加入即時群的朋友，如果您還沒加入，記得跟管理員 Eric 申請加入；如果有加入了還是沒看到，也請直接回報 Eric。";
+          empty.appendChild(note);
           timelineContainer.appendChild(empty);
           timelineLegendNote.textContent = "";
           return;
@@ -3955,8 +3995,14 @@
         });
 
         timelineContainer.appendChild(wrapper);
-        timelineLegendNote.textContent =
-          state.myArrival || state.myDeparture ? "🔵 淡藍底色為你設定的同梯配對區間" : "";
+        const legendParts = [];
+        if (searchWin) {
+          legendParts.push(`🔍 已自動對焦至搜尋結果最早日期（${formatSlashDate(winStart)} 起）`);
+        }
+        if (state.myArrival || state.myDeparture) {
+          legendParts.push("🔵 淡藍底色為你設定的同梯配對區間");
+        }
+        timelineLegendNote.textContent = legendParts.join(" ｜ ");
       }
 
       // =========================================================================
@@ -3972,6 +4018,10 @@
           st.textContent = "目前沒有符合篩選條件的行程或活動";
           empty.appendChild(st);
           empty.appendChild(document.createTextNode("請試著勾選更多群組分類或清除關鍵字搜尋。"));
+          const note = document.createElement("div");
+          note.className = "empty-state-note";
+          note.textContent = "📌 僅紀錄已經申請加入即時群的朋友，如果您還沒加入，記得跟管理員 Eric 申請加入；如果有加入了還是沒看到，也請直接回報 Eric。";
+          empty.appendChild(note);
           listView.appendChild(empty);
           return;
         }
@@ -4383,6 +4433,19 @@
         renderMatcher();
 
         const filtered = getFilteredEvents();
+
+        // 月曆視圖搜尋時，若目前月份完全沒有符合的結果，自動跳到最早符合項目的月份
+        if (state.currentView === "calendar" && state.searchAutoFocus && state.searchQuery.trim() && filtered.length > 0) {
+          const [vy, vm] = state.viewMonth.split("-").map(Number);
+          const mStart = `${state.viewMonth}-01`;
+          const mEnd = `${state.viewMonth}-${String(daysInMonth(vy, vm)).padStart(2, "0")}`;
+          const hasInCurrentMonth = filtered.some((ev) => ev.start <= mEnd && ev.end >= mStart);
+          if (!hasInCurrentMonth) {
+            const targetYm = filtered[0].start.slice(0, 7);
+            state.viewMonth = targetYm >= state.minMonth ? targetYm : state.minMonth;
+          }
+        }
+
         renderMonthNav(filtered);
 
         if (state.currentView === "calendar") {
@@ -4602,12 +4665,14 @@
 
       searchInput.addEventListener("input", () => {
         state.searchQuery = searchInput.value;
+        state.searchAutoFocus = Boolean(state.searchQuery.trim());
         searchClearBtn.classList.toggle("show", Boolean(state.searchQuery));
         renderAll();
       });
 
       searchClearBtn.addEventListener("click", () => {
         state.searchQuery = "";
+        state.searchAutoFocus = false;
         searchInput.value = "";
         searchClearBtn.classList.remove("show");
         renderAll();
@@ -4625,6 +4690,7 @@
       // Month Navigation
       prevMonthBtn.addEventListener("click", () => {
         if (state.viewMonth <= state.minMonth) return;
+        state.searchAutoFocus = false;
         state.viewMonth = addMonthsYm(state.viewMonth, -1);
         renderAll();
       });
@@ -4632,11 +4698,13 @@
       nextMonthBtn.addEventListener("click", () => {
         const maxMonth = addMonthsYm(state.minMonth, 24);
         if (state.viewMonth >= maxMonth) return;
+        state.searchAutoFocus = false;
         state.viewMonth = addMonthsYm(state.viewMonth, 1);
         renderAll();
       });
 
       jumpTodayMonthBtn.addEventListener("click", () => {
+        state.searchAutoFocus = false;
         state.viewMonth = state.minMonth;
         if (state.currentView === "timeline") {
           state.tlRangeMode = "month";
@@ -4650,16 +4718,19 @@
       });
 
       tlRangeMonthBtn.addEventListener("click", () => {
+        state.searchAutoFocus = false;
         state.tlRangeMode = "month";
         renderAll();
       });
 
       tlRange30Btn.addEventListener("click", () => {
+        state.searchAutoFocus = false;
         state.tlRangeMode = "rolling30";
         renderAll();
       });
 
       tlRange60Btn.addEventListener("click", () => {
+        state.searchAutoFocus = false;
         state.tlRangeMode = "rolling60";
         renderAll();
       });
