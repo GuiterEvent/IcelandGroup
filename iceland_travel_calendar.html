@@ -2773,6 +2773,24 @@
         }, 1600);
       }
 
+      async function copyTravelersMentions(travelers, emptyMsg = "無可複製的冰友名單", silent = false) {
+        const seen = new Set();
+        const lines = [];
+        for (const ev of travelers) {
+          if (!isTraveler(ev)) continue;
+          const cleanName = ev.name.trim();
+          if (!cleanName || seen.has(cleanName)) continue;
+          seen.add(cleanName);
+          lines.push(`@${cleanName}`);
+        }
+        if (lines.length === 0) {
+          if (!silent) showSnackbar(emptyMsg);
+          return;
+        }
+        await copyTextToClipboard(lines.join("\n"));
+        if (!silent) showSnackbar(`已複製 ${lines.length} 位冰友`);
+      }
+
       // =========================================================================
       // Demo Data Generator (Used ONLY when GAS_API_URL is blank)
       // Strictly fictional placeholder names; anchored dynamically to todayIceland
@@ -4520,20 +4538,41 @@
         }
         renderAll();
       };
-      kpiOnIsland.addEventListener("click", toggleOnIsland);
+      const handleKpiOnIslandClick = () => {
+        toggleOnIsland();
+        if (state.onlyOnIsland) {
+          const onIslandList = state.allEvents
+            .filter(isOnIslandToday)
+            .sort((a, b) => {
+              const oa = CAT_META[a.category].order;
+              const ob = CAT_META[b.category].order;
+              if (oa !== ob) return oa - ob;
+              return a.start < b.start ? -1 : a.start > b.start ? 1 : 0;
+            });
+          copyTravelersMentions(onIslandList, "目前無在島冰友名單", true);
+        }
+      };
+      kpiOnIsland.addEventListener("click", handleKpiOnIslandClick);
       kpiOnIsland.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          toggleOnIsland();
+          handleKpiOnIslandClick();
         }
       });
 
       const openNext30Timeline = () => {
+        state.searchAutoFocus = false;
         state.currentView = "timeline";
         state.tlRangeMode = "rolling30";
         state.onlyOnIsland = false;
         syncViewTabUI();
         renderAll();
+
+        const limit30 = addDaysYmd(state.todayIceland, 30);
+        const next30List = state.allEvents.filter(
+          (ev) => isTraveler(ev) && ev.start > state.todayIceland && ev.start <= limit30
+        );
+        copyTravelersMentions(next30List, "30 天內無即將出發冰友", true);
       };
       kpiNext30.addEventListener("click", openNext30Timeline);
       kpiNext30.addEventListener("keydown", (e) => {
