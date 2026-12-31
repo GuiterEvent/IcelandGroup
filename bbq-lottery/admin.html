@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0B1220">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self' https://*.firebaseio.com https://*.firebasedatabase.app; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>主持人控場台｜冰島研究社・戶外烤肉抽獎</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <style>
+    :root {
+      --bg-page: #eef3f9;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --ink-strong: #0b1220;
+      --ink-body: #1e293b;
+      --ink-muted: #475569;
+      --border-strong: #0b1220;
+      --border-soft: #cbd5e1;
+
+      --iceland-blue: #02529c;
+      --iceland-blue-dark: #013c73;
+      --iceland-red: #dc1e35;
+      --iceland-red-dark: #a61124;
+      --bbq-orange: #e85d04;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --green-ok: #047857;
+      --green-bg: #ecfdf5;
+      --red-err: #b91c1c;
+      --red-bg: #fef2f2;
+
+      --radius-xl: 20px;
+      --radius-lg: 15px;
+      --radius-md: 11px;
+      --shadow-card: 0 5px 18px rgba(11, 18, 32, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-page);
+      color: var(--ink-strong);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .iceland-ribbon {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(90deg, #02529c 0%, #02529c 44%, #ffffff 44%, #ffffff 47%, #dc1e35 47%, #dc1e35 53%, #ffffff 53%, #ffffff 56%, #02529c 56%, #02529c 100%);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .app-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 頂部列 */
+    .top-header {
+      background: var(--ink-strong);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .header-left p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 2px solid #ffffff;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .conn-pill.connected {
+      background: var(--green-ok);
+      border-color: #a7f3d0;
+    }
+
+    .conn-pill.disconnected {
+      background: var(--red-err);
+      border-color: #fecaca;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .btn-header {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-header[hidden] {
+      display: none;
+    }
+
+    /* 測試橫幅 */
+    .demo-banner {
+      background: #fef3c7;
+      border: 2.5px solid #b45309;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      color: #78350f;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .demo-banner[hidden] {
+      display: none;
+    }
+
+    /* 錯誤警示條 */
+    .error-banner {
+      background: var(--red-bg);
+      border: 2.5px solid var(--red-err);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      color: var(--red-err);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .error-banner[hidden] {
+      display: none;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 登入安全鎖畫面 */
+    .auth-card {
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .auth-card[hidden] {
+      display: none;
+    }
+
+    .auth-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .auth-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--ink-strong);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .textarea-input {
+      width: 100%;
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 12px 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--iceland-blue);
+      box-shadow: 0 0 0 4px rgba(2, 82, 156, 0.2);
+    }
+
+    .pin-input {
+      height: 62px;
+      font-size: 1.9rem;
+      text-align: center;
+      letter-spacing: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .textarea-input {
+      min-height: 118px;
+      font-size: 1rem;
+      font-weight: 700;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .auth-error {
+      color: var(--red-err);
+      font-size: 0.92rem;
+      font-weight: 800;
+      min-height: 1.3em;
+      margin: 6px 0 10px;
+    }
+
+    .auth-hint {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-soft);
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+
+    /* 主控台容器 */
+    .console-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .console-view[hidden] {
+      display: none;
+    }
+
+    /* KPI 統計列 */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-card.highlight {
+      background: #eff6ff;
+      border-color: var(--iceland-blue);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.95rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-strong);
+    }
+
+    .kpi-card.highlight .kpi-value {
+      color: var(--iceland-blue);
+    }
+
+    /* 即時舞台鏡像預覽 */
+    .mirror-box {
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-soft);
+      padding: 14px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .mirror-box.spinning {
+      background: #fff4e6;
+      border-color: var(--bbq-orange);
+    }
+
+    .mirror-box.winner {
+      background: #fff9db;
+      border-color: #d97706;
+    }
+
+    .mirror-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .mirror-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: var(--ink-strong);
+      color: #ffffff;
+    }
+
+    .mirror-box.spinning .mirror-badge {
+      background: var(--bbq-orange);
+    }
+
+    .mirror-box.winner .mirror-badge {
+      background: var(--iceland-red);
+    }
+
+    .mirror-prize {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-body);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mirror-num {
+      font-size: clamp(3.2rem, 15vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-strong);
+      letter-spacing: 2px;
+    }
+
+    /* 獎項快捷標籤 */
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-chip {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .preset-chip:active {
+      background: var(--iceland-blue);
+      color: #ffffff;
+    }
+
+    /* 滾動時間選擇列 */
+    .spin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .spin-row-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink-body);
+    }
+
+    .spin-pills {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .spin-pill {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .spin-pill.active {
+      background: var(--iceland-blue);
+      color: #ffffff;
+    }
+
+    /* 防誤觸超大抽獎按鈕 */
+    .btn-draw-giant {
+      width: 100%;
+      min-height: 78px;
+      border: 3.5px solid var(--border-strong);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ef233c 0%, #c1121f 100%);
+      color: #ffffff;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 0 var(--border-strong);
+      transition: transform 0.08s, box-shadow 0.08s, opacity 0.15s;
+    }
+
+    .btn-draw-giant:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--border-strong);
+    }
+
+    .btn-draw-giant:disabled {
+      background: #94a3b8;
+      color: #f8fafc;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 #475569;
+      transform: translateY(4px);
+    }
+
+    .btn-sync-prize {
+      width: 100%;
+      margin-top: 10px;
+      min-height: 46px;
+      border: 2px solid var(--iceland-blue);
+      border-radius: 11px;
+      background: #eff6ff;
+      color: var(--iceland-blue-dark);
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sync-prize:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 通用大按鈕 */
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      border: 2.5px solid var(--border-strong);
+      border-radius: 13px;
+      background: var(--iceland-blue);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border-strong);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border-strong);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 管理按鈕群組（撤銷 / 清空） */
+    .manage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .btn-warn {
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 14px;
+      border: 2.5px solid #b45309;
+      border-radius: 13px;
+      background: var(--amber-bg);
+      color: #92400e;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-warn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 2.5px solid var(--red-err);
+      border-radius: 13px;
+      background: var(--red-bg);
+      color: var(--red-err);
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-danger:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 區塊標題 */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    /* 獎池設定分頁 */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      min-height: 46px;
+      border: 2.5px solid var(--border-strong);
+      border-radius: 11px;
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--iceland-blue);
+      color: #ffffff;
+    }
+
+    .range-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border-soft);
+      margin: 10px 0;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--iceland-blue);
+      flex-shrink: 0;
+    }
+
+    .pool-preview-note {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--iceland-blue-dark);
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 12px;
+    }
+
+    /* 剩餘號碼展開預覽 */
+    .pool-details {
+      margin-top: 12px;
+      border-top: 2px solid var(--border-soft);
+      padding-top: 10px;
+    }
+
+    .pool-details summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--iceland-blue);
+      padding: 4px 0;
+    }
+
+    .pool-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--bg-soft);
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .pool-num-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.82rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 歷史紀錄 */
+    .btn-copy-list {
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-strong);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 18px 10px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 2px dashed var(--border-soft);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 2px solid var(--border-soft);
+      background: #ffffff;
+    }
+
+    .history-item.latest {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
+
+    .history-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .history-prize {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink-strong);
+      word-break: break-word;
+    }
+
+    .history-num {
+      padding: 5px 13px;
+      border-radius: 9px;
+      border: 2px solid var(--border-strong);
+      background: var(--iceland-blue);
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* 確認彈窗（撤銷 / 二次確認清空） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(11, 18, 32, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 3.5px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .modal-box p {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    .modal-target-card {
+      background: var(--amber-bg);
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink-strong);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-modal {
+      width: 100%;
+      min-height: 50px;
+      border-radius: 12px;
+      border: 2.5px solid var(--border-strong);
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .btn-modal.orange {
+      background: #f59e0b;
+      color: var(--ink-strong);
+    }
+
+    .btn-modal.blue {
+      background: var(--iceland-blue);
+      color: #ffffff;
+    }
+
+    .btn-modal.red {
+      background: var(--iceland-red);
+      color: #ffffff;
+    }
+
+    .btn-modal.red:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      border-color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-modal.cancel {
+      background: #ffffff;
+      color: var(--ink-strong);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-strong);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 10020;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="iceland-ribbon" aria-hidden="true"></div>
+
+  <div class="app-wrap">
+    <!-- 頂部控場列 -->
+    <header class="top-header">
+      <div class="header-left">
+        <h1>🎙️ 主持人控場台</h1>
+        <p id="eventSubtitle">冰島研究社・戶外烤肉即時抽獎</p>
+      </div>
+      <div class="header-right">
+        <div id="connPill" class="conn-pill disconnected" role="status">
+          <span class="conn-dot" aria-hidden="true"></span>
+          <span id="connText">連線中</span>
+        </div>
+        <a class="btn-header" href="./index.html" target="_blank" rel="noopener">👀 觀眾畫面</a>
+        <button type="button" id="logoutBtn" class="btn-header" hidden>🔒 鎖定</button>
+      </div>
+    </header>
+
+    <!-- 本機測試模式橫幅 -->
+    <div id="demoBanner" class="demo-banner" hidden>
+      ⚠️ 目前為「本機測試預覽模式」（尚未設定 Firebase）。可同時開啟「觀眾畫面」分頁實測即時同步；跨手機現場使用請在 <code>firebase-config.js</code> 填入你的 Firebase 設定。
+    </div>
+
+    <!-- 錯誤通知條 -->
+    <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+    <!-- 簡易安全驗證畫面（PIN 碼或 Firebase Auth） -->
+    <section id="authSection" class="card auth-card" aria-labelledby="authHeading">
+      <h2 id="authHeading">🔐 主持人安全驗證</h2>
+      <p id="authDesc">請輸入主持人控場 PIN 碼以解鎖抽獎控制台</p>
+
+      <!-- PIN 碼登入表單 -->
+      <form id="pinLoginForm" novalidate>
+        <div class="field-group">
+          <label for="pinInput" class="field-label">控場 PIN 碼</label>
+          <input
+            id="pinInput"
+            class="text-input pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="••••"
+            required
+          >
+        </div>
+        <p id="pinError" class="auth-error" role="alert"></p>
+        <button type="submit" class="btn-primary">🔓 解鎖控場台</button>
+        <div id="pinHintBox" class="auth-hint" hidden></div>
+      </form>
+
+      <!-- Firebase Email/Password 登入表單（當 adminAuthMode = "firebase" 時顯示） -->
+      <form id="firebaseLoginForm" hidden novalidate>
+        <div class="field-group">
+          <label for="fbEmailInput" class="field-label">主持人 Email</label>
+          <input id="fbEmailInput" class="text-input" type="email" autocomplete="username" placeholder="host@example.com" required>
+        </div>
+        <div class="field-group">
+          <label for="fbPassInput" class="field-label">密碼</label>
+          <input id="fbPassInput" class="text-input" type="password" autocomplete="current-password" placeholder="請輸入密碼" required>
+        </div>
+        <p id="fbAuthError" class="auth-error" role="alert"></p>
+        <button type="submit" id="fbLoginSubmitBtn" class="btn-primary">🔓 Firebase 驗證登入</button>
+      </form>
+    </section>
+
+    <!-- 主持人主控台 -->
+    <main id="consoleView" class="console-view" hidden>
+      <!-- 1. 即時獎池數據 KPI -->
+      <section class="kpi-row" aria-label="獎池統計">
+        <div class="kpi-card highlight">
+          <div class="kpi-label">剩餘未抽</div>
+          <div id="kpiRemaining" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已抽出</div>
+          <div id="kpiDrawn" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">總獎池</div>
+          <div id="kpiTotal" class="kpi-value">0</div>
+        </div>
+      </section>
+
+      <!-- 2. 抽獎主控制卡片（單手操作核心） -->
+      <section class="card" aria-labelledby="drawControlHeading">
+        <div class="section-head">
+          <h2 id="drawControlHeading">🎯 現場開獎控制</h2>
+        </div>
+
+        <!-- 舞台即時鏡像 -->
+        <div id="mirrorBox" class="mirror-box">
+          <div class="mirror-top">
+            <span id="mirrorBadge" class="mirror-badge">⏳ 待機中</span>
+            <span id="mirrorPrize" class="mirror-prize">尚未設定獎項</span>
+          </div>
+          <div id="mirrorNum" class="mirror-num">---</div>
+        </div>
+
+        <!-- 獎項輸入 -->
+        <div class="field-group">
+          <label for="prizeNameInput" class="field-label">目前抽獎獎項名稱</label>
+          <input
+            id="prizeNameInput"
+            class="text-input"
+            type="text"
+            placeholder="例如：頭獎、加碼獎、冰島限定禮"
+            maxlength="60"
+          >
+        </div>
+
+        <!-- 快捷獎項點選 -->
+        <div class="preset-chips" aria-label="快捷獎項名稱">
+          <button type="button" class="preset-chip" data-prize="頭獎">🏆 頭獎</button>
+          <button type="button" class="preset-chip" data-prize="二獎">🥈 二獎</button>
+          <button type="button" class="preset-chip" data-prize="三獎">🥉 三獎</button>
+          <button type="button" class="preset-chip" data-prize="加碼獎">🔥 加碼獎</button>
+          <button type="button" class="preset-chip" data-prize="特別獎">✨ 特別獎</button>
+          <button type="button" class="preset-chip" data-prize="烤肉幸運獎">🍖 烤肉幸運獎</button>
+        </div>
+
+        <!-- 跳動秒數選擇 -->
+        <div class="spin-row">
+          <span class="spin-row-label">動畫跳動秒數：</span>
+          <div class="spin-pills" role="group" aria-label="動畫秒數">
+            <button type="button" class="spin-pill" data-ms="2000">2 秒</button>
+            <button type="button" class="spin-pill active" data-ms="2600">2.6 秒</button>
+            <button type="button" class="spin-pill" data-ms="3400">3.4 秒</button>
+          </div>
+        </div>
+
+        <!-- 超大防誤觸開始抽獎按鈕 -->
+        <button type="button" id="drawBtn" class="btn-draw-giant">
+          <span>🎲 開始抽獎</span>
+        </button>
+
+        <button type="button" id="syncPrizeBtn" class="btn-sync-prize">
+          📢 僅先同步「預告獎項名稱」到觀眾畫面
+        </button>
+      </section>
+
+      <!-- 3. 棄權重抽與清空重置 -->
+      <section class="card" aria-labelledby="manageHeading">
+        <div class="section-head">
+          <h2 id="manageHeading">🛠️ 異常處理與重置</h2>
+        </div>
+        <div class="manage-grid">
+          <button type="button" id="undoBtn" class="btn-warn" disabled>
+            ↩️ 撤銷上一筆中獎（棄權重抽）
+          </button>
+          <button type="button" id="resetBtn" class="btn-danger">
+            🗑️ 清空重置全部紀錄（需二次確認）
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. 獎池設定 -->
+      <section class="card" aria-labelledby="poolHeading">
+        <div class="section-head">
+          <h2 id="poolHeading">🎟️ 抽獎號碼獎池設定</h2>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button type="button" id="tabRange" class="mode-tab active" role="tab" aria-selected="true">數字範圍設定</button>
+          <button type="button" id="tabManual" class="mode-tab" role="tab" aria-selected="false">手動貼上名單</button>
+        </div>
+
+        <!-- 模式 A：範圍設定 -->
+        <div id="rangePanel">
+          <div class="range-grid">
+            <div class="field-group">
+              <label for="rangeStartInput" class="field-label">起始號碼</label>
+              <input id="rangeStartInput" class="text-input" type="number" inputmode="numeric" min="0" max="99999" value="1">
+            </div>
+            <div class="field-group">
+              <label for="rangeEndInput" class="field-label">結束號碼</label>
+              <input id="rangeEndInput" class="text-input" type="number" inputmode="numeric" min="0" max="99999" value="100">
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="padZeroCheckbox">
+            <span>自動補零對齊位數（例如 1～300 顯示為 001～300）</span>
+          </label>
+        </div>
+
+        <!-- 模式 B：手動貼上名單 -->
+        <div id="manualPanel" hidden>
+          <div class="field-group">
+            <label for="manualListInput" class="field-label">貼上抽獎號碼（可用換行、逗號或空白分隔）</label>
+            <textarea
+              id="manualListInput"
+              class="textarea-input"
+              placeholder="例如：&#10;001&#10;002&#10;005, 008, 012&#10;101 102 103"
+            ></textarea>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="excludeDrawnCheckbox" checked>
+          <span>套用時自動排除「歷史已中獎」號碼（避免中途加人導致重複中獎）</span>
+        </label>
+
+        <div id="poolPreviewNote" class="pool-preview-note">預覽：將產生 100 個號碼（1 ～ 100）</div>
+
+        <button type="button" id="savePoolBtn" class="btn-primary">✅ 套用並更新獎池</button>
+
+        <details class="pool-details">
+          <summary id="remainingSummary">檢視目前剩餘未抽號碼（0 個）</summary>
+          <div id="remainingChipList" class="pool-chip-list"></div>
+        </details>
+      </section>
+
+      <!-- 5. 歷史中獎紀錄 -->
+      <section class="card" aria-labelledby="adminHistoryHeading">
+        <div class="section-head">
+          <h2 id="adminHistoryHeading">📋 已抽出中獎名單</h2>
+          <button type="button" id="copyHistoryBtn" class="btn-copy-list">📋 複製名單</button>
+        </div>
+        <ul id="adminHistoryList" class="history-list">
+          <li class="history-empty">尚未抽出任何獎項</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- 彈窗 1：撤銷上一筆中獎確認 -->
+  <div id="undoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="undoModalTitle" hidden>
+    <div class="modal-box">
+      <h3 id="undoModalTitle">↩️ 撤銷上一筆中獎</h3>
+      <p>請確認要處理的中獎紀錄與該號碼的去向：</p>
+      <div id="undoTargetInfo" class="modal-target-card">---</div>
+      <div class="modal-actions">
+        <button type="button" id="undoForfeitBtn" class="btn-modal orange">棄權重抽（移除紀錄，號碼不回獎池）</button>
+        <button type="button" id="undoRestoreBtn" class="btn-modal blue">誤按撤銷（移除紀錄，號碼放回獎池）</button>
+        <button type="button" id="undoCancelBtn" class="btn-modal cancel">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗 2：清空重置二次確認 -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
+    <div class="modal-box">
+      <h3 id="resetModalTitle">🗑️ 清空重置全部紀錄</h3>
+      <p>此操作會「永久清除所有歷史中獎名單」、將舞台歸零，並將目前已設定的獎池還原為 100% 未抽狀態！</p>
+      <label class="checkbox-row" style="margin-bottom: 14px;">
+        <input type="checkbox" id="resetConfirmCheckbox">
+        <span>我已確認要清空全部中獎紀錄並還原獎池</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="resetConfirmBtn" class="btn-modal red" disabled>確認清空重置全部紀錄</button>
+        <button type="button" id="resetCancelBtn" class="btn-modal cancel">取消，返回控場台</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import {
+      EVENT_CONFIG,
+      getLotteryClient,
+      verifyAdminPin,
+      normalizeTicketInput,
+      formatTicketNumber,
+      isSameTicket,
+      secureRandomInt,
+      generateDrawId
+    } from "./firebase-config.js";
+
+    const ADMIN_SESSION_KEY = "iceland_bbq_admin_unlocked_v1";
+    const MAX_POOL_SIZE = 10000;
+
+    // DOM Elements
+    const eventSubtitle = document.getElementById("eventSubtitle");
+    const connPill = document.getElementById("connPill");
+    const connText = document.getElementById("connText");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const demoBanner = document.getElementById("demoBanner");
+    const errorBanner = document.getElementById("errorBanner");
+
+    const authSection = document.getElementById("authSection");
+    const authDesc = document.getElementById("authDesc");
+    const pinLoginForm = document.getElementById("pinLoginForm");
+    const pinInput = document.getElementById("pinInput");
+    const pinError = document.getElementById("pinError");
+    const pinHintBox = document.getElementById("pinHintBox");
+    const firebaseLoginForm = document.getElementById("firebaseLoginForm");
+    const fbEmailInput = document.getElementById("fbEmailInput");
+    const fbPassInput = document.getElementById("fbPassInput");
+    const fbAuthError = document.getElementById("fbAuthError");
+    const fbLoginSubmitBtn = document.getElementById("fbLoginSubmitBtn");
+
+    const consoleView = document.getElementById("consoleView");
+    const kpiRemaining = document.getElementById("kpiRemaining");
+    const kpiDrawn = document.getElementById("kpiDrawn");
+    const kpiTotal = document.getElementById("kpiTotal");
+
+    const mirrorBox = document.getElementById("mirrorBox");
+    const mirrorBadge = document.getElementById("mirrorBadge");
+    const mirrorPrize = document.getElementById("mirrorPrize");
+    const mirrorNum = document.getElementById("mirrorNum");
+
+    const prizeNameInput = document.getElementById("prizeNameInput");
+    const drawBtn = document.getElementById("drawBtn");
+    const syncPrizeBtn = document.getElementById("syncPrizeBtn");
+    const undoBtn = document.getElementById("undoBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const tabRange = document.getElementById("tabRange");
+    const tabManual = document.getElementById("tabManual");
+    const rangePanel = document.getElementById("rangePanel");
+    const manualPanel = document.getElementById("manualPanel");
+    const rangeStartInput = document.getElementById("rangeStartInput");
+    const rangeEndInput = document.getElementById("rangeEndInput");
+    const padZeroCheckbox = document.getElementById("padZeroCheckbox");
+    const manualListInput = document.getElementById("manualListInput");
+    const excludeDrawnCheckbox = document.getElementById("excludeDrawnCheckbox");
+    const poolPreviewNote = document.getElementById("poolPreviewNote");
+    const savePoolBtn = document.getElementById("savePoolBtn");
+    const remainingSummary = document.getElementById("remainingSummary");
+    const remainingChipList = document.getElementById("remainingChipList");
+
+    const copyHistoryBtn = document.getElementById("copyHistoryBtn");
+    const adminHistoryList = document.getElementById("adminHistoryList");
+
+    const undoModal = document.getElementById("undoModal");
+    const undoTargetInfo = document.getElementById("undoTargetInfo");
+    const undoForfeitBtn = document.getElementById("undoForfeitBtn");
+    const undoRestoreBtn = document.getElementById("undoRestoreBtn");
+    const undoCancelBtn = document.getElementById("undoCancelBtn");
+
+    const resetModal = document.getElementById("resetModal");
+    const resetConfirmCheckbox = document.getElementById("resetConfirmCheckbox");
+    const resetConfirmBtn = document.getElementById("resetConfirmBtn");
+    const resetCancelBtn = document.getElementById("resetCancelBtn");
+
+    const toastEl = document.getElementById("toast");
+
+    // Runtime State
+    const client = getLotteryClient();
+    let isUnlocked = false;
+    let isDrawing = false;
+    let selectedSpinMs = EVENT_CONFIG.defaultSpinDurationMs || 2600;
+    let activePoolMode = "range";
+    let currentState = null;
+    let currentPool = { mode: "range", rangeStart: 1, rangeEnd: 100, padLength: 0, totalCount: 0, originalNumbers: [], remaining: [] };
+    let currentHistory = [];
+    let poolFormInitialized = false;
+    let mirrorSpinTimer = null;
+    let toastTimer = null;
+    let subscribed = false;
+
+    eventSubtitle.textContent = EVENT_CONFIG.eventTitle;
+    if (client.isDemoMode) {
+      demoBanner.hidden = false;
+      pinHintBox.hidden = false;
+      pinHintBox.textContent = `💡 本機測試模式預設 PIN 碼：${EVENT_CONFIG.adminPin || "2026"}（可於 firebase-config.js 修改）`;
+    }
+
+    // =========================================================================
+    // Toast 與錯誤訊息
+    // =========================================================================
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2500);
+    }
+
+    function showError(msg) {
+      if (!msg) {
+        errorBanner.hidden = true;
+        errorBanner.textContent = "";
+        return;
+      }
+      errorBanner.textContent = `⚠️ ${msg}`;
+      errorBanner.hidden = false;
+    }
+
+    // =========================================================================
+    // 主持人驗證流程（PIN 或 Firebase Auth）
+    // =========================================================================
+    function unlockConsole() {
+      isUnlocked = true;
+      authSection.hidden = true;
+      consoleView.hidden = false;
+      logoutBtn.hidden = false;
+      showError("");
+
+      if (!subscribed) {
+        subscribed = true;
+        client.subscribeState((state) => {
+          currentState = state;
+          if (!prizeNameInput.value && state.prizeName && state.prizeName !== "等待主持人設定獎池與獎項") {
+            prizeNameInput.value = state.prizeName;
+          }
+          renderMirror();
+          updateControlLockState();
+        });
+
+        client.subscribePool((pool) => {
+          currentPool = pool;
+          if (!poolFormInitialized && pool.totalCount > 0) {
+            poolFormInitialized = true;
+            rangeStartInput.value = pool.rangeStart;
+            rangeEndInput.value = pool.rangeEnd;
+            padZeroCheckbox.checked = pool.padLength > 0;
+            if (pool.mode === "manual") {
+              setPoolMode("manual");
+              manualListInput.value = pool.originalNumbers.join("\n");
+            }
+            updatePoolPreview();
+          }
+          renderKpis();
+          renderRemainingPreview();
+          updateControlLockState();
+        });
+
+        client.subscribeHistory((history) => {
+          currentHistory = history;
+          renderKpis();
+          renderHistory();
+          updatePoolPreview();
+          updateControlLockState();
+        });
+      }
+    }
+
+    function lockConsole() {
+      isUnlocked = false;
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (_) {}
+      consoleView.hidden = true;
+      authSection.hidden = false;
+      logoutBtn.hidden = true;
+      pinInput.value = "";
+      pinError.textContent = "";
+      fbAuthError.textContent = "";
+    }
+
+    if (client.authMode === "firebase") {
+      authDesc.textContent = "請使用 Firebase 主持人帳號（Email / 密碼）登入控場台";
+      pinLoginForm.hidden = true;
+      firebaseLoginForm.hidden = false;
+
+      client.onAdminAuthChanged((user) => {
+        if (user) {
+          unlockConsole();
+        } else {
+          lockConsole();
+        }
+      });
+
+      firebaseLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        fbAuthError.textContent = "";
+        fbLoginSubmitBtn.disabled = true;
+        try {
+          await client.signInWithEmail(fbEmailInput.value.trim(), fbPassInput.value);
+          showToast("🔓 驗證成功，歡迎進入控場台！");
+        } catch (err) {
+          fbAuthError.textContent = `登入失敗：${err?.message || "請檢查帳號密碼"}`;
+        } finally {
+          fbLoginSubmitBtn.disabled = false;
+        }
+      });
+    } else {
+      // 預設 PIN 碼模式
+      try {
+        if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") {
+          unlockConsole();
+        }
+      } catch (_) {}
+
+      pinLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        pinError.textContent = "";
+        const ok = await verifyAdminPin(pinInput.value);
+        if (!ok) {
+          pinError.textContent = "PIN 碼錯誤，請重新輸入。";
+          pinInput.select();
+          return;
+        }
+        try {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        } catch (_) {}
+        unlockConsole();
+        showToast("🔓 已解鎖主持人控場台");
+      });
+    }
+
+    logoutBtn.addEventListener("click", async () => {
+      if (isDrawing) return;
+      if (client.authMode === "firebase") {
+        await client.signOutAdmin();
+      }
+      lockConsole();
+      showToast("🔒 已鎖定控場台");
+    });
+
+    // =========================================================================
+    // 連線狀態訂閱
+    // =========================================================================
+    client.subscribeConnection((isConnected) => {
+      connPill.classList.remove("connected", "disconnected");
+      if (isConnected) {
+        connPill.classList.add("connected");
+        connText.textContent = client.isDemoMode ? "本機同步" : "已連線";
+      } else {
+        connPill.classList.add("disconnected");
+        connText.textContent = "斷線重連中";
+      }
+    });
+
+    // =========================================================================
+    // KPI 與舞台鏡像顯示
+    // =========================================================================
+    function renderKpis() {
+      const rem = currentPool.remaining.length;
+      const drawn = currentHistory.length;
+      const total = Math.max(currentPool.totalCount, rem + drawn);
+      kpiRemaining.textContent = String(rem);
+      kpiDrawn.textContent = String(drawn);
+      kpiTotal.textContent = String(total);
+    }
+
+    function stopMirrorSpin() {
+      if (mirrorSpinTimer) {
+        clearInterval(mirrorSpinTimer);
+        mirrorSpinTimer = null;
+      }
+    }
+
+    function startMirrorSpin() {
+      stopMirrorSpin();
+      const source = currentPool.remaining.length > 0 ? currentPool.remaining : ["001", "042", "088"];
+      mirrorSpinTimer = setInterval(() => {
+        mirrorNum.textContent = source[Math.floor(Math.random() * source.length)];
+      }, 65);
+    }
+
+    function renderMirror() {
+      if (!currentState) return;
+      mirrorBox.className = "mirror-box";
+      mirrorPrize.textContent = currentState.prizeName || "未輸入獎項名稱";
+
+      if (currentState.status === "spinning") {
+        mirrorBox.classList.add("spinning");
+        mirrorBadge.textContent = "🔥 觀眾端跳動動畫中...";
+        if (!mirrorSpinTimer) startMirrorSpin();
+      } else if (currentState.status === "winner" && currentState.currentNumber) {
+        stopMirrorSpin();
+        mirrorBox.classList.add("winner");
+        mirrorBadge.textContent = "🎉 最新開出號碼";
+        mirrorNum.textContent = currentState.currentNumber;
+      } else {
+        stopMirrorSpin();
+        mirrorBadge.textContent = "⏳ 等待開獎";
+        mirrorNum.textContent = "---";
+      }
+    }
+
+    function updateControlLockState() {
+      const remCount = currentPool.remaining.length;
+      const hasHistory = currentHistory.length > 0;
+
+      if (isDrawing) {
+        drawBtn.disabled = true;
+        syncPrizeBtn.disabled = true;
+        undoBtn.disabled = true;
+        resetBtn.disabled = true;
+        savePoolBtn.disabled = true;
+        return;
+      }
+
+      syncPrizeBtn.disabled = false;
+      resetBtn.disabled = false;
+      savePoolBtn.disabled = false;
+      undoBtn.disabled = !hasHistory;
+
+      if (remCount <= 0) {
+        drawBtn.disabled = true;
+        drawBtn.textContent = "⚠️ 獎池已抽完（請補充或重置）";
+      } else {
+        drawBtn.disabled = false;
+        drawBtn.textContent = `🎲 開始抽獎（剩 ${remCount} 號）`;
+      }
+    }
+
+    // =========================================================================
+    // 獎項快捷鍵與跳動秒數
+    // =========================================================================
+    document.querySelectorAll(".preset-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        prizeNameInput.value = chip.dataset.prize || "";
+        prizeNameInput.focus();
+      });
+    });
+
+    document.querySelectorAll(".spin-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        selectedSpinMs = Number(pill.dataset.ms) || 2600;
+        document.querySelectorAll(".spin-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+      });
+    });
+
+    syncPrizeBtn.addEventListener("click", async () => {
+      const name = prizeNameInput.value.trim();
+      if (!name) {
+        showToast("請先輸入獎項名稱");
+        prizeNameInput.focus();
+        return;
+      }
+      try {
+        showError("");
+        await client.updatePrizeName(name);
+        showToast(`📢 已同步預告獎項「${name}」`);
+      } catch (err) {
+        showError(`同步獎項失敗：${err?.message || err}`);
+      }
+    });
+
+    // =========================================================================
+    // 核心抽獎流程（含防誤觸鎖定、加密安全亂數、不重複移出獎池）
+    // =========================================================================
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    drawBtn.addEventListener("click", async () => {
+      if (isDrawing) return;
+      const poolRemaining = currentPool.remaining.slice();
+      if (poolRemaining.length === 0) {
+        showToast("獎池已無剩餘號碼，請先設定獎池或清空重置！");
+        return;
+      }
+
+      const prizeName = prizeNameInput.value.trim() || `第 ${currentHistory.length + 1} 輪幸運獎`;
+      if (!prizeNameInput.value.trim()) {
+        prizeNameInput.value = prizeName;
+      }
+
+      // 立即鎖定按鈕避免戶外反光誤觸連點
+      isDrawing = true;
+      showError("");
+      updateControlLockState();
+      drawBtn.textContent = `⏳ 抽獎動畫中（${(selectedSpinMs / 1000).toFixed(1)} 秒）...`;
+
+      try {
+        // Step 1: 將狀態設為 spinning，讓全場觀眾手機同步開始跳動
+        await client.startSpin({
+          prizeName,
+          spinDurationMs: selectedSpinMs
+        });
+
+        // Step 2: 抽取不重複中獎號碼並移出剩餘獎池
+        const pickIndex = secureRandomInt(poolRemaining.length);
+        const winnerNumber = poolRemaining[pickIndex];
+        poolRemaining.splice(pickIndex, 1);
+
+        // 等待動畫時間（2 ~ 3.4 秒）
+        await sleep(selectedSpinMs);
+
+        // Step 3: 計算輪次並原子寫入 winner 狀態、最新剩餘獎池與歷史紀錄
+        const maxRound = currentHistory.reduce((acc, item) => Math.max(acc, item.round || 0), 0);
+        const nextRound = maxRound + 1;
+        const drawId = generateDrawId();
+
+        await client.commitWinner({
+          drawId,
+          prizeName,
+          winnerNumber,
+          remaining: poolRemaining,
+          round: nextRound,
+          drawnAt: Date.now()
+        });
+
+        drawBtn.textContent = `🎉 已開出：${winnerNumber} 號！`;
+        showToast(`🎉 抽出 ${winnerNumber} 號（${prizeName}）！`);
+
+        // 短暫冷卻 750ms 防止剛開獎瞬間連點誤觸
+        await sleep(750);
+      } catch (err) {
+        showError(`開獎寫入失敗（請檢查網路或 Firebase Rules）：${err?.message || err}`);
+      } finally {
+        isDrawing = false;
+        updateControlLockState();
+      }
+    });
+
+    // =========================================================================
+    // 獎池設定（範圍模式 / 手動名單模式）
+    // =========================================================================
+    function setPoolMode(mode) {
+      activePoolMode = mode === "manual" ? "manual" : "range";
+      const isRange = activePoolMode === "range";
+      tabRange.classList.toggle("active", isRange);
+      tabRange.setAttribute("aria-selected", String(isRange));
+      tabManual.classList.toggle("active", !isRange);
+      tabManual.setAttribute("aria-selected", String(!isRange));
+      rangePanel.hidden = !isRange;
+      manualPanel.hidden = isRange;
+      updatePoolPreview();
+    }
+
+    tabRange.addEventListener("click", () => setPoolMode("range"));
+    tabManual.addEventListener("click", () => setPoolMode("manual"));
+
+    function computeCandidatePool() {
+      const excludeDrawn = excludeDrawnCheckbox.checked;
+      const drawnSet = currentHistory.map((h) => h.number);
+
+      if (activePoolMode === "range") {
+        const start = Number.parseInt(rangeStartInput.value, 10);
+        const end = Number.parseInt(rangeEndInput.value, 10);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end < start) {
+          return { error: "起始號碼必須小於或等於結束號碼，且不可為負數。" };
+        }
+        const count = end - start + 1;
+        if (count > MAX_POOL_SIZE) {
+          return { error: `單次獎池最多支援 ${MAX_POOL_SIZE} 個號碼。` };
+        }
+        const padLength = padZeroCheckbox.checked ? String(end).length : 0;
+        const originalNumbers = [];
+        for (let n = start; n <= end; n++) {
+          originalNumbers.push(formatTicketNumber(String(n), padLength));
+        }
+        const remainingNumbers = excludeDrawn
+          ? originalNumbers.filter((num) => !drawnSet.some((w) => isSameTicket(w, num)))
+          : originalNumbers.slice();
+        return {
+          mode: "range",
+          rangeStart: start,
+          rangeEnd: end,
+          padLength,
+          originalNumbers,
+          remainingNumbers
+        };
+      }
+
+      // 手動貼上名單模式
+      const rawTokens = manualListInput.value.split(/[\r\n,，;；\t\s]+/);
+      const originalNumbers = [];
+      for (const token of rawTokens) {
+        const clean = normalizeTicketInput(token);
+        if (!clean) continue;
+        if (!originalNumbers.some((existing) => isSameTicket(existing, clean))) {
+          originalNumbers.push(clean);
+        }
+      }
+      if (originalNumbers.length === 0) {
+        return { error: "請至少輸入 1 個有效抽獎號碼。" };
+      }
+      if (originalNumbers.length > MAX_POOL_SIZE) {
+        return { error: `單次獎池最多支援 ${MAX_POOL_SIZE} 個號碼。` };
+      }
+      const remainingNumbers = excludeDrawn
+        ? originalNumbers.filter((num) => !drawnSet.some((w) => isSameTicket(w, num)))
+        : originalNumbers.slice();
+      return {
+        mode: "manual",
+        rangeStart: 1,
+        rangeEnd: originalNumbers.length,
+        padLength: 0,
+        originalNumbers,
+        remainingNumbers
+      };
+    }
+
+    function updatePoolPreview() {
+      const result = computeCandidatePool();
+      if (result.error) {
+        poolPreviewNote.textContent = `⚠️ ${result.error}`;
+        return;
+      }
+      const first = result.originalNumbers[0];
+      const last = result.originalNumbers[result.originalNumbers.length - 1];
+      const excluded = result.originalNumbers.length - result.remainingNumbers.length;
+      const excludeText = excluded > 0 ? `（已自動排除 ${excluded} 個已中獎號碼，剩餘 ${result.remainingNumbers.length} 號可抽）` : "";
+      poolPreviewNote.textContent = `預覽：共 ${result.originalNumbers.length} 個不重複號碼（${first} ～ ${last}）${excludeText}`;
+    }
+
+    [rangeStartInput, rangeEndInput, padZeroCheckbox, manualListInput, excludeDrawnCheckbox].forEach((el) => {
+      el.addEventListener("input", updatePoolPreview);
+      el.addEventListener("change", updatePoolPreview);
+    });
+
+    savePoolBtn.addEventListener("click", async () => {
+      if (isDrawing) return;
+      const candidate = computeCandidatePool();
+      if (candidate.error) {
+        showToast(candidate.error);
+        return;
+      }
+      try {
+        showError("");
+        savePoolBtn.disabled = true;
+        await client.savePool(candidate);
+        showToast(`✅ 獎池已更新！目前剩餘 ${candidate.remainingNumbers.length} 個號碼`);
+      } catch (err) {
+        showError(`更新獎池失敗：${err?.message || err}`);
+      } finally {
+        updateControlLockState();
+      }
+    });
+
+    function renderRemainingPreview() {
+      const list = currentPool.remaining;
+      remainingSummary.textContent = `檢視目前剩餘未抽號碼（${list.length} 個）`;
+      remainingChipList.textContent = "";
+      const previewLimit = 300;
+      const slice = list.slice(0, previewLimit);
+
+      if (slice.length === 0) {
+        const span = document.createElement("span");
+        span.style.fontSize = "0.86rem";
+        span.style.color = "#64748b";
+        span.textContent = "目前無剩餘號碼";
+        remainingChipList.appendChild(span);
+        return;
+      }
+
+      slice.forEach((num) => {
+        const chip = document.createElement("span");
+        chip.className = "pool-num-chip";
+        chip.textContent = num;
+        remainingChipList.appendChild(chip);
+      });
+
+      if (list.length > previewLimit) {
+        const more = document.createElement("span");
+        more.className = "pool-num-chip";
+        more.textContent = `...另有 ${list.length - previewLimit} 號`;
+        remainingChipList.appendChild(more);
+      }
+    }
+
+    // =========================================================================
+    // 撤銷上一筆中獎（棄權重抽）
+    // =========================================================================
+    undoBtn.addEventListener("click", () => {
+      if (isDrawing || currentHistory.length === 0) return;
+      const latest = currentHistory[0];
+      undoTargetInfo.textContent = `第 ${latest.round || currentHistory.length} 輪 ｜ ${latest.prizeName} ｜ 號碼 ${latest.number}`;
+      undoModal.hidden = false;
+    });
+
+    undoCancelBtn.addEventListener("click", () => {
+      undoModal.hidden = true;
+    });
+
+    async function executeUndo(restoreToPool) {
+      if (currentHistory.length === 0) {
+        undoModal.hidden = true;
+        return;
+      }
+      const latest = currentHistory[0];
+      undoModal.hidden = true;
+      try {
+        showError("");
+        await client.undoLastDraw({
+          lastRecord: latest,
+          restoreToPool,
+          currentPool
+        });
+        prizeNameInput.value = latest.prizeName || prizeNameInput.value;
+        showToast(
+          restoreToPool
+            ? `↩️ 已撤銷 ${latest.number} 號並放回獎池，可立即重抽`
+            : `↩️ 已標記 ${latest.number} 號棄權移除，可立即重抽「${latest.prizeName}」`
+        );
+      } catch (err) {
+        showError(`撤銷失敗：${err?.message || err}`);
+      }
+    }
+
+    undoForfeitBtn.addEventListener("click", () => executeUndo(false));
+    undoRestoreBtn.addEventListener("click", () => executeUndo(true));
+
+    // =========================================================================
+    // 清空重置全部紀錄（二次確認）
+    // =========================================================================
+    resetBtn.addEventListener("click", () => {
+      if (isDrawing) return;
+      resetConfirmCheckbox.checked = false;
+      resetConfirmBtn.disabled = true;
+      resetModal.hidden = false;
+    });
+
+    resetConfirmCheckbox.addEventListener("change", () => {
+      resetConfirmBtn.disabled = !resetConfirmCheckbox.checked;
+    });
+
+    resetCancelBtn.addEventListener("click", () => {
+      resetModal.hidden = true;
+    });
+
+    resetConfirmBtn.addEventListener("click", async () => {
+      if (!resetConfirmCheckbox.checked) return;
+      resetModal.hidden = true;
+      try {
+        showError("");
+        await client.resetAll({ currentPool });
+        showToast("🗑️ 已清空全部中獎紀錄並還原獎池！");
+      } catch (err) {
+        showError(`清空重置失敗：${err?.message || err}`);
+      }
+    });
+
+    // 點擊彈窗背景關閉
+    [undoModal, resetModal].forEach((modal) => {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.hidden = true;
+      });
+    });
+
+    // =========================================================================
+    // 歷史中獎名單與一鍵複製
+    // =========================================================================
+    function formatTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleTimeString("zh-TW", {
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function renderHistory() {
+      adminHistoryList.textContent = "";
+      if (currentHistory.length === 0) {
+        const li = document.createElement("li");
+        li.className = "history-empty";
+        li.textContent = "尚未抽出任何獎項";
+        adminHistoryList.appendChild(li);
+        return;
+      }
+
+      currentHistory.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = idx === 0 ? "history-item latest" : "history-item";
+
+        const info = document.createElement("div");
+        info.className = "history-info";
+
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        const roundNum = item.round > 0 ? item.round : currentHistory.length - idx;
+        meta.textContent = `第 ${roundNum} 輪${idx === 0 ? "（最新）" : ""} ・ ${formatTime(item.drawnAt)}`;
+
+        const prize = document.createElement("div");
+        prize.className = "history-prize";
+        prize.textContent = item.prizeName;
+
+        info.appendChild(meta);
+        info.appendChild(prize);
+
+        const num = document.createElement("div");
+        num.className = "history-num";
+        num.textContent = item.number;
+
+        li.appendChild(info);
+        li.appendChild(num);
+        adminHistoryList.appendChild(li);
+      });
+    }
+
+    copyHistoryBtn.addEventListener("click", async () => {
+      if (currentHistory.length === 0) {
+        showToast("目前還沒有中獎名單可複製");
+        return;
+      }
+      const lines = [
+        `🎉 ${EVENT_CONFIG.eventTitle} 中獎名單`,
+        ...currentHistory
+          .slice()
+          .reverse()
+          .map((item, i) => `${i + 1}. 【${item.prizeName}】號碼：${item.number}`)
+      ];
+      const text = lines.join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showToast("📋 已複製完整中獎名單！");
+    });
+
+    // 初始化預覽文字
+    updatePoolPreview();
+  </script>
+</body>
+</html>
